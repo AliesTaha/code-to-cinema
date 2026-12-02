@@ -1,0 +1,589 @@
+{
+ "about": "Fonts for the Halden film. TTFs from google/fonts (OFL 1.1); single-stroke Hershey data from the npm package hersheytext 2.0.0.",
+ "generated": "2026-11-29T02:12:21-0500",
+ "css": "/assets/fonts/fonts.css",
+ "paths": "file = path relative to the project root; url = the same file as an absolute URL for pages served from the project root",
+ "faces": [
+  {
+   "family": "VT323",
+   "file": "assets/fonts/VT323-Regular.ttf",
+   "url": "/assets/fonts/VT323-Regular.ttf",
+   "weight": 400,
+   "style": "normal",
+   "variable": false,
+   "axes": null,
+   "role": "crt_terminal",
+   "note": "CRT terminal text: prompts, the ten questions, PERMISSION DENIED.",
+   "canvas_font": "400 48px \"VT323\"",
+   "metrics_em_at_400": {
+    "ascent": 0.8,
+    "descent": 0.2,
+    "cap_height": 0.56,
+    "x_height": 0.4,
+    "advance_M": 0.4,
+    "mean_upper_advance": 0.4,
+    "mean_lower_advance": 0.4
+   },
+   "bytes": 153116,
+   "md5": "d55abc3c7d1a4719dea9fa15ccec203f",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-vt323.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/vt323/VT323-Regular.ttf",
+   "source_filename": "VT323-Regular.ttf"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "file": "assets/fonts/IBMPlexMono-Regular.ttf",
+   "url": "/assets/fonts/IBMPlexMono-Regular.ttf",
+   "weight": 400,
+   "style": "normal",
+   "variable": false,
+   "axes": null,
+   "role": "document_mono",
+   "note": "File listings and the memo body on screen; typewritten forms.",
+   "canvas_font": "400 48px \"IBM Plex Mono\"",
+   "metrics_em_at_400": {
+    "ascent": 1.025,
+    "descent": 0.275,
+    "cap_height": 0.698,
+    "x_height": 0.516,
+    "advance_M": 0.6,
+    "mean_upper_advance": 0.6,
+    "mean_lower_advance": 0.6
+   },
+   "bytes": 135580,
+   "md5": "560033d0c7f211d501610a5edf60ded2",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-ibmplexmono.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+   "source_filename": "IBMPlexMono-Regular.ttf"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "file": "assets/fonts/IBMPlexMono-Medium.ttf",
+   "url": "/assets/fonts/IBMPlexMono-Medium.ttf",
+   "weight": 500,
+   "style": "normal",
+   "variable": false,
+   "axes": null,
+   "role": "document_mono",
+   "note": "Memo headings; holds up better than Regular under bloom and grain.",
+   "canvas_font": "500 48px \"IBM Plex Mono\"",
+   "metrics_em_at_400": {
+    "ascent": 1.025,
+    "descent": 0.275,
+    "cap_height": 0.698,
+    "x_height": 0.516,
+    "advance_M": 0.6,
+    "mean_upper_advance": 0.6,
+    "mean_lower_advance": 0.6
+   },
+   "bytes": 136704,
+   "md5": "63c2dc54dd9c1781b0463abe6f862ff2",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-ibmplexmono.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Medium.ttf",
+   "source_filename": "IBMPlexMono-Medium.ttf"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "file": "assets/fonts/IBMPlexMono-Italic.ttf",
+   "url": "/assets/fonts/IBMPlexMono-Italic.ttf",
+   "weight": 400,
+   "style": "italic",
+   "variable": false,
+   "axes": null,
+   "role": "document_mono",
+   "note": "Annotations, quoted lines inside the memo.",
+   "canvas_font": "italic 400 48px \"IBM Plex Mono\"",
+   "metrics_em_at_400": {
+    "ascent": 1.025,
+    "descent": 0.275,
+    "cap_height": 0.698,
+    "x_height": 0.54,
+    "advance_M": 0.6,
+    "mean_upper_advance": 0.6,
+    "mean_lower_advance": 0.6
+   },
+   "bytes": 143920,
+   "md5": "3decba874151033bfad334596bba6c5c",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-ibmplexmono.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Italic.ttf",
+   "source_filename": "IBMPlexMono-Italic.ttf"
+  },
+  {
+   "family": "IBM Plex Mono",
+   "file": "assets/fonts/IBMPlexMono-Bold.ttf",
+   "url": "/assets/fonts/IBMPlexMono-Bold.ttf",
+   "weight": 700,
+   "style": "normal",
+   "variable": false,
+   "axes": null,
+   "role": "document_mono",
+   "note": "Extra, not requested: warnings and access-level lines.",
+   "canvas_font": "700 48px \"IBM Plex Mono\"",
+   "metrics_em_at_400": {
+    "ascent": 1.025,
+    "descent": 0.275,
+    "cap_height": 0.698,
+    "x_height": 0.516,
+    "advance_M": 0.6,
+    "mean_upper_advance": 0.6,
+    "mean_lower_advance": 0.6
+   },
+   "bytes": 137784,
+   "md5": "bb4d12d9aeeb4a39a2361f6ce0db2b6a",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-ibmplexmono.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Bold.ttf",
+   "source_filename": "IBMPlexMono-Bold.ttf"
+  },
+  {
+   "family": "Inter",
+   "file": "assets/fonts/Inter-Variable.ttf",
+   "url": "/assets/fonts/Inter-Variable.ttf",
+   "weight": [
+    100,
+    900
+   ],
+   "style": "normal",
+   "variable": true,
+   "axes": [
+    {
+     "name": "Optical size",
+     "min": 14,
+     "default": 14,
+     "max": 32
+    },
+    {
+     "name": "Weight",
+     "min": 100,
+     "default": 400,
+     "max": 900
+    }
+   ],
+   "role": "interface",
+   "note": "Captions, model name cards, credits. Regular 400, Medium 500, SemiBold 600 are instances of this file.",
+   "canvas_font": "400 48px \"Inter\"",
+   "metrics_em_at_400": {
+    "ascent": 0.969,
+    "descent": 0.242,
+    "cap_height": 0.728,
+    "x_height": 0.546,
+    "advance_M": 0.903,
+    "mean_upper_advance": 0.681,
+    "mean_lower_advance": 0.536
+   },
+   "bytes": 876576,
+   "md5": "bff0f6e3b9e2259a28313168a907054f",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-inter.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+   "source_filename": "Inter[opsz,wght].ttf"
+  },
+  {
+   "family": "Inter",
+   "file": "assets/fonts/Inter-Italic-Variable.ttf",
+   "url": "/assets/fonts/Inter-Italic-Variable.ttf",
+   "weight": [
+    100,
+    900
+   ],
+   "style": "italic",
+   "variable": true,
+   "axes": [
+    {
+     "name": "Optical size",
+     "min": 14,
+     "default": 14,
+     "max": 32
+    },
+    {
+     "name": "Weight",
+     "min": 100,
+     "default": 400,
+     "max": 900
+    }
+   ],
+   "role": "interface",
+   "note": "Extra, not requested: italic captions.",
+   "canvas_font": "italic 400 48px \"Inter\"",
+   "metrics_em_at_400": {
+    "ascent": 0.969,
+    "descent": 0.242,
+    "cap_height": 0.728,
+    "x_height": 0.546,
+    "advance_M": 0.903,
+    "mean_upper_advance": 0.681,
+    "mean_lower_advance": 0.538
+   },
+   "bytes": 906596,
+   "md5": "231e898a4aa5e3188bee957113d306f5",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-inter.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter-Italic%5Bopsz%2Cwght%5D.ttf",
+   "source_filename": "Inter-Italic[opsz,wght].ttf"
+  },
+  {
+   "family": "Oswald",
+   "file": "assets/fonts/Oswald-Variable.ttf",
+   "url": "/assets/fonts/Oswald-Variable.ttf",
+   "weight": [
+    200,
+    700
+   ],
+   "style": "normal",
+   "variable": true,
+   "axes": [
+    {
+     "name": "Weight",
+     "min": 200,
+     "default": 400,
+     "max": 700
+    }
+   ],
+   "role": "banner_display",
+   "note": "Propaganda banners and the telescreen slogan: weight 600-700, upper case, tracking +0.02 em.",
+   "canvas_font": "400 48px \"Oswald\"",
+   "metrics_em_at_400": {
+    "ascent": 1.193,
+    "descent": 0.289,
+    "cap_height": 0.81,
+    "x_height": 0.578,
+    "advance_M": 0.66,
+    "mean_upper_advance": 0.489,
+    "mean_lower_advance": 0.4
+   },
+   "bytes": 172088,
+   "md5": "ffe9883ec811f234dbb1c78e9880255b",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-oswald.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf",
+   "source_filename": "Oswald[wght].ttf"
+  },
+  {
+   "family": "Barlow Condensed",
+   "file": "assets/fonts/BarlowCondensed-Regular.ttf",
+   "url": "/assets/fonts/BarlowCondensed-Regular.ttf",
+   "weight": 400,
+   "style": "normal",
+   "variable": false,
+   "axes": null,
+   "role": "signage_condensed",
+   "note": "Wayfinding, desk and row numbers, door plates.",
+   "canvas_font": "400 48px \"Barlow Condensed\"",
+   "metrics_em_at_400": {
+    "ascent": 1.0,
+    "descent": 0.2,
+    "cap_height": 0.7,
+    "x_height": 0.506,
+    "advance_M": 0.521,
+    "mean_upper_advance": 0.44,
+    "mean_lower_advance": 0.381
+   },
+   "bytes": 102480,
+   "md5": "c210ae49ec8d87ce7098685cb22cf266",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-barlowcondensed.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-Regular.ttf",
+   "source_filename": "BarlowCondensed-Regular.ttf"
+  },
+  {
+   "family": "Barlow Condensed",
+   "file": "assets/fonts/BarlowCondensed-SemiBold.ttf",
+   "url": "/assets/fonts/BarlowCondensed-SemiBold.ttf",
+   "weight": 600,
+   "style": "normal",
+   "variable": false,
+   "axes": null,
+   "role": "signage_condensed",
+   "note": "Extra, not requested: signage that must read at distance.",
+   "canvas_font": "600 48px \"Barlow Condensed\"",
+   "metrics_em_at_400": {
+    "ascent": 1.0,
+    "descent": 0.2,
+    "cap_height": 0.7,
+    "x_height": 0.511,
+    "advance_M": 0.538,
+    "mean_upper_advance": 0.458,
+    "mean_lower_advance": 0.401
+   },
+   "bytes": 109428,
+   "md5": "277d45807d4566da72975d342276bfa9",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-barlowcondensed.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-SemiBold.ttf",
+   "source_filename": "BarlowCondensed-SemiBold.ttf"
+  },
+  {
+   "family": "Barlow Condensed",
+   "file": "assets/fonts/BarlowCondensed-Bold.ttf",
+   "url": "/assets/fonts/BarlowCondensed-Bold.ttf",
+   "weight": 700,
+   "style": "normal",
+   "variable": false,
+   "axes": null,
+   "role": "signage_condensed",
+   "note": "Second banner face; squarer and more bureaucratic than Oswald.",
+   "canvas_font": "700 48px \"Barlow Condensed\"",
+   "metrics_em_at_400": {
+    "ascent": 1.0,
+    "descent": 0.2,
+    "cap_height": 0.7,
+    "x_height": 0.514,
+    "advance_M": 0.548,
+    "mean_upper_advance": 0.468,
+    "mean_lower_advance": 0.412
+   },
+   "bytes": 109912,
+   "md5": "f599739e94768bec57f6899c422a5119",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-barlowcondensed.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-Bold.ttf",
+   "source_filename": "BarlowCondensed-Bold.ttf"
+  },
+  {
+   "family": "Cormorant Garamond",
+   "file": "assets/fonts/CormorantGaramond-Variable.ttf",
+   "url": "/assets/fonts/CormorantGaramond-Variable.ttf",
+   "weight": [
+    300,
+    700
+   ],
+   "style": "normal",
+   "variable": true,
+   "axes": [
+    {
+     "name": "Weight",
+     "min": 300,
+     "default": 300,
+     "max": 700
+    }
+   ],
+   "role": "title_serif",
+   "note": "Film title and chapter cards. The file opens at weight 300 (Light): ask for 400 or more. Its hairline is 0.021 em at weight 400 (1.3 px at a 60 px size): use 500-600 below about 80 px so it survives grain.",
+   "canvas_font": "400 48px \"Cormorant Garamond\"",
+   "metrics_em_at_400": {
+    "ascent": 0.924,
+    "descent": 0.287,
+    "cap_height": 0.623,
+    "x_height": 0.386,
+    "advance_M": 0.835,
+    "mean_upper_advance": 0.638,
+    "mean_lower_advance": 0.441
+   },
+   "bytes": 1195560,
+   "md5": "618588c6026366f173cd30e38d54cc28",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-cormorantgaramond.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf",
+   "source_filename": "CormorantGaramond[wght].ttf"
+  },
+  {
+   "family": "Cormorant Garamond",
+   "file": "assets/fonts/CormorantGaramond-Italic-Variable.ttf",
+   "url": "/assets/fonts/CormorantGaramond-Italic-Variable.ttf",
+   "weight": [
+    300,
+    700
+   ],
+   "style": "italic",
+   "variable": true,
+   "axes": [
+    {
+     "name": "Weight",
+     "min": 300,
+     "default": 300,
+     "max": 700
+    }
+   ],
+   "role": "title_serif",
+   "note": "Subtitles and epigraph lines on title cards.",
+   "canvas_font": "italic 400 48px \"Cormorant Garamond\"",
+   "metrics_em_at_400": {
+    "ascent": 0.924,
+    "descent": 0.287,
+    "cap_height": 0.623,
+    "x_height": 0.404,
+    "advance_M": 0.732,
+    "mean_upper_advance": 0.569,
+    "mean_lower_advance": 0.394
+   },
+   "bytes": 715644,
+   "md5": "fd5aaca0d720740005cbd86b1462fdd2",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-cormorantgaramond.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf",
+   "source_filename": "CormorantGaramond-Italic[wght].ttf"
+  },
+  {
+   "family": "EB Garamond",
+   "file": "assets/fonts/EBGaramond-Variable.ttf",
+   "url": "/assets/fonts/EBGaramond-Variable.ttf",
+   "weight": [
+    400,
+    800
+   ],
+   "style": "normal",
+   "variable": true,
+   "axes": [
+    {
+     "name": "Weight",
+     "min": 400,
+     "default": 400,
+     "max": 800
+    }
+   ],
+   "role": "text_serif",
+   "note": "Sturdier Garamond for small text: credits, printed notices, the letterhead of the memo.",
+   "canvas_font": "400 48px \"EB Garamond\"",
+   "metrics_em_at_400": {
+    "ascent": 1.007,
+    "descent": 0.298,
+    "cap_height": 0.658,
+    "x_height": 0.409,
+    "advance_M": 0.901,
+    "mean_upper_advance": 0.659,
+    "mean_lower_advance": 0.437
+   },
+   "bytes": 851176,
+   "md5": "90a58d69f647565a751b7400d2493344",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-ebgaramond.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf",
+   "source_filename": "EBGaramond[wght].ttf"
+  },
+  {
+   "family": "EB Garamond",
+   "file": "assets/fonts/EBGaramond-Italic-Variable.ttf",
+   "url": "/assets/fonts/EBGaramond-Italic-Variable.ttf",
+   "weight": [
+    400,
+    800
+   ],
+   "style": "italic",
+   "variable": true,
+   "axes": [
+    {
+     "name": "Weight",
+     "min": 400,
+     "default": 400,
+     "max": 800
+    }
+   ],
+   "role": "text_serif",
+   "note": "Italic companion.",
+   "canvas_font": "italic 400 48px \"EB Garamond\"",
+   "metrics_em_at_400": {
+    "ascent": 1.007,
+    "descent": 0.298,
+    "cap_height": 0.658,
+    "x_height": 0.428,
+    "advance_M": 0.991,
+    "mean_upper_advance": 0.648,
+    "mean_lower_advance": 0.422
+   },
+   "bytes": 754468,
+   "md5": "f428fcb135d41b323c8965543a43df1a",
+   "licence": "SIL Open Font License 1.1",
+   "licence_file": "assets/fonts/licenses/OFL-ebgaramond.txt",
+   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/EBGaramond-Italic%5Bwght%5D.ttf",
+   "source_filename": "EBGaramond-Italic[wght].ttf"
+  }
+ ],
+ "hershey": {
+  "format": "glyphs[char] = { adv, len, strokes: [[x0, y0, x1, y1, ...], ...] }; x from the glyph left edge, y from the baseline, y down; cap height 21 units; space = space_advance",
+  "raw": {
+   "file": "assets/fonts/hershey/hersheytext.json",
+   "url": "/assets/fonts/hershey/hersheytext.json",
+   "bytes": 476882,
+   "md5": "50fc63cb9f5b6c68324160106a533905",
+   "faces": [
+    "astrology",
+    "cursive",
+    "cyrillic",
+    "futural",
+    "futuram",
+    "gothiceng",
+    "gothicger",
+    "gothicita",
+    "greek",
+    "japanese",
+    "markers",
+    "mathlow",
+    "mathupp",
+    "meteorology",
+    "music",
+    "scriptc",
+    "scripts",
+    "symbolic",
+    "timesg",
+    "timesi",
+    "timesib",
+    "timesr",
+    "timesrb"
+   ],
+   "note": "verbatim from the package: 23 faces, chars[code - 33] = { d: SVG path of M/L commands, o: half advance }, y down, baseline y = 22",
+   "source": "https://registry.npmjs.org/hersheytext/-/hersheytext-2.0.0.tgz",
+   "tarball_sha1": "49609bcbc20f9f55d0eb7cd1f1d8febb3675b472"
+  },
+  "faces": [
+   {
+    "id": "script",
+    "name": "Hershey Script Simplex (single-stroke script)",
+    "file": "assets/fonts/hershey/hershey_script.json",
+    "url": "/assets/fonts/hershey/hershey_script.json",
+    "role": "pen_handwriting",
+    "note": "The android's handwriting: one pen stroke per glyph part, connects like a copybook script.",
+    "glyphs": 94,
+    "cap_height": 21,
+    "x_height": 9,
+    "ascender": 21,
+    "descender": 12,
+    "space_advance": 16,
+    "line_height": 42,
+    "fixes": "none",
+    "bytes": 16940,
+    "licence": "Hershey glyph data: US government work by Dr. A. V. Hershey (U.S. Naval Weapons Laboratory, 1967), free to use; JSON packaging hersheytext 2.0.0: MIT"
+   },
+   {
+    "id": "script_medium",
+    "name": "Hershey Script Complex (script with doubled thick strokes)",
+    "file": "assets/fonts/hershey/hershey_script_medium.json",
+    "url": "/assets/fonts/hershey/hershey_script_medium.json",
+    "role": "pen_handwriting_formal",
+    "note": "Extra: the same script with doubled thick strokes; signatures, a heading on the answer sheet.",
+    "glyphs": 94,
+    "cap_height": 21,
+    "x_height": 9,
+    "ascender": 21,
+    "descender": 12,
+    "space_advance": 16,
+    "line_height": 42,
+    "fixes": "none",
+    "bytes": 19630,
+    "licence": "Hershey glyph data: US government work by Dr. A. V. Hershey (U.S. Naval Weapons Laboratory, 1967), free to use; JSON packaging hersheytext 2.0.0: MIT"
+   },
+   {
+    "id": "simplex",
+    "name": "Hershey Roman Simplex (single-stroke sans)",
+    "file": "assets/fonts/hershey/hershey_simplex.json",
+    "url": "/assets/fonts/hershey/hershey_simplex.json",
+    "role": "pen_print",
+    "note": "Single-stroke sans capitals and digits: printed answers, form labels, technical lettering, plotter text.",
+    "glyphs": 94,
+    "cap_height": 21,
+    "x_height": 14,
+    "ascender": 21,
+    "descender": 7,
+    "space_advance": 16,
+    "line_height": 42,
+    "fixes": "'.' ',' ':' ';' lowered by 3 units: in the source data these four sit 3 units above the baseline (the dots of '!' and '?' do not)",
+    "bytes": 11204,
+    "licence": "Hershey glyph data: US government work by Dr. A. V. Hershey (U.S. Naval Weapons Laboratory, 1967), free to use; JSON packaging hersheytext 2.0.0: MIT"
+   }
+  ],
+  "licence_file": "assets/fonts/hershey/LICENSE-hersheytext.txt"
+ }
+}

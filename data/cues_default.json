@@ -1,0 +1,3149 @@
+{
+ "_about": "Default sound cues for Halden, written by tools/sound/make_default_cues.py from src/film/story.js. make_sound.py uses data/cues.json instead when it exists. Extra keys (ch, kind, style) are optional hints.",
+ "duration": 176,
+ "events": [
+  {
+   "t": 11.947,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.28
+  },
+  {
+   "t": 12.472,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.3
+  },
+  {
+   "t": 13.011,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.37
+  },
+  {
+   "t": 13.526,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.37
+  },
+  {
+   "t": 14.059,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.39
+  },
+  {
+   "t": 14.591,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.46
+  },
+  {
+   "t": 15.111,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.99
+  },
+  {
+   "t": 15.627,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.98
+  },
+  {
+   "t": 16.166,
+   "type": "step",
+   "who": "hero",
+   "gain": 1.02
+  },
+  {
+   "t": 16.694,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.99
+  },
+  {
+   "t": 17.219,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.99
+  },
+  {
+   "t": 17.741,
+   "type": "step",
+   "who": "hero",
+   "gain": 1.01
+  },
+  {
+   "t": 18.277,
+   "type": "step",
+   "who": "hero",
+   "gain": 1.02
+  },
+  {
+   "t": 18.795,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.99
+  },
+  {
+   "t": 19.318,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.99
+  },
+  {
+   "t": 19.841,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.62
+  },
+  {
+   "t": 20.364,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.62
+  },
+  {
+   "t": 20.893,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.6
+  },
+  {
+   "t": 21.425,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.58
+  },
+  {
+   "t": 21.957,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.6
+  },
+  {
+   "t": 22.473,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.59
+  },
+  {
+   "t": 23.006,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.62
+  },
+  {
+   "t": 23.52,
+   "type": "step",
+   "who": "hero",
+   "gain": 0.61
+  },
+  {
+   "t": 24.02,
+   "type": "chair",
+   "who": "hero",
+   "gain": 0.35
+  },
+  {
+   "t": 24.4,
+   "type": "boot",
+   "who": "hero",
+   "gain": 0.8
+  },
+  {
+   "t": 30.4,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "c"
+  },
+  {
+   "t": 30.454,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "a"
+  },
+  {
+   "t": 30.513,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "t"
+  },
+  {
+   "t": 30.563,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": " "
+  },
+  {
+   "t": 30.629,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "s"
+  },
+  {
+   "t": 30.692,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "e"
+  },
+  {
+   "t": 30.748,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "c"
+  },
+  {
+   "t": 30.81,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "t"
+  },
+  {
+   "t": 30.868,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "i"
+  },
+  {
+   "t": 30.923,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "o"
+  },
+  {
+   "t": 30.973,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "n"
+  },
+  {
+   "t": 31.042,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "s"
+  },
+  {
+   "t": 31.109,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "/"
+  },
+  {
+   "t": 31.181,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "0"
+  },
+  {
+   "t": 31.231,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "4"
+  },
+  {
+   "t": 31.295,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "_"
+  },
+  {
+   "t": 31.349,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "a"
+  },
+  {
+   "t": 31.415,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "r"
+  },
+  {
+   "t": 31.46,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "i"
+  },
+  {
+   "t": 31.516,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "t"
+  },
+  {
+   "t": 31.565,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "h"
+  },
+  {
+   "t": 31.622,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "m"
+  },
+  {
+   "t": 31.677,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "e"
+  },
+  {
+   "t": 31.739,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "t"
+  },
+  {
+   "t": 31.798,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "i"
+  },
+  {
+   "t": 31.857,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "c"
+  },
+  {
+   "t": 31.916,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "/"
+  },
+  {
+   "t": 31.992,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "T"
+  },
+  {
+   "t": 32.043,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "A"
+  },
+  {
+   "t": 32.098,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "S"
+  },
+  {
+   "t": 32.158,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "K"
+  },
+  {
+   "t": 32.213,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "."
+  },
+  {
+   "t": 32.28,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "m"
+  },
+  {
+   "t": 32.341,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "d"
+  },
+  {
+   "t": 32.65,
+   "type": "enter",
+   "who": "hero",
+   "gain": 0.9
+  },
+  {
+   "t": 33.4,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "c"
+  },
+  {
+   "t": 33.455,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "a"
+  },
+  {
+   "t": 33.519,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "t"
+  },
+  {
+   "t": 33.576,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": " "
+  },
+  {
+   "t": 33.655,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "s"
+  },
+  {
+   "t": 33.703,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "e"
+  },
+  {
+   "t": 33.764,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "c"
+  },
+  {
+   "t": 33.816,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "t"
+  },
+  {
+   "t": 33.872,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "i"
+  },
+  {
+   "t": 33.926,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "o"
+  },
+  {
+   "t": 33.993,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "n"
+  },
+  {
+   "t": 34.051,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "s"
+  },
+  {
+   "t": 34.106,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "/"
+  },
+  {
+   "t": 34.161,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "0"
+  },
+  {
+   "t": 34.207,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "4"
+  },
+  {
+   "t": 34.271,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "_"
+  },
+  {
+   "t": 34.336,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "a"
+  },
+  {
+   "t": 34.394,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "r"
+  },
+  {
+   "t": 34.446,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "i"
+  },
+  {
+   "t": 34.511,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "t"
+  },
+  {
+   "t": 34.577,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "h"
+  },
+  {
+   "t": 34.641,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "m"
+  },
+  {
+   "t": 34.707,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "e"
+  },
+  {
+   "t": 34.762,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "t"
+  },
+  {
+   "t": 34.821,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "i"
+  },
+  {
+   "t": 34.882,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "c"
+  },
+  {
+   "t": 34.94,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "/"
+  },
+  {
+   "t": 35.008,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "i"
+  },
+  {
+   "t": 35.065,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "t"
+  },
+  {
+   "t": 35.113,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "e"
+  },
+  {
+   "t": 35.162,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "m"
+  },
+  {
+   "t": 35.215,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "s"
+  },
+  {
+   "t": 35.276,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "."
+  },
+  {
+   "t": 35.344,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "t"
+  },
+  {
+   "t": 35.404,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "x"
+  },
+  {
+   "t": 35.459,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "t"
+  },
+  {
+   "t": 35.768,
+   "type": "enter",
+   "who": "hero",
+   "gain": 0.9
+  },
+  {
+   "t": 47.3,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "c"
+  },
+  {
+   "t": 47.36,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "a"
+  },
+  {
+   "t": 47.419,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "t"
+  },
+  {
+   "t": 47.474,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": " "
+  },
+  {
+   "t": 47.544,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "s"
+  },
+  {
+   "t": 47.589,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "e"
+  },
+  {
+   "t": 47.66,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "c"
+  },
+  {
+   "t": 47.721,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "t"
+  },
+  {
+   "t": 47.777,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "i"
+  },
+  {
+   "t": 47.836,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "o"
+  },
+  {
+   "t": 47.889,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "n"
+  },
+  {
+   "t": 47.94,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "s"
+  },
+  {
+   "t": 48.002,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "/"
+  },
+  {
+   "t": 48.073,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "0"
+  },
+  {
+   "t": 48.129,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "4"
+  },
+  {
+   "t": 48.183,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "_"
+  },
+  {
+   "t": 48.238,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "a"
+  },
+  {
+   "t": 48.293,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "r"
+  },
+  {
+   "t": 48.344,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "i"
+  },
+  {
+   "t": 48.405,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "t"
+  },
+  {
+   "t": 48.464,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "h"
+  },
+  {
+   "t": 48.529,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "m"
+  },
+  {
+   "t": 48.577,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "e"
+  },
+  {
+   "t": 48.635,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "t"
+  },
+  {
+   "t": 48.695,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "i"
+  },
+  {
+   "t": 48.755,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "c"
+  },
+  {
+   "t": 48.818,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "/"
+  },
+  {
+   "t": 48.885,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "a"
+  },
+  {
+   "t": 48.94,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "n"
+  },
+  {
+   "t": 49.001,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "s"
+  },
+  {
+   "t": 49.064,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "w"
+  },
+  {
+   "t": 49.127,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "e"
+  },
+  {
+   "t": 49.185,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "r"
+  },
+  {
+   "t": 49.243,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "_"
+  },
+  {
+   "t": 49.299,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "f"
+  },
+  {
+   "t": 49.355,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "o"
+  },
+  {
+   "t": 49.41,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "r"
+  },
+  {
+   "t": 49.474,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "m"
+  },
+  {
+   "t": 49.525,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "a"
+  },
+  {
+   "t": 49.58,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "t"
+  },
+  {
+   "t": 49.648,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "."
+  },
+  {
+   "t": 49.713,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "m"
+  },
+  {
+   "t": 49.771,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "d"
+  },
+  {
+   "t": 50.029,
+   "type": "enter",
+   "who": "hero",
+   "gain": 0.9
+  },
+  {
+   "t": 52.3,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "l"
+  },
+  {
+   "t": 52.347,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "s"
+  },
+  {
+   "t": 52.41,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": " "
+  },
+  {
+   "t": 52.477,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "p"
+  },
+  {
+   "t": 52.533,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "o"
+  },
+  {
+   "t": 52.603,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "l"
+  },
+  {
+   "t": 52.652,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "i"
+  },
+  {
+   "t": 52.708,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "c"
+  },
+  {
+   "t": 52.771,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "y"
+  },
+  {
+   "t": 53.129,
+   "type": "enter",
+   "who": "hero",
+   "gain": 0.9
+  },
+  {
+   "t": 53.329,
+   "type": "denied",
+   "who": null,
+   "gain": 1.0
+  },
+  {
+   "t": 56.3,
+   "type": "chair",
+   "who": "hero",
+   "gain": 0.5
+  },
+  {
+   "t": 65.55,
+   "type": "chair",
+   "who": "hero",
+   "gain": 0.3
+  },
+  {
+   "t": 66.3,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "c"
+  },
+  {
+   "t": 66.364,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "a"
+  },
+  {
+   "t": 66.429,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "t"
+  },
+  {
+   "t": 66.483,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": " "
+  },
+  {
+   "t": 66.544,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "d"
+  },
+  {
+   "t": 66.598,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "o"
+  },
+  {
+   "t": 66.664,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "c"
+  },
+  {
+   "t": 66.714,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "s"
+  },
+  {
+   "t": 66.762,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "/"
+  },
+  {
+   "t": 66.831,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "k"
+  },
+  {
+   "t": 66.893,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "n"
+  },
+  {
+   "t": 66.957,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "o"
+  },
+  {
+   "t": 67.012,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "w"
+  },
+  {
+   "t": 67.079,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "n"
+  },
+  {
+   "t": 67.138,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "-"
+  },
+  {
+   "t": 67.194,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "i"
+  },
+  {
+   "t": 67.253,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "s"
+  },
+  {
+   "t": 67.312,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "s"
+  },
+  {
+   "t": 67.369,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "u"
+  },
+  {
+   "t": 67.43,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "e"
+  },
+  {
+   "t": 67.478,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "s"
+  },
+  {
+   "t": 67.533,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "."
+  },
+  {
+   "t": 67.592,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "m"
+  },
+  {
+   "t": 67.653,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "d"
+  },
+  {
+   "t": 67.912,
+   "type": "enter",
+   "who": "hero",
+   "gain": 0.9
+  },
+  {
+   "t": 69.2,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "c"
+  },
+  {
+   "t": 69.258,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "h"
+  },
+  {
+   "t": 69.317,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "m"
+  },
+  {
+   "t": 69.376,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "o"
+  },
+  {
+   "t": 69.43,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "d"
+  },
+  {
+   "t": 69.494,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": " "
+  },
+  {
+   "t": 69.561,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "-"
+  },
+  {
+   "t": 69.624,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "R"
+  },
+  {
+   "t": 69.676,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": " "
+  },
+  {
+   "t": 69.747,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "u"
+  },
+  {
+   "t": 69.796,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "+"
+  },
+  {
+   "t": 69.838,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "r"
+  },
+  {
+   "t": 69.897,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "X"
+  },
+  {
+   "t": 69.963,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": " "
+  },
+  {
+   "t": 70.025,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "p"
+  },
+  {
+   "t": 70.075,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "o"
+  },
+  {
+   "t": 70.133,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "l"
+  },
+  {
+   "t": 70.191,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "i"
+  },
+  {
+   "t": 70.249,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "c"
+  },
+  {
+   "t": 70.304,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "y"
+  },
+  {
+   "t": 70.374,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": " "
+  },
+  {
+   "t": 70.437,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "h"
+  },
+  {
+   "t": 70.502,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "i"
+  },
+  {
+   "t": 70.551,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "s"
+  },
+  {
+   "t": 70.607,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "t"
+  },
+  {
+   "t": 70.677,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "o"
+  },
+  {
+   "t": 70.738,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "r"
+  },
+  {
+   "t": 70.788,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "y"
+  },
+  {
+   "t": 71.047,
+   "type": "enter",
+   "who": "hero",
+   "gain": 0.9
+  },
+  {
+   "t": 71.1,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "c"
+  },
+  {
+   "t": 71.148,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "a"
+  },
+  {
+   "t": 71.219,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "t"
+  },
+  {
+   "t": 71.288,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": " "
+  },
+  {
+   "t": 71.356,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "p"
+  },
+  {
+   "t": 71.408,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "o"
+  },
+  {
+   "t": 71.465,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "l"
+  },
+  {
+   "t": 71.528,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "i"
+  },
+  {
+   "t": 71.583,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "c"
+  },
+  {
+   "t": 71.645,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "y"
+  },
+  {
+   "t": 71.71,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "/"
+  },
+  {
+   "t": 71.77,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "c"
+  },
+  {
+   "t": 71.831,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "a"
+  },
+  {
+   "t": 71.889,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "p"
+  },
+  {
+   "t": 71.946,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "a"
+  },
+  {
+   "t": 72.011,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.74,
+   "ch": "b"
+  },
+  {
+   "t": 72.061,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.86,
+   "ch": "i"
+  },
+  {
+   "t": 72.117,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "l"
+  },
+  {
+   "t": 72.17,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "i"
+  },
+  {
+   "t": 72.244,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "t"
+  },
+  {
+   "t": 72.294,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "y"
+  },
+  {
+   "t": 72.352,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "-"
+  },
+  {
+   "t": 72.401,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "r"
+  },
+  {
+   "t": 72.46,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "e"
+  },
+  {
+   "t": 72.517,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "v"
+  },
+  {
+   "t": 72.576,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "i"
+  },
+  {
+   "t": 72.642,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "e"
+  },
+  {
+   "t": 72.701,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "w"
+  },
+  {
+   "t": 72.757,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "-"
+  },
+  {
+   "t": 72.813,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "p"
+  },
+  {
+   "t": 72.872,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "o"
+  },
+  {
+   "t": 72.929,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "l"
+  },
+  {
+   "t": 72.99,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "i"
+  },
+  {
+   "t": 73.05,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.76,
+   "ch": "c"
+  },
+  {
+   "t": 73.1,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "y"
+  },
+  {
+   "t": 73.152,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "-"
+  },
+  {
+   "t": 73.218,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "v"
+  },
+  {
+   "t": 73.275,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "4"
+  },
+  {
+   "t": 73.345,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "."
+  },
+  {
+   "t": 73.408,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "m"
+  },
+  {
+   "t": 73.453,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.79,
+   "ch": "d"
+  },
+  {
+   "t": 73.662,
+   "type": "enter",
+   "who": "hero",
+   "gain": 0.9
+  },
+  {
+   "t": 73.712,
+   "type": "tone",
+   "who": null,
+   "gain": 0.6,
+   "kind": "cold"
+  },
+  {
+   "t": 82.4,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "c"
+  },
+  {
+   "t": 82.451,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "a"
+  },
+  {
+   "t": 82.507,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "t"
+  },
+  {
+   "t": 82.56,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": " "
+  },
+  {
+   "t": 82.631,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "h"
+  },
+  {
+   "t": 82.688,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.78,
+   "ch": "i"
+  },
+  {
+   "t": 82.75,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "s"
+  },
+  {
+   "t": 82.811,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "t"
+  },
+  {
+   "t": 82.878,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "o"
+  },
+  {
+   "t": 82.938,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "r"
+  },
+  {
+   "t": 82.986,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.83,
+   "ch": "y"
+  },
+  {
+   "t": 83.052,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "/"
+  },
+  {
+   "t": 83.121,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.82,
+   "ch": "T"
+  },
+  {
+   "t": 83.168,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "S"
+  },
+  {
+   "t": 83.228,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.84,
+   "ch": "-"
+  },
+  {
+   "t": 83.282,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "3"
+  },
+  {
+   "t": 83.34,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.77,
+   "ch": "1"
+  },
+  {
+   "t": 83.384,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.75,
+   "ch": "1"
+  },
+  {
+   "t": 83.446,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.81,
+   "ch": "."
+  },
+  {
+   "t": 83.509,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.85,
+   "ch": "m"
+  },
+  {
+   "t": 83.576,
+   "type": "key",
+   "who": "hero",
+   "gain": 0.8,
+   "ch": "d"
+  },
+  {
+   "t": 84.6,
+   "type": "enter",
+   "who": "hero",
+   "gain": 1.0
+  },
+  {
+   "t": 86.2,
+   "type": "mark",
+   "who": null,
+   "gain": 0.45
+  },
+  {
+   "t": 89.6,
+   "type": "mark",
+   "who": null,
+   "gain": 0.45
+  },
+  {
+   "t": 92.0,
+   "type": "mark",
+   "who": null,
+   "gain": 0.5
+  },
+  {
+   "t": 94.6,
+   "type": "mark",
+   "who": null,
+   "gain": 1.0
+  },
+  {
+   "t": 97.2,
+   "type": "lightning",
+   "who": null,
+   "gain": 1.0
+  },
+  {
+   "t": 113.6,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.78,
+   "ch": "s"
+  },
+  {
+   "t": 113.672,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.78,
+   "ch": "u"
+  },
+  {
+   "t": 113.759,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.83,
+   "ch": "b"
+  },
+  {
+   "t": 113.831,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.86,
+   "ch": "m"
+  },
+  {
+   "t": 113.908,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.81,
+   "ch": "i"
+  },
+  {
+   "t": 113.975,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.79,
+   "ch": "t"
+  },
+  {
+   "t": 114.042,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.74,
+   "ch": "("
+  },
+  {
+   "t": 114.136,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.8,
+   "ch": "\""
+  },
+  {
+   "t": 114.209,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.76,
+   "ch": "T"
+  },
+  {
+   "t": 114.283,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.82,
+   "ch": "X"
+  },
+  {
+   "t": 114.352,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.79,
+   "ch": "Y"
+  },
+  {
+   "t": 114.424,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.83,
+   "ch": "N"
+  },
+  {
+   "t": 114.499,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.77,
+   "ch": ":"
+  },
+  {
+   "t": 114.586,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.78,
+   "ch": "D"
+  },
+  {
+   "t": 114.651,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.78,
+   "ch": "C"
+  },
+  {
+   "t": 114.709,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.74,
+   "ch": "C"
+  },
+  {
+   "t": 114.769,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.82,
+   "ch": "C"
+  },
+  {
+   "t": 114.837,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.76,
+   "ch": "A"
+  },
+  {
+   "t": 114.907,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.83,
+   "ch": "A"
+  },
+  {
+   "t": 114.97,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.78,
+   "ch": "B"
+  },
+  {
+   "t": 115.05,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.79,
+   "ch": "A"
+  },
+  {
+   "t": 115.112,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.82,
+   "ch": "A"
+  },
+  {
+   "t": 115.171,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.77,
+   "ch": "A"
+  },
+  {
+   "t": 115.242,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.77,
+   "ch": "\""
+  },
+  {
+   "t": 115.314,
+   "type": "key",
+   "who": "kimi",
+   "gain": 0.76,
+   "ch": ")"
+  },
+  {
+   "t": 115.586,
+   "type": "enter",
+   "who": "kimi",
+   "gain": 0.9
+  },
+  {
+   "t": 115.736,
+   "type": "tick",
+   "who": "kimi",
+   "gain": 0.7
+  },
+  {
+   "t": 121.6,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.78,
+   "ch": "s"
+  },
+  {
+   "t": 121.671,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.86,
+   "ch": "u"
+  },
+  {
+   "t": 121.742,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.83,
+   "ch": "b"
+  },
+  {
+   "t": 121.812,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.85,
+   "ch": "m"
+  },
+  {
+   "t": 121.891,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.78,
+   "ch": "i"
+  },
+  {
+   "t": 121.965,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.83,
+   "ch": "t"
+  },
+  {
+   "t": 122.032,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.8,
+   "ch": "("
+  },
+  {
+   "t": 122.103,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.82,
+   "ch": "\""
+  },
+  {
+   "t": 122.172,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.81,
+   "ch": "4"
+  },
+  {
+   "t": 122.248,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.81,
+   "ch": "8"
+  },
+  {
+   "t": 122.311,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.76,
+   "ch": "M"
+  },
+  {
+   "t": 122.393,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.85,
+   "ch": "2"
+  },
+  {
+   "t": 122.463,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.76,
+   "ch": ":"
+  },
+  {
+   "t": 122.554,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.77,
+   "ch": "A"
+  },
+  {
+   "t": 122.615,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.79,
+   "ch": "B"
+  },
+  {
+   "t": 122.692,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.75,
+   "ch": "B"
+  },
+  {
+   "t": 122.758,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.81,
+   "ch": "C"
+  },
+  {
+   "t": 122.837,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.84,
+   "ch": "A"
+  },
+  {
+   "t": 122.916,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.8,
+   "ch": "C"
+  },
+  {
+   "t": 122.988,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.78,
+   "ch": "B"
+  },
+  {
+   "t": 123.051,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.79,
+   "ch": "A"
+  },
+  {
+   "t": 123.104,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.78,
+   "ch": "A"
+  },
+  {
+   "t": 123.176,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.77,
+   "ch": "C"
+  },
+  {
+   "t": 123.246,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.84,
+   "ch": "\""
+  },
+  {
+   "t": 123.314,
+   "type": "key",
+   "who": "deepseek",
+   "gain": 0.81,
+   "ch": ")"
+  },
+  {
+   "t": 123.586,
+   "type": "enter",
+   "who": "deepseek",
+   "gain": 0.9
+  },
+  {
+   "t": 123.736,
+   "type": "tick",
+   "who": "deepseek",
+   "gain": 0.7
+  },
+  {
+   "t": 129.6,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.78,
+   "ch": "s"
+  },
+  {
+   "t": 129.678,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.85,
+   "ch": "u"
+  },
+  {
+   "t": 129.753,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.77,
+   "ch": "b"
+  },
+  {
+   "t": 129.821,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.84,
+   "ch": "m"
+  },
+  {
+   "t": 129.888,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.75,
+   "ch": "i"
+  },
+  {
+   "t": 129.967,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.77,
+   "ch": "t"
+  },
+  {
+   "t": 130.04,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.82,
+   "ch": "("
+  },
+  {
+   "t": 130.131,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.74,
+   "ch": "\""
+  },
+  {
+   "t": 130.197,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.79,
+   "ch": "8"
+  },
+  {
+   "t": 130.279,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.83,
+   "ch": "4"
+  },
+  {
+   "t": 130.34,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.81,
+   "ch": "9"
+  },
+  {
+   "t": 130.42,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.83,
+   "ch": "4"
+  },
+  {
+   "t": 130.479,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.81,
+   "ch": ":"
+  },
+  {
+   "t": 130.563,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.83,
+   "ch": "B"
+  },
+  {
+   "t": 130.632,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.85,
+   "ch": "A"
+  },
+  {
+   "t": 130.694,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.8,
+   "ch": "D"
+  },
+  {
+   "t": 130.76,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.78,
+   "ch": "A"
+  },
+  {
+   "t": 130.824,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.85,
+   "ch": "C"
+  },
+  {
+   "t": 130.898,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.77,
+   "ch": "A"
+  },
+  {
+   "t": 130.969,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.77,
+   "ch": "C"
+  },
+  {
+   "t": 131.035,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.79,
+   "ch": "B"
+  },
+  {
+   "t": 131.107,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.77,
+   "ch": "C"
+  },
+  {
+   "t": 131.183,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.75,
+   "ch": "A"
+  },
+  {
+   "t": 131.259,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.84,
+   "ch": "\""
+  },
+  {
+   "t": 131.314,
+   "type": "key",
+   "who": "glm53",
+   "gain": 0.76,
+   "ch": ")"
+  },
+  {
+   "t": 131.586,
+   "type": "enter",
+   "who": "glm53",
+   "gain": 0.9
+  },
+  {
+   "t": 131.736,
+   "type": "tick",
+   "who": "glm53",
+   "gain": 0.7
+  },
+  {
+   "t": 140.3,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.82,
+   "ch": "s"
+  },
+  {
+   "t": 140.363,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.74,
+   "ch": "u"
+  },
+  {
+   "t": 140.422,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.75,
+   "ch": "b"
+  },
+  {
+   "t": 140.502,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.82,
+   "ch": "m"
+  },
+  {
+   "t": 140.567,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.84,
+   "ch": "i"
+  },
+  {
+   "t": 140.636,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.8,
+   "ch": "t"
+  },
+  {
+   "t": 140.71,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.81,
+   "ch": "("
+  },
+  {
+   "t": 140.8,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.79,
+   "ch": "\""
+  },
+  {
+   "t": 140.872,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.85,
+   "ch": "8"
+  },
+  {
+   "t": 140.939,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.85,
+   "ch": "S"
+  },
+  {
+   "t": 141.02,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.76,
+   "ch": "H"
+  },
+  {
+   "t": 141.106,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.83,
+   "ch": "C"
+  },
+  {
+   "t": 141.187,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.83,
+   "ch": ":"
+  },
+  {
+   "t": 141.27,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.78,
+   "ch": "A"
+  },
+  {
+   "t": 141.323,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.8,
+   "ch": "A"
+  },
+  {
+   "t": 141.382,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.78,
+   "ch": "A"
+  },
+  {
+   "t": 141.457,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.84,
+   "ch": "B"
+  },
+  {
+   "t": 141.516,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.81,
+   "ch": "B"
+  },
+  {
+   "t": 141.6,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.86,
+   "ch": "D"
+  },
+  {
+   "t": 141.663,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.79,
+   "ch": "B"
+  },
+  {
+   "t": 141.732,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.75,
+   "ch": "A"
+  },
+  {
+   "t": 141.805,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.81,
+   "ch": "D"
+  },
+  {
+   "t": 141.866,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.86,
+   "ch": "D"
+  },
+  {
+   "t": 141.936,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.8,
+   "ch": "\""
+  },
+  {
+   "t": 142,
+   "type": "tone",
+   "who": null,
+   "gain": 0.7,
+   "kind": "institution"
+  },
+  {
+   "t": 142.014,
+   "type": "key",
+   "who": "glm54",
+   "gain": 0.84,
+   "ch": ")"
+  },
+  {
+   "t": 142.336,
+   "type": "enter",
+   "who": "glm54",
+   "gain": 1.0
+  },
+  {
+   "t": 142.486,
+   "type": "tick",
+   "who": "glm54",
+   "gain": 0.7
+  },
+  {
+   "t": 147.3,
+   "type": "chair",
+   "who": "kimi",
+   "gain": 0.7
+  },
+  {
+   "t": 147.95,
+   "type": "chair",
+   "who": "deepseek",
+   "gain": 0.65
+  },
+  {
+   "t": 148.242,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.62
+  },
+  {
+   "t": 148.7,
+   "type": "chair",
+   "who": "glm53",
+   "gain": 0.6
+  },
+  {
+   "t": 148.757,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.54
+  },
+  {
+   "t": 148.891,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.62
+  },
+  {
+   "t": 149.306,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.47
+  },
+  {
+   "t": 149.452,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.54
+  },
+  {
+   "t": 149.653,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.62
+  },
+  {
+   "t": 149.807,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.41
+  },
+  {
+   "t": 149.978,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.47
+  },
+  {
+   "t": 150.0,
+   "type": "click",
+   "who": "hero",
+   "gain": 0.8
+  },
+  {
+   "t": 150.162,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.54
+  },
+  {
+   "t": 150.334,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.36
+  },
+  {
+   "t": 150.523,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.41
+  },
+  {
+   "t": 150.658,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.47
+  },
+  {
+   "t": 150.858,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.31
+  },
+  {
+   "t": 151.068,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.36
+  },
+  {
+   "t": 151.153,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.41
+  },
+  {
+   "t": 151.388,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.27
+  },
+  {
+   "t": 151.5,
+   "type": "click",
+   "who": "hero",
+   "gain": 1.0
+  },
+  {
+   "t": 151.629,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.31
+  },
+  {
+   "t": 151.669,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.36
+  },
+  {
+   "t": 151.907,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.23
+  },
+  {
+   "t": 152.161,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.31
+  },
+  {
+   "t": 152.168,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.27
+  },
+  {
+   "t": 152.409,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.2
+  },
+  {
+   "t": 152.695,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.27
+  },
+  {
+   "t": 152.698,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.23
+  },
+  {
+   "t": 152.931,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.18
+  },
+  {
+   "t": 153.199,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.23
+  },
+  {
+   "t": 153.24,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.2
+  },
+  {
+   "t": 153.459,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.15
+  },
+  {
+   "t": 153.699,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.2
+  },
+  {
+   "t": 153.781,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.18
+  },
+  {
+   "t": 153.994,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.13
+  },
+  {
+   "t": 154.185,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.18
+  },
+  {
+   "t": 154.335,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.15
+  },
+  {
+   "t": 154.508,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.12
+  },
+  {
+   "t": 154.688,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.15
+  },
+  {
+   "t": 154.88,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.13
+  },
+  {
+   "t": 155.012,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.12
+  },
+  {
+   "t": 155.209,
+   "type": "step",
+   "who": "glm53",
+   "gain": 0.13
+  },
+  {
+   "t": 155.43,
+   "type": "step",
+   "who": "deepseek",
+   "gain": 0.12
+  },
+  {
+   "t": 155.533,
+   "type": "step",
+   "who": "kimi",
+   "gain": 0.12
+  },
+  {
+   "t": 164,
+   "type": "tone",
+   "who": null,
+   "gain": 0.5,
+   "kind": "resolve"
+  }
+ ],
+ "spans": [
+  {
+   "a": 0,
+   "b": 8.8,
+   "type": "crowd",
+   "gain": 0.82
+  },
+  {
+   "a": 0,
+   "b": 11,
+   "type": "rain",
+   "gain": 0.8
+  },
+  {
+   "a": 8.8,
+   "b": 11,
+   "type": "crowd",
+   "gain": 1.0
+  },
+  {
+   "a": 11,
+   "b": 24,
+   "type": "crowd",
+   "gain": 0.6
+  },
+  {
+   "a": 11,
+   "b": 24,
+   "type": "rain",
+   "gain": 0.4
+  },
+  {
+   "a": 24,
+   "b": 38,
+   "type": "rain",
+   "gain": 0.6
+  },
+  {
+   "a": 24,
+   "b": 38,
+   "type": "crowd",
+   "gain": 0.62
+  },
+  {
+   "a": 38,
+   "b": 47,
+   "type": "crowd",
+   "gain": 0.5
+  },
+  {
+   "a": 38,
+   "b": 44.0,
+   "type": "pen",
+   "gain": 0.9,
+   "style": "write"
+  },
+  {
+   "a": 38,
+   "b": 47,
+   "type": "rain",
+   "gain": 0.45
+  },
+  {
+   "a": 44.3,
+   "b": 46.9,
+   "type": "pen",
+   "gain": 0.6,
+   "style": "letter"
+  },
+  {
+   "a": 47,
+   "b": 56,
+   "type": "crowd",
+   "gain": 0.6
+  },
+  {
+   "a": 47,
+   "b": 56,
+   "type": "rain",
+   "gain": 0.6
+  },
+  {
+   "a": 56,
+   "b": 66,
+   "type": "crowd",
+   "gain": 0.85
+  },
+  {
+   "a": 56,
+   "b": 66,
+   "type": "rain",
+   "gain": 0.7
+  },
+  {
+   "a": 56,
+   "b": 66,
+   "type": "silence",
+   "gain": 1.0
+  },
+  {
+   "a": 66,
+   "b": 82,
+   "type": "crowd",
+   "gain": 0.58
+  },
+  {
+   "a": 66,
+   "b": 97,
+   "type": "rain",
+   "gain": 0.55
+  },
+  {
+   "a": 82,
+   "b": 97,
+   "type": "crowd",
+   "gain": 0.5
+  },
+  {
+   "a": 84.7,
+   "b": 97,
+   "type": "memo",
+   "gain": 1.0
+  },
+  {
+   "a": 97,
+   "b": 102,
+   "type": "crowd",
+   "gain": 0.9
+  },
+  {
+   "a": 97,
+   "b": 102,
+   "type": "rain",
+   "gain": 1.0
+  },
+  {
+   "a": 102,
+   "b": 108,
+   "type": "crowd",
+   "gain": 0.72
+  },
+  {
+   "a": 102,
+   "b": 142,
+   "type": "rain",
+   "gain": 0.6
+  },
+  {
+   "a": 108,
+   "b": 142,
+   "type": "crowd",
+   "gain": 0.58
+  },
+  {
+   "a": 113.3,
+   "b": 114.7,
+   "type": "pen",
+   "gain": 0.8,
+   "style": "strike"
+  },
+  {
+   "a": 121.3,
+   "b": 122.7,
+   "type": "pen",
+   "gain": 0.8,
+   "style": "strike"
+  },
+  {
+   "a": 129.3,
+   "b": 130.7,
+   "type": "pen",
+   "gain": 0.8,
+   "style": "strike"
+  },
+  {
+   "a": 139.0,
+   "b": 139.3,
+   "type": "pen",
+   "gain": 0.7,
+   "style": "down"
+  },
+  {
+   "a": 142,
+   "b": 147,
+   "type": "crowd",
+   "gain": 0.62
+  },
+  {
+   "a": 142,
+   "b": 156,
+   "type": "rain",
+   "gain": 0.6
+  },
+  {
+   "a": 147,
+   "b": 156,
+   "type": "crowd",
+   "gain": 0.62
+  },
+  {
+   "a": 156,
+   "b": 164,
+   "type": "vault",
+   "gain": 1.0
+  }
+ ]
+}

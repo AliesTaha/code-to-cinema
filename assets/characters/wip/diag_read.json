@@ -1,0 +1,306 @@
+{
+ "pose": "read",
+ "world": false,
+ "ik": {
+  "reachL": 0,
+  "reachR": 0,
+  "look": {
+   "yaw": -0.000008206821904808614,
+   "pitch": -2.604588888816499
+  },
+  "legReachL": 0,
+  "legReachR": 0
+ },
+ "joints": {
+  "Hips": [
+   0,
+   0.6438,
+   0
+  ],
+  "Spine2": [
+   0,
+   0.9387,
+   0.0077
+  ],
+  "Neck": [
+   0,
+   1.1046,
+   0.0382
+  ],
+  "Head": [
+   0,
+   1.1862,
+   0.0918
+  ],
+  "LeftArm": [
+   0.154,
+   1.0471,
+   0.0181
+  ],
+  "LeftForeArm": [
+   0.2989,
+   0.8095,
+   0.0243
+  ],
+  "LeftHand": [
+   0.1737,
+   0.7749,
+   0.276
+  ],
+  "RightArm": [
+   -0.154,
+   1.0471,
+   0.0181
+  ],
+  "RightForeArm": [
+   -0.2989,
+   0.8095,
+   0.0243
+  ],
+  "RightHand": [
+   -0.1737,
+   0.7749,
+   0.276
+  ],
+  "LeftUpLeg": [
+   0.0821,
+   0.5767,
+   -0.0176
+  ],
+  "LeftLeg": [
+   0.098,
+   0.5304,
+   0.4234
+  ],
+  "LeftFoot": [
+   0.105,
+   0.0876,
+   0.47
+  ],
+  "RightLeg": [
+   -0.098,
+   0.5304,
+   0.4234
+  ],
+  "RightFoot": [
+   -0.105,
+   0.0876,
+   0.47
+  ]
+ },
+ "angles": {
+  "elbowL": 83.9054,
+  "elbowR": 83.9051,
+  "kneeL": 102.0331,
+  "kneeR": 102.0332,
+  "hipL": 89.7768,
+  "wristL_bend": 14.2624,
+  "wristR_bend": 14.2624,
+  "shoulderAbductL": 31.3987,
+  "chestPitch": 19,
+  "headPitchDown": 16.3954
+ },
+ "eye": [
+  0,
+  1.2215,
+  0.1989
+ ],
+ "gazeErrorDeg": 0.0461,
+ "armTargetErrorL_mm": 0,
+ "armPointL": [
+  0.17,
+  0.743,
+  0.29
+ ],
+ "ankleErrorL_mm": 0,
+ "armTargetErrorR_mm": 0,
+ "armPointR": [
+  -0.17,
+  0.743,
+  0.29
+ ],
+ "ankleErrorR_mm": 0,
+ "lowest": {
+  "footL": {
+   "y": 0,
+   "at": [
+    0.1081,
+    0,
+    0.5813
+   ],
+   "bone": "LeftFoot"
+  },
+  "footR": {
+   "y": 0,
+   "at": [
+    -0.1081,
+    0,
+    0.5813
+   ],
+   "bone": "RightFoot"
+  },
+  "pelvis": {
+   "y": 0.4614,
+   "at": [
+    0,
+    0.4614,
+    0.0005
+   ],
+   "bone": "Hips"
+  },
+  "thighL": {
+   "y": 0.4647,
+   "at": [
+    0.1343,
+    0.4647,
+    0.1032
+   ],
+   "bone": "LeftUpLeg"
+  },
+  "thighR": {
+   "y": 0.4647,
+   "at": [
+    -0.1343,
+    0.4647,
+    0.1032
+   ],
+   "bone": "RightUpLeg"
+  },
+  "handL": {
+   "y": 0.7392,
+   "at": [
+    0.1571,
+    0.7392,
+    0.428
+   ],
+   "bone": "LeftHandPinky3"
+  },
+  "handR": {
+   "y": 0.7392,
+   "at": [
+    -0.1571,
+    0.7392,
+    0.428
+   ],
+   "bone": "RightHandPinky3"
+  },
+  "forearmL": {
+   "y": 0.7537,
+   "at": [
+    0.212,
+    0.7537,
+    0.2505
+   ],
+   "bone": "LeftForeArm"
+  },
+  "forearmR": {
+   "y": 0.7537,
+   "at": [
+    -0.212,
+    0.7537,
+    0.2505
+   ],
+   "bone": "RightForeArm"
+  }
+ },
+ "chestFrontZ": 0.1473,
+ "bellyFrontZ": 0.1173,
+ "headTopY": 1.3891,
+ "fingertipsY": {
+  "Lthumb": [
+   0.0806,
+   0.757,
+   0.3564
+  ],
+  "Lindex": [
+   0.0799,
+   0.7524,
+   0.4144
+  ],
+  "Lmiddle": [
+   0.102,
+   0.7507,
+   0.4324
+  ],
+  "Lring": [
+   0.1283,
+   0.7489,
+   0.4307
+  ],
+  "Lpinky": [
+   0.1575,
+   0.7489,
+   0.4247
+  ],
+  "Rthumb": [
+   -0.0806,
+   0.7571,
+   0.3563
+  ],
+  "Rindex": [
+   -0.0799,
+   0.7524,
+   0.4144
+  ],
+  "Rmiddle": [
+   -0.102,
+   0.7507,
+   0.4324
+  ],
+  "Rring": [
+   -0.1283,
+   0.7489,
+   0.4307
+  ],
+  "Rpinky": [
+   -0.1575,
+   0.7489,
+   0.4247
+  ]
+ },
+ "penetration": {
+  "seat": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "chair back": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "desk top": {
+   "vertsInside": 24,
+   "maxDepth_mm": 0.8322,
+   "bones": {
+    "LeftHandPinky3": 0.8025,
+    "RightHandPinky3": 0.8322
+   }
+  },
+  "desk side L": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "desk side R": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "keyboard": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "monitor": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "monitor base": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  }
+ }
+}

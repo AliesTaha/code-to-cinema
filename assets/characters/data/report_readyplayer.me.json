@@ -1,0 +1,417 @@
+{
+ "model": "/assets/characters/readyplayer.me.glb",
+ "sub": null,
+ "facing": [
+  0,
+  0,
+  1
+ ],
+ "bboxRest": {
+  "min": [
+   -0.5315,
+   -0.0008,
+   -0.1536
+  ],
+  "max": [
+   0.5315,
+   1.8725,
+   0.2264
+  ],
+  "size": [
+   1.0629,
+   1.8733,
+   0.38
+  ]
+ },
+ "meshes": [
+  {
+   "name": "EyeLeft",
+   "type": "SkinnedMesh",
+   "vertices": 120,
+   "triangles": 206,
+   "material": "Wolf3D_Eye",
+   "attributes": [
+    "position",
+    "uv",
+    "normal",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 2,
+   "bones": 67
+  },
+  {
+   "name": "EyeRight",
+   "type": "SkinnedMesh",
+   "vertices": 120,
+   "triangles": 206,
+   "material": "Wolf3D_Eye",
+   "attributes": [
+    "skinWeight",
+    "position",
+    "uv",
+    "normal",
+    "skinIndex"
+   ],
+   "morphTargets": 2,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Head",
+   "type": "SkinnedMesh",
+   "vertices": 2162,
+   "triangles": 4094,
+   "material": "Wolf3D_Skin",
+   "attributes": [
+    "position",
+    "uv",
+    "normal",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 2,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Teeth",
+   "type": "SkinnedMesh",
+   "vertices": 84,
+   "triangles": 100,
+   "material": "Wolf3D_Teeth",
+   "attributes": [
+    "position",
+    "uv",
+    "normal",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 2,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Beard",
+   "type": "SkinnedMesh",
+   "vertices": 143,
+   "triangles": 236,
+   "material": "Wolf3D_Beard",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 2,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Headwear",
+   "type": "SkinnedMesh",
+   "vertices": 1486,
+   "triangles": 2498,
+   "material": "Wolf3D_Headwear",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Body",
+   "type": "SkinnedMesh",
+   "vertices": 1108,
+   "triangles": 1674,
+   "material": "Wolf3D_Body",
+   "attributes": [
+    "position",
+    "normal",
+    "tangent",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Outfit_Bottom",
+   "type": "SkinnedMesh",
+   "vertices": 1418,
+   "triangles": 2236,
+   "material": "Wolf3D_Outfit_Bottom",
+   "attributes": [
+    "position",
+    "normal",
+    "tangent",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Outfit_Footwear",
+   "type": "SkinnedMesh",
+   "vertices": 704,
+   "triangles": 1148,
+   "material": "Wolf3D_Outfit_Footwear",
+   "attributes": [
+    "position",
+    "normal",
+    "tangent",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 67
+  },
+  {
+   "name": "Wolf3D_Outfit_Top",
+   "type": "SkinnedMesh",
+   "vertices": 2251,
+   "triangles": 3419,
+   "material": "Wolf3D_Outfit_Top",
+   "attributes": [
+    "position",
+    "normal",
+    "tangent",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 67
+  }
+ ],
+ "materials": [
+  {
+   "name": "Wolf3D_Eye",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0,
+   "roughness": 1,
+   "map": true,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Skin",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0,
+   "roughness": 0.7,
+   "map": true,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Teeth",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0,
+   "roughness": 1,
+   "map": true,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Double",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Beard",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0.12727272510528564,
+   "roughness": 0.5318,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Headwear",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0,
+   "roughness": 1,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": true,
+   "metalnessMap": true,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Double",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Body",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0,
+   "roughness": 0.6982,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Outfit_Bottom",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 1,
+   "roughness": 1,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": true,
+   "metalnessMap": true,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Outfit_Footwear",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0,
+   "roughness": 1,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": true,
+   "metalnessMap": true,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Wolf3D_Outfit_Top",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 1,
+   "roughness": 1,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": true,
+   "metalnessMap": true,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  }
+ ],
+ "skeletons": [
+  {
+   "usedBy": [
+    "EyeLeft",
+    "EyeRight",
+    "Wolf3D_Head",
+    "Wolf3D_Teeth",
+    "Wolf3D_Beard",
+    "Wolf3D_Headwear",
+    "Wolf3D_Body",
+    "Wolf3D_Outfit_Bottom",
+    "Wolf3D_Outfit_Footwear",
+    "Wolf3D_Outfit_Top"
+   ],
+   "bones": [
+    "Hips",
+    "Spine",
+    "Spine1",
+    "Spine2",
+    "Neck",
+    "Head",
+    "HeadTop_End",
+    "LeftEye",
+    "RightEye",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandThumb4",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandIndex4",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandMiddle4",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandRing4",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "LeftHandPinky4",
+    "RightShoulder",
+    "RightArm",
+    "RightForeArm",
+    "RightHand",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandThumb4",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandIndex4",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandMiddle4",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandRing4",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3",
+    "RightHandPinky4",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "LeftToe_End",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase",
+    "RightToe_End"
+   ]
+  }
+ ],
+ "clips": [],
+ "triangles": 15817,
+ "vertices": 9596
+}

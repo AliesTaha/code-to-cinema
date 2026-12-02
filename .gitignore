@@ -1,0 +1,16 @@
+node_modules/
+out/
+versions/
+.DS_Store
+__pycache__/
+*.pyc
+assets/intro/
+assets/textures/*/
+!assets/textures/_tools/
+assets/textures_4k/
+assets/models/
+assets/hdri/
+*.wav
+*.mp3
+*.m4a
+*.mp4

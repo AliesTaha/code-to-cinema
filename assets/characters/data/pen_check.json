@@ -1,0 +1,80 @@
+{
+ "penLocal": {
+  "tip": [
+   -0.1115,
+   -0.0952,
+   0.0026
+  ],
+  "dir": [
+   0.2055,
+   0.8992,
+   0.3863
+  ],
+  "grip": [
+   -0.1053,
+   -0.0682,
+   0.0142
+  ]
+ },
+ "shaftRadius_mm": 4.2,
+ "closestVertex_mm": {
+  "Index3": [
+   3.9628,
+   "at s=30.3027"
+  ],
+  "Thumb3": [
+   4.2207,
+   "at s=42.0726"
+  ],
+  "Middle3": [
+   4.2437,
+   "at s=29.6712"
+  ],
+  "Index1": [
+   4.704,
+   "at s=88.4696"
+  ],
+  "": [
+   4.8661,
+   "at s=104.6152"
+  ],
+  "Thumb2": [
+   8.2233,
+   "at s=61.0627"
+  ],
+  "Index2": [
+   9.6279,
+   "at s=46.216"
+  ],
+  "Middle2": [
+   12.8976,
+   "at s=38.5564"
+  ],
+  "Middle1": [
+   25.332,
+   "at s=67.9331"
+  ]
+ },
+ "pads_mm": {
+  "thumb": {
+   "padToAxis": 3.3562,
+   "padAlong": 39.6894,
+   "tipCentreToAxis": 12.8557
+  },
+  "index": {
+   "padToAxis": 8.003,
+   "padAlong": 32.6686,
+   "tipCentreToAxis": 12.9336
+  },
+  "middle": {
+   "padToAxis": 18.2897,
+   "padAlong": 31.9842,
+   "tipCentreToAxis": 13.4345
+  },
+  "ring": {
+   "padToAxis": 51.2897,
+   "padAlong": 46.0649,
+   "tipCentreToAxis": 48.7936
+  }
+ }
+}

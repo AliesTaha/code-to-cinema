@@ -1,0 +1,208 @@
+{
+ "model": "/assets/characters/Xbot.glb",
+ "sub": null,
+ "facing": [
+  0,
+  0,
+  1
+ ],
+ "bboxRest": {
+  "min": [
+   -0.9026,
+   -0.0032,
+   -0.1437
+  ],
+  "max": [
+   0.9026,
+   1.806,
+   0.177
+  ],
+  "size": [
+   1.8051,
+   1.8093,
+   0.3207
+  ]
+ },
+ "meshes": [
+  {
+   "name": "Beta_Joints",
+   "type": "SkinnedMesh",
+   "vertices": 12473,
+   "triangles": 20840,
+   "material": "Beta_Joints_MAT",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 67
+  },
+  {
+   "name": "Beta_Surface",
+   "type": "SkinnedMesh",
+   "vertices": 15901,
+   "triangles": 28272,
+   "material": "asdf1:Beta_HighLimbsGeoSG2",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 67
+  }
+ ],
+ "materials": [
+  {
+   "name": "Beta_Joints_MAT",
+   "type": "MeshStandardMaterial",
+   "color": "#9c6359",
+   "metalness": 0.5,
+   "roughness": 0.8586,
+   "map": false,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Double",
+   "transparent": false
+  },
+  {
+   "name": "asdf1:Beta_HighLimbsGeoSG2",
+   "type": "MeshStandardMaterial",
+   "color": "#ec958c",
+   "metalness": 0,
+   "roughness": 0.8083,
+   "map": false,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Double",
+   "transparent": false
+  }
+ ],
+ "skeletons": [
+  {
+   "usedBy": [
+    "Beta_Joints",
+    "Beta_Surface"
+   ],
+   "bones": [
+    "mixamorigHips",
+    "mixamorigSpine",
+    "mixamorigSpine1",
+    "mixamorigSpine2",
+    "mixamorigNeck",
+    "mixamorigHead",
+    "mixamorigHeadTop_End",
+    "mixamorigLeftEye",
+    "mixamorigRightEye",
+    "mixamorigLeftShoulder",
+    "mixamorigLeftArm",
+    "mixamorigLeftForeArm",
+    "mixamorigLeftHand",
+    "mixamorigLeftHandThumb1",
+    "mixamorigLeftHandThumb2",
+    "mixamorigLeftHandThumb3",
+    "mixamorigLeftHandThumb4",
+    "mixamorigLeftHandIndex1",
+    "mixamorigLeftHandIndex2",
+    "mixamorigLeftHandIndex3",
+    "mixamorigLeftHandIndex4",
+    "mixamorigLeftHandMiddle1",
+    "mixamorigLeftHandMiddle2",
+    "mixamorigLeftHandMiddle3",
+    "mixamorigLeftHandMiddle4",
+    "mixamorigLeftHandRing1",
+    "mixamorigLeftHandRing2",
+    "mixamorigLeftHandRing3",
+    "mixamorigLeftHandRing4",
+    "mixamorigLeftHandPinky1",
+    "mixamorigLeftHandPinky2",
+    "mixamorigLeftHandPinky3",
+    "mixamorigLeftHandPinky4",
+    "mixamorigRightShoulder",
+    "mixamorigRightArm",
+    "mixamorigRightForeArm",
+    "mixamorigRightHand",
+    "mixamorigRightHandPinky1",
+    "mixamorigRightHandPinky2",
+    "mixamorigRightHandPinky3",
+    "mixamorigRightHandPinky4",
+    "mixamorigRightHandRing1",
+    "mixamorigRightHandRing2",
+    "mixamorigRightHandRing3",
+    "mixamorigRightHandRing4",
+    "mixamorigRightHandMiddle1",
+    "mixamorigRightHandMiddle2",
+    "mixamorigRightHandMiddle3",
+    "mixamorigRightHandMiddle4",
+    "mixamorigRightHandIndex1",
+    "mixamorigRightHandIndex2",
+    "mixamorigRightHandIndex3",
+    "mixamorigRightHandIndex4",
+    "mixamorigRightHandThumb1",
+    "mixamorigRightHandThumb2",
+    "mixamorigRightHandThumb3",
+    "mixamorigRightHandThumb4",
+    "mixamorigLeftUpLeg",
+    "mixamorigLeftLeg",
+    "mixamorigLeftFoot",
+    "mixamorigLeftToeBase",
+    "mixamorigLeftToe_End",
+    "mixamorigRightUpLeg",
+    "mixamorigRightLeg",
+    "mixamorigRightFoot",
+    "mixamorigRightToeBase",
+    "mixamorigRightToe_End"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "agree",
+   "duration": 1.8333,
+   "tracks": 201
+  },
+  {
+   "name": "headShake",
+   "duration": 2.5667,
+   "tracks": 201
+  },
+  {
+   "name": "idle",
+   "duration": 2.5,
+   "tracks": 201
+  },
+  {
+   "name": "run",
+   "duration": 0.7,
+   "tracks": 201
+  },
+  {
+   "name": "sad_pose",
+   "duration": 0.0667,
+   "tracks": 201
+  },
+  {
+   "name": "sneak_pose",
+   "duration": 0.0667,
+   "tracks": 201
+  },
+  {
+   "name": "walk",
+   "duration": 0.9667,
+   "tracks": 201
+  }
+ ],
+ "triangles": 49112,
+ "vertices": 28374
+}

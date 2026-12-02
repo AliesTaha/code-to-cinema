@@ -1,0 +1,178 @@
+{
+ "model": "/assets/characters/kira.glb",
+ "sub": "Kira",
+ "facing": [
+  -1,
+  0,
+  0
+ ],
+ "bboxRest": {
+  "min": [
+   1.5231,
+   0.0242,
+   -0.4867
+  ],
+  "max": [
+   2.2608,
+   1.3931,
+   0.007
+  ],
+  "size": [
+   0.7376,
+   1.369,
+   0.4936
+  ]
+ },
+ "meshes": [
+  {
+   "name": "Kira_Feet",
+   "type": "Mesh",
+   "vertices": 424,
+   "triangles": 204,
+   "material": "Mat_Kira.002",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "color"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "Kira_Hair_A",
+   "type": "SkinnedMesh",
+   "vertices": 473,
+   "triangles": 219,
+   "material": "Mat_Kira.002",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "color",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 23
+  },
+  {
+   "name": "Kira_Head_B",
+   "type": "SkinnedMesh",
+   "vertices": 1228,
+   "triangles": 584,
+   "material": "Mat_Kira.002",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "color",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 23
+  },
+  {
+   "name": "Kira_Pants_B",
+   "type": "Mesh",
+   "vertices": 680,
+   "triangles": 324,
+   "material": "Mat_Kira.002",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "color"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "Kira_Shirt_left",
+   "type": "SkinnedMesh",
+   "vertices": 1024,
+   "triangles": 490,
+   "material": "Mat_Kira.002",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "color",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 23
+  },
+  {
+   "name": "Kira_Shirt_right",
+   "type": "Mesh",
+   "vertices": 1024,
+   "triangles": 490,
+   "material": "Mat_Kira.002",
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "color"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  }
+ ],
+ "materials": [
+  {
+   "name": "Mat_Kira.002",
+   "type": "MeshStandardMaterial",
+   "color": "#ffffff",
+   "metalness": 0,
+   "roughness": 1,
+   "map": true,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": true,
+   "side": "Double",
+   "transparent": false
+  }
+ ],
+ "skeletons": [
+  {
+   "usedBy": [
+    "Kira_Hair_A",
+    "Kira_Head_B",
+    "Kira_Shirt_left"
+   ],
+   "bones": [
+    "spine_03",
+    "neck_01",
+    "head",
+    "Clavicle_l",
+    "Upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "index_01_l",
+    "index_02_l",
+    "index_03_l",
+    "thumb_01_l",
+    "thumb_02_l",
+    "thumb_03_l",
+    "middle_01_l",
+    "middle_02_l",
+    "middle_03_l",
+    "ring_01_l",
+    "ring_02_l",
+    "ring_03_l",
+    "pinky_01_l",
+    "pinky_02_l",
+    "pinky_03_l",
+    "target_hand_l"
+   ]
+  }
+ ],
+ "clips": [],
+ "triangles": 2311,
+ "vertices": 4853
+}

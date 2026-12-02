@@ -1,0 +1,149 @@
+{
+ "model": "/assets/characters/Michelle.glb",
+ "sub": null,
+ "facing": [
+  0.0032,
+  0,
+  1
+ ],
+ "bboxRest": {
+  "min": [
+   -0.7279,
+   -0.0028,
+   -0.1806
+  ],
+  "max": [
+   0.7279,
+   1.6616,
+   0.2065
+  ],
+  "size": [
+   1.4558,
+   1.6644,
+   0.3871
+  ]
+ },
+ "meshes": [
+  {
+   "name": "Ch03",
+   "type": "SkinnedMesh",
+   "vertices": 16340,
+   "triangles": 28106,
+   "material": "Ch03_Body",
+   "attributes": [
+    "position",
+    "uv",
+    "normal",
+    "skinIndex",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 65
+  }
+ ],
+ "materials": [
+  {
+   "name": "Ch03_Body",
+   "type": "MeshPhysicalMaterial",
+   "color": "#ffffff",
+   "metalness": 0.5,
+   "roughness": 1,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": true,
+   "metalnessMap": true,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Double",
+   "transparent": false
+  }
+ ],
+ "skeletons": [
+  {
+   "usedBy": [
+    "Ch03"
+   ],
+   "bones": [
+    "mixamorigHips",
+    "mixamorigSpine",
+    "mixamorigSpine1",
+    "mixamorigSpine2",
+    "mixamorigNeck",
+    "mixamorigHead",
+    "mixamorigHeadTop_End",
+    "mixamorigLeftShoulder",
+    "mixamorigLeftArm",
+    "mixamorigLeftForeArm",
+    "mixamorigLeftHand",
+    "mixamorigLeftHandThumb1",
+    "mixamorigLeftHandThumb2",
+    "mixamorigLeftHandThumb3",
+    "mixamorigLeftHandThumb4",
+    "mixamorigLeftHandIndex1",
+    "mixamorigLeftHandIndex2",
+    "mixamorigLeftHandIndex3",
+    "mixamorigLeftHandIndex4",
+    "mixamorigLeftHandMiddle1",
+    "mixamorigLeftHandMiddle2",
+    "mixamorigLeftHandMiddle3",
+    "mixamorigLeftHandMiddle4",
+    "mixamorigLeftHandRing1",
+    "mixamorigLeftHandRing2",
+    "mixamorigLeftHandRing3",
+    "mixamorigLeftHandRing4",
+    "mixamorigLeftHandPinky1",
+    "mixamorigLeftHandPinky2",
+    "mixamorigLeftHandPinky3",
+    "mixamorigLeftHandPinky4",
+    "mixamorigRightShoulder",
+    "mixamorigRightArm",
+    "mixamorigRightForeArm",
+    "mixamorigRightHand",
+    "mixamorigRightHandThumb1",
+    "mixamorigRightHandThumb2",
+    "mixamorigRightHandThumb3",
+    "mixamorigRightHandThumb4",
+    "mixamorigRightHandIndex1",
+    "mixamorigRightHandIndex2",
+    "mixamorigRightHandIndex3",
+    "mixamorigRightHandIndex4",
+    "mixamorigRightHandMiddle1",
+    "mixamorigRightHandMiddle2",
+    "mixamorigRightHandMiddle3",
+    "mixamorigRightHandMiddle4",
+    "mixamorigRightHandRing1",
+    "mixamorigRightHandRing2",
+    "mixamorigRightHandRing3",
+    "mixamorigRightHandRing4",
+    "mixamorigRightHandPinky1",
+    "mixamorigRightHandPinky2",
+    "mixamorigRightHandPinky3",
+    "mixamorigRightHandPinky4",
+    "mixamorigLeftUpLeg",
+    "mixamorigLeftLeg",
+    "mixamorigLeftFoot",
+    "mixamorigLeftToeBase",
+    "mixamorigLeftToe_End",
+    "mixamorigRightUpLeg",
+    "mixamorigRightLeg",
+    "mixamorigRightFoot",
+    "mixamorigRightToeBase",
+    "mixamorigRightToe_End"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "SambaDance",
+   "duration": 18.2333,
+   "tracks": 195
+  },
+  {
+   "name": "TPose",
+   "duration": 0.0667,
+   "tracks": 195
+  }
+ ],
+ "triangles": 28106,
+ "vertices": 16340
+}

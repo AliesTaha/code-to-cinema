@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset="utf-8"><title>android pose proof</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#000}</style></head><body><canvas id="film"></canvas>
+<script type="module">
+// pose_test.html: proof and test bench for assets/characters/pose.js (the Xbot android rig).
+//   node tools/render.mjs still --page assets/characters/pose_test.html --q "pose=seated&views=front" --w 1280 --h 720 --out assets/characters/pose_seated_front.png
+//   node tools/render.mjs eval  --page assets/characters/pose_test.html --q "pose=seated" --js "window.__film.diag()"
+// Query:  pose  = seated | pen | read | standing | walk | idleclip | standup | tpose
+//         views = comma list of front, side, right, three, back, top, hands, handsR, face, close   (several views tile the frame)
+//         mat   = clay (default) | film | orig          t is the animation time (seconds) passed by the harness
+//         smooth = N [&smoothBones=Head,...]  subdivide the shells N times (smooth.js);  face=1 draws the visor / LED-eye prototype
+//         world = 1  puts android + furniture under an arbitrary transform and feeds WORLD-space targets (IK world-space test)
+//         any pose parameter of seatedPose/standingPose can be overridden as p.<name>=<json>, e.g. p.lean=25&p.hunch=1
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadAndroid, seatedPose, standingPose, lerpPose, typingHand, mixHand, HAND, DIM, hipsAboveSeat } from '/assets/characters/pose.js';
+import { applyFaceVisor } from '/assets/characters/face_proto.js';
+import { smoothSubdivide } from '/assets/characters/smooth.js';
+
+const q = new URLSearchParams(location.search); const W = +q.get('w') || 1280, H = +q.get('h') || 720;
+const POSE = q.get('pose') || 'seated', VIEWS = (q.get('views') || 'three').split(','), MAT = q.get('mat') || 'clay', WORLD = q.get('world') === '1';
+const OVERRIDE = {}; for (const [k, v] of q) if (k.startsWith('p.')) { try { OVERRIDE[k.slice(2)] = JSON.parse(v); } catch { OVERRIDE[k.slice(2)] = v; } }
+
+const canvas = document.getElementById('film');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(MAT === 'film' ? 0x05070a : 0x23262c);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = MAT === 'film' ? 0.22 : 0.5;
+const key = new THREE.SpotLight(MAT === 'film' ? 0xffc890 : 0xfff2e2, MAT === 'film' ? 60 : 55, 0, 0.5, 0.6, 2); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.012; scene.add(key, key.target);
+const rim = new THREE.DirectionalLight(MAT === 'film' ? 0x5f8fd8 : 0xa9c0ff, MAT === 'film' ? 2.2 : 1.3); scene.add(rim, rim.target);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: MAT === 'film' ? 0x11151b : 0x34383f, roughness: 0.9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.02, 200);
+
+// ---------------- stage: everything (android + furniture) lives in `stage`, so the world-space test can move it as a whole ----------------
+const stage = new THREE.Group(); scene.add(stage);
+if (WORLD) { stage.position.set(2.4, 0, -1.3); stage.rotation.y = THREE.MathUtils.degToRad(127); stage.scale.setScalar(1.25); floor.position.y = 0; }
+const WS = { seatHeight: 0.46, deskHeight: 0.74, deskNear: 0.25, deskDepth: 0.80, deskWidth: 1.5, keyboardZ: 0.53, keyboardSize: [0.46, 0.03, 0.17], monitor: [0, 1.05, 0.78], monitorSize: [0.42, 0.34, 0.40], paper: [-0.37, 0.74, 0.44] };
+const boxes = [];      // { name, mesh, min, max } in stage space, for the penetration test
+const matA = new THREE.MeshStandardMaterial({ color: MAT === 'film' ? 0x2b2f36 : 0x596273, roughness: 0.75, metalness: MAT === 'film' ? 0.3 : 0 }), matB = new THREE.MeshStandardMaterial({ color: MAT === 'film' ? 0x1b1e23 : 0x454c59, roughness: 0.7 });
+function box(name, cx, cy, cz, sx, sy, sz, mat = matA, solid = true) { mat = mat.clone(); mat.transparent = true; const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.position.set(cx, cy, cz); m.castShadow = m.receiveShadow = true; m.name = name; stage.add(m);
+  if (solid) boxes.push({ name, mesh: m, min: new THREE.Vector3(cx - sx / 2, cy - sy / 2, cz - sz / 2), max: new THREE.Vector3(cx + sx / 2, cy + sy / 2, cz + sz / 2) }); return m; }
+const furniture = {};
+function buildFurniture() {
+  const s = WS.seatHeight, d = WS.deskHeight;
+  furniture.seat = box('seat', 0, s - 0.025, 0.03, 0.44, 0.05, 0.46);
+  furniture.back = box('chair back', 0, s + 0.27, -0.235, 0.40, 0.44, 0.035, matB);
+  for (const [x, z] of [[-0.19, -0.17], [0.19, -0.17], [-0.19, 0.23], [0.19, 0.23]]) box('chair leg', x, (s - 0.05) / 2, z, 0.03, s - 0.05, 0.03, matB, false);
+  furniture.desk = box('desk top', 0, d - 0.02, WS.deskNear + WS.deskDepth / 2, WS.deskWidth, 0.04, WS.deskDepth);
+  box('desk side L', WS.deskWidth / 2 - 0.02, (d - 0.04) / 2, WS.deskNear + WS.deskDepth / 2, 0.04, d - 0.04, WS.deskDepth, matB); box('desk side R', -WS.deskWidth / 2 + 0.02, (d - 0.04) / 2, WS.deskNear + WS.deskDepth / 2, 0.04, d - 0.04, WS.deskDepth, matB);
+  const k = WS.keyboardSize; furniture.keyboard = box('keyboard', 0, d + k[1] / 2, WS.keyboardZ + 0.012, k[0], k[1], k[2], new THREE.MeshStandardMaterial({ color: MAT === 'film' ? 0x3a352c : 0x8b8478, roughness: 0.6 }));
+  const m = WS.monitor, ms = WS.monitorSize; furniture.monitor = box('monitor', m[0], m[1], m[2] + ms[2] / 2, ms[0], ms[1], ms[2], new THREE.MeshStandardMaterial({ color: MAT === 'film' ? 0x2a2a28 : 0x6f6a60, roughness: 0.6, transparent: true, opacity: 1 }));
+  box('monitor base', m[0], (d + m[1] - ms[1] / 2) / 2, m[2] + ms[2] / 2, 0.26, m[1] - ms[1] / 2 - d, 0.26, matB);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(ms[0] - 0.07, ms[1] - 0.07), new THREE.MeshStandardMaterial({ color: 0x100a04, emissive: 0xffa040, emissiveIntensity: MAT === 'film' ? 1.6 : 0.5, roughness: 0.3 })); scr.position.set(m[0], m[1], m[2] - 0.001); scr.rotation.y = Math.PI; stage.add(scr); furniture.screen = scr;
+  furniture.paper = box('paper', WS.paper[0], d + 0.001, WS.paper[2], 0.21, 0.002, 0.297, new THREE.MeshStandardMaterial({ color: 0xd8d2c0, roughness: 0.9 }), false); furniture.paper.visible = false;
+}
+const pen = new THREE.Group(); { const body = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.125, 16), new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.35, metalness: 0.4 })); body.position.y = 0.0145 + 0.0625;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.0042, 0.0145, 16), new THREE.MeshStandardMaterial({ color: 0xb08a3a, roughness: 0.3, metalness: 0.9 })); tip.position.y = 0.00725; tip.rotation.x = Math.PI; pen.add(body, tip); pen.traverse(o => { if (o.isMesh) o.castShadow = true; }); pen.matrixAutoUpdate = false; pen.visible = false; scene.add(pen); }
+
+// ---------------- android ----------------
+let rig;
+function materials() {
+  if (MAT === 'orig') return;
+  const shell = MAT === 'film' ? new THREE.MeshPhysicalMaterial({ color: 0x3b4a5a, metalness: 0.55, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35 }) : new THREE.MeshStandardMaterial({ color: 0xc9ccd1, metalness: 0.0, roughness: 0.62 });
+  const joint = MAT === 'film' ? new THREE.MeshStandardMaterial({ color: 0x7a5a30, metalness: 0.85, roughness: 0.38 }) : new THREE.MeshStandardMaterial({ color: 0x5d6570, metalness: 0.1, roughness: 0.55 });
+  if (MAT === 'film' || q.get('face') === '1') applyFaceVisor(shell, { eyeColor: 0xffb060, eyeIntensity: MAT === 'film' ? 7 : 3 });
+  rig.surface.material = shell; rig.joints.material = joint;
+}
+const glow = new THREE.PointLight(0xffa040, MAT === 'film' ? 1.6 : 0, 3, 2); stage.add(glow); glow.position.set(0, 1.05, 0.72);
+const SMOOTH = +q.get('smooth') || 0, SMOOTH_BONES = q.get('smoothBones') ? q.get('smoothBones').split(',') : null;      // smooth=2&smoothBones=Head | smooth=1 (everything)
+const ready = (async () => { rig = await loadAndroid('/assets/characters/Xbot.glb'); stage.add(rig.root);
+  if (SMOOTH) { const a = smoothSubdivide(rig.surface, { levels: SMOOTH, bones: SMOOTH_BONES }); const b = SMOOTH_BONES ? rig.joints.geometry.index.count / 3 : smoothSubdivide(rig.joints, { levels: SMOOTH }); console.log('smoothSubdivide: surface', a, 'triangles, joints', b); } rig.root.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); materials(); buildFurniture(); return true; })();
+
+// ---------------- poses ----------------
+const ws = o => ({ seatHeight: WS.seatHeight, deskHeight: WS.deskHeight, keyboardZ: WS.keyboardZ, monitor: WS.monitor, ...o, ...OVERRIDE });
+const toWorld = P => {      // rewrite a character-space descriptor with world-space positions (to exercise the world-space path)
+  const out = JSON.parse(JSON.stringify(P)); out.space = 'world'; stage.updateMatrixWorld(true); const M = rig.root.matrixWorld, R = new THREE.Matrix4().extractRotation(M);
+  const pt = a => new THREE.Vector3().fromArray(a).applyMatrix4(M).toArray(), dr = a => new THREE.Vector3().fromArray(a).applyMatrix4(R).toArray();
+  if (out.hips?.pos) out.hips.pos = pt(out.hips.pos); if (out.look?.target) out.look.target = pt(out.look.target);
+  for (const s of ['L', 'R']) { const a = out['arm' + s]; if (a) { if (a.target) a.target = pt(a.target); if (a.pole) a.pole = dr(a.pole); } const l = out['leg' + s]; if (l) { if (l.foot) l.foot = pt(l.foot); if (l.pole) l.pole = dr(l.pole); } }
+  return out; };
+let showFurniture = true, showPen = false, showPaper = false, chairZ = 0;
+const POSES = {
+  tpose: () => { rig.reset(); showFurniture = false; return null; },
+  handpen: () => { rig.reset(); showFurniture = false; showPen = true; rig.setHand('R', HAND.pen); rig.setHand('L', HAND.pen); return null; },
+  handtype: () => { rig.reset(); showFurniture = false; rig.setHand('R', typingHand()); rig.setHand('L', typingHand([0, 1, 0, 1, 0])); return null; },
+  handrelax: () => { rig.reset(); showFurniture = false; rig.setHand('R', HAND.relaxed); rig.setHand('L', HAND.fist); return null; },
+  seated: t => { // typing: a little key-press pattern + breathing, as a function of time
+    const tap = (ph, f) => { const x = ((t * 5.5 + ph) % 4); return x < 1 ? Math.sin(Math.PI * x) ** 2 : 0; };
+    const pressL = [0, tap(0.0), tap(1.3), tap(2.6), tap(3.2)], pressR = [tap(2.0), tap(0.7), tap(3.5), tap(1.9), 0];
+    return seatedPose(ws({ pressL: t > 0 ? pressL : [0, 0, 0, 0, 0], pressR: t > 0 ? pressR : [0, 0, 0, 0, 0] })); },
+  pen: t => { showPen = true; showPaper = true; const wob = [Math.sin(t * 9) * 0.004, 0, Math.cos(t * 7) * 0.003];
+    return seatedPose(ws({ lean: 24, hunch: 0.8, twist: -10, look: [WS.paper[0] + 0.04, WS.deskHeight, WS.paper[2] + 0.02], fingersR: HAND.pen,
+      armR: { target: [WS.paper[0] + 0.03 + wob[0], WS.deskHeight + 0.002, WS.paper[2] - 0.02 + wob[2]], point: 'penTip', heading: 5, pitch: -5, roll: 45, pole: [-0.8, -1, -0.3], twist: 0.85, ...(OVERRIDE.armR || {}) },
+      fingersL: HAND.rest, armL: { target: [0.19, WS.deskHeight + 0.003, 0.30], point: 'heel', heading: -34, pitch: 4, roll: 3, pole: [0.8, -1, -0.3], twist: 0.85, ...(OVERRIDE.armL || {}) } })); },
+  read: t => seatedPose(ws({ lean: 10, hunch: 0.45, fingersL: HAND.rest, fingersR: HAND.rest,
+      armL: { target: [0.17, WS.deskHeight + 0.003, 0.29], point: 'heel', heading: -24, pitch: 4, roll: 3, pole: [0.8, -1, -0.3] }, armR: { target: [-0.17, WS.deskHeight + 0.003, 0.29], point: 'heel', heading: 24, pitch: 4, roll: 3, pole: [-0.8, -1, -0.3] } })),
+  standing: t => { showFurniture = false; return standingPose({ ...OVERRIDE, side: Math.sin(t * 0.9) * 0.8, look: [Math.sin(t * 0.6) * 1.5, 1.6, 3] }); },
+  look: t => { showFurniture = false; return standingPose({ twist: 24, look: [2.5, 1.55, 0.6], headRoll: 3, ...OVERRIDE }); },
+  walk: t => { showFurniture = false; rig.sampleClip('walk', t); return null; },
+  idleclip: t => { showFurniture = false; rig.sampleClip('idle', t); return null; },
+  standup: t => {   // RECIPE: 0 = seated, 1 = standing between chair and desk. Feet tuck back first, the trunk dips forward, the chair is pushed back.
+    const k = THREE.MathUtils.clamp(t, 0, 1), sm = x => { x = THREE.MathUtils.clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    const feet = sm(k / 0.35), rise = sm((k - 0.22) / 0.78), dip = Math.sin(Math.PI * rise);
+    const sit = seatedPose(ws({ fingersL: HAND.relaxed, fingersR: HAND.relaxed })), stand = standingPose({ hipsZ: 0.09, footZ: 0.10, look: [0, 1.5, 3] });
+    const P = lerpPose(sit, stand, rise);
+    P.legL.foot[2] = P.legR.foot[2] = THREE.MathUtils.lerp(0.47, 0.10, feet);            // slide the feet back under the body
+    P.hips.pitch += 30 * dip + 8 * feet * (1 - rise); P.spine.pitch[1] += 6 * dip; P.hips.pos[2] = THREE.MathUtils.lerp(0, 0.09, sm(rise * 1.6));
+    chairZ = -0.42 * sm((k - 0.3) / 0.45); return P; },
+};
+function applyPose(t) { showFurniture = true; showPen = false; showPaper = false; chairZ = 0; rig.reset(); let P = POSES[POSE](t); if (P) { if (WORLD) P = toWorld(P); rig.apply(P); }
+  floor.visible = !/^hand/.test(POSE); stage.traverse(o => { if (o.isMesh && /^(seat|chair)/.test(o.name)) { o.userData.z0 ??= o.position.z; o.position.z = o.userData.z0 + chairZ; } });
+  for (const b of boxes) b.mesh.visible = showFurniture; stage.traverse(o => { if (o.isMesh && o.geometry.type === 'BoxGeometry' || o === furniture.screen) o.visible = showFurniture; }); furniture.paper.visible = showFurniture && showPaper;
+  pen.visible = showPen; if (showPen) { rig.penMatrixWorld('R', pen.matrix); pen.matrixWorldNeedsUpdate = true; }
+  stage.updateMatrixWorld(true); return P; }
+
+// ---------------- cameras ----------------
+const SIDES = ['desk side L', 'desk side R'];
+const VIEW = {   // focus (character space), distance, yaw (0 = in front of it, 90 = on its left), pitch; ghost = stand-ins drawn faintly
+  front: { f: [0, 0.80, 0.25], d: 3.0, yaw: 0, pitch: 12, ghost: ['monitor', 'monitor base'] }, side: { f: [0, 0.72, 0.36], d: 3.0, yaw: 90, pitch: 2, ghost: SIDES }, right: { f: [0, 0.72, 0.36], d: 3.0, yaw: -90, pitch: 2, ghost: SIDES },
+  three: { f: [0, 0.76, 0.3], d: 3.1, yaw: 40, pitch: 14, ghost: SIDES }, back: { f: [0, 0.76, 0.25], d: 3.1, yaw: 146, pitch: 16 }, top: { f: [0, 0.8, 0.3], d: 3.2, yaw: 0.01, pitch: 89, ghost: ['monitor'] },
+  hands: { f: [0, 0.79, 0.47], d: 1.05, yaw: 28, pitch: 38, ghost: ['monitor'] }, handsR: { f: [-0.12, 0.79, 0.44], d: 0.72, yaw: -55, pitch: 24 }, handsL: { f: [0.12, 0.79, 0.44], d: 0.72, yaw: 75, pitch: 8 }, handsTop: { f: [0, 0.79, 0.47], d: 1.0, yaw: 0.01, pitch: 88, ghost: ['monitor'] },
+  face: { f: [0, 1.12, 0.36], d: 1.1, yaw: 24, pitch: 2, ghost: ['monitor', 'monitor base'] }, close: { f: [0, 0.98, 0.32], d: 1.9, yaw: 55, pitch: 10 }, closeR: { f: [0, 0.95, 0.32], d: 1.9, yaw: -70, pitch: 6, ghost: SIDES },
+  hip: { f: [0.1, 0.6, 0.12], d: 1.25, yaw: 90, pitch: 4, ghost: SIDES }, hip34: { f: [0.05, 0.62, 0.12], d: 1.3, yaw: 48, pitch: 22, ghost: [...SIDES, 'desk top', 'keyboard'] }, elbow: { f: [0.2, 0.86, 0.25], d: 1.0, yaw: 100, pitch: 8, ghost: SIDES }, torso: { f: [0, 0.9, 0.15], d: 1.5, yaw: 60, pitch: 6, ghost: SIDES },
+  pen1: { f: [-0.36, 0.78, 0.42], d: 0.62, yaw: 35, pitch: 30, ghost: ['monitor'] }, pen2: { f: [-0.36, 0.78, 0.42], d: 0.62, yaw: -60, pitch: 18 }, pen3: { f: [-0.36, 0.78, 0.42], d: 0.62, yaw: 0.01, pitch: 80, ghost: ['monitor'] }, pen4: { f: [-0.36, 0.78, 0.42], d: 0.55, yaw: 120, pitch: 12 }, pen5: { f: [-0.36, 0.77, 0.42], d: 0.5, yaw: -10, pitch: 5, ghost: ['monitor', 'monitor base', 'keyboard'] },
+  hRpalm: { f: [-0.80, 1.40, -0.035], d: 0.5, yaw: 0.01, pitch: -89 }, hRtop: { f: [-0.80, 1.41, -0.035], d: 0.5, yaw: 0.01, pitch: 89 }, hRfront: { f: [-0.80, 1.40, -0.035], d: 0.5, yaw: 0, pitch: 0 }, hRtip: { f: [-0.80, 1.40, -0.035], d: 0.5, yaw: -90, pitch: 0 },
+  hR34: { f: [-0.80, 1.40, -0.035], d: 0.5, yaw: -40, pitch: -30 }, hR34b: { f: [-0.80, 1.40, -0.035], d: 0.5, yaw: 35, pitch: 25 }, hLfront: { f: [0.80, 1.40, -0.035], d: 0.5, yaw: 0, pitch: 0 }, hLpalm: { f: [0.80, 1.40, -0.035], d: 0.5, yaw: 0.01, pitch: -89 },
+  ecuFace: { f: [0.0, 1.20, 0.33], d: 0.62, yaw: 18, pitch: -2, ghost: ['monitor', 'monitor base'] }, ecuFace2: { f: [0.0, 1.20, 0.33], d: 0.62, yaw: 62, pitch: 6, ghost: ['monitor', 'monitor base'] }, ecuHands: { f: [0, 0.80, 0.47], d: 0.55, yaw: 35, pitch: 26, ghost: ['monitor'] }, ecuProfile: { f: [0.0, 1.19, 0.30], d: 0.62, yaw: 90, pitch: 0 }, tHead: { f: [0, 1.67, 0.0], d: 0.62, yaw: 20, pitch: 2 }, tHeadF: { f: [0, 1.67, 0.0], d: 0.62, yaw: 0, pitch: 0 }, tHeadS: { f: [0, 1.67, 0.0], d: 0.62, yaw: 90, pitch: 0 }, tHead45: { f: [0, 1.67, 0.0], d: 0.62, yaw: 45, pitch: 10 }, tHeadX: { f: [0.02, 1.69, 0.0], d: 0.40, yaw: 55, pitch: 8 }, tHandX: { f: [0.80, 1.425, -0.03], d: 0.34, yaw: 30, pitch: 40 },
+  chestF: { f: [0, 0.98, 0.12], d: 1.25, yaw: 12, pitch: 22, ghost: ['monitor', 'monitor base', 'keyboard', 'desk top'] }, chestS: { f: [0, 0.98, 0.12], d: 1.25, yaw: 80, pitch: 8, ghost: SIDES }, chestB: { f: [0, 0.98, 0.08], d: 1.25, yaw: 160, pitch: 20, ghost: ['chair back'] }, chestT: { f: [0, 1.0, 0.12], d: 1.3, yaw: 30, pitch: 55, ghost: ['monitor'] },
+  upper: { f: [0, 1.35, 0], d: 2.0, yaw: 0, pitch: 4 }, upper34: { f: [0, 1.35, 0], d: 2.0, yaw: 35, pitch: 8 }, upperTop: { f: [0, 1.4, 0], d: 2.2, yaw: 0.01, pitch: 75 },
+  full: { f: [0, 0.92, 0], d: 4.3, yaw: 30, pitch: 8 }, fullside: { f: [0, 0.92, 0], d: 4.3, yaw: 90, pitch: 3 }, fullfront: { f: [0, 0.92, 0], d: 4.3, yaw: 0, pitch: 5 }, fullback: { f: [0, 0.92, 0], d: 4.3, yaw: 160, pitch: 8 },
+};
+function setCam(name, aspect) { const v = VIEW[name]; if (!v) throw new Error('unknown view ' + name); stage.updateMatrixWorld(true);
+  const yaw = THREE.MathUtils.degToRad(v.yaw), pitch = THREE.MathUtils.degToRad(v.pitch); const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  const f = new THREE.Vector3().fromArray(v.f), p = f.clone().addScaledVector(dir, v.d); const sc = stage.getWorldScale(new THREE.Vector3()).x;
+  cam.fov = v.fov || 30; cam.aspect = aspect; cam.near = 0.05 * sc; cam.far = 80 * sc; cam.position.copy(p).applyMatrix4(stage.matrixWorld); cam.up.set(0, 1, 0); cam.lookAt(f.clone().applyMatrix4(stage.matrixWorld)); cam.updateProjectionMatrix();
+  const L = (a) => new THREE.Vector3().fromArray(a).applyMatrix4(stage.matrixWorld);
+  key.position.copy(L([1.6, 3.4, 2.2])); key.target.position.copy(L([0, 0.8, 0.3])); key.intensity = (MAT === 'film' ? 60 : 55) * sc * sc; rim.position.copy(L([-2, 2.5, -3])); rim.target.position.copy(L([0, 1, 0.2]));
+  const ghost = v.ghost || []; stage.traverse(o => { if (!o.isMesh || o.geometry.type !== 'BoxGeometry') return; const g = ghost.includes(o.name); o.material.opacity = g ? 0.10 : 1; o.material.depthWrite = !g; o.castShadow = !g; o.renderOrder = g ? 5 : 0; });
+  furniture.screen.visible = showFurniture && !ghost.includes('monitor'); }
+
+// ---------------- render: each view into a 2x supersampled MSAA target, then tone-mapped into its tile of the canvas ----------------
+const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `uniform sampler2D t; varying vec2 v;
+    vec3 aces(vec3 x){ x *= 0.6; return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0., 1.); }
+    void main(){ vec3 c = texture2D(t, v).rgb; c = aces(c * 1.25); gl_FragColor = vec4(pow(c, vec3(1. / 2.2)), 1.); }` }));
+const postScene = new THREE.Scene(); postScene.add(post); const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); let rt = null;
+const TIMES = q.get('times') ? q.get('times').split(',').map(Number) : null;      // times=0,0.5,1 : one tile per time, all with the first view
+async function render({ t = 0 } = {}) {
+  await ready; const tiles = TIMES ? TIMES.map(tt => [VIEWS[0], tt]) : VIEWS.map(v => [v, t]);
+  const n = tiles.length, cols = +q.get('cols') || (n <= 1 ? 1 : n <= 4 ? 2 : n <= 6 ? 3 : 4), rows = Math.ceil(n / cols), tw = Math.floor(W / cols), th = Math.floor(H / rows);
+  if (!rt || rt.width !== tw * 2 || rt.height !== th * 2) { rt?.dispose(); rt = new THREE.WebGLRenderTarget(tw * 2, th * 2, { type: THREE.HalfFloatType, samples: 4, colorSpace: THREE.LinearSRGBColorSpace }); }
+  renderer.setRenderTarget(null); renderer.setScissorTest(false); renderer.setClearColor(0x000000, 1); renderer.clear(); let last = null;
+  for (let i = 0; i < n; i++) { if (tiles[i][1] !== last) { applyPose(tiles[i][1]); last = tiles[i][1]; } setCam(tiles[i][0], tw / th); renderer.setRenderTarget(rt); renderer.setViewport(0, 0, tw * 2, th * 2); renderer.setScissorTest(false); renderer.render(scene, cam);
+    const x = (i % cols) * tw, y = H - th - Math.floor(i / cols) * th; renderer.setRenderTarget(null); renderer.setViewport(x, y, tw, th); renderer.setScissor(x, y, tw, th); renderer.setScissorTest(true); post.material.uniforms.t.value = rt.texture; renderer.render(postScene, ocam); }
+  renderer.setScissorTest(false); renderer.getContext().finish();
+}
+
+// ---------------- diagnostics ----------------
+const r4 = x => +x.toFixed(4), arr = v => v.toArray().map(r4);
+function skinned(filter) {   // world positions of skinned vertices [{p, bone}] whose dominant bone passes filter(name)
+  stage.updateMatrixWorld(true); const out = []; const v = new THREE.Vector3();
+  for (const m of [rig.surface, rig.joints]) { m.skeleton.update(); const si = m.geometry.attributes.skinIndex, sw = m.geometry.attributes.skinWeight, names = m.skeleton.bones.map(b => b.name.replace(/^mixamorig:?/, ''));
+    for (let i = 0; i < si.count; i++) { let best = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } } const nm = names[best]; if (filter && !filter(nm)) continue;
+      m.getVertexPosition(i, v); out.push({ p: v.clone().applyMatrix4(m.matrixWorld), bone: nm }); } }
+  return out; }
+function toStage(p) { return p.clone().applyMatrix4(new THREE.Matrix4().copy(stage.matrixWorld).invert()); }
+function angle(a, b, c) { const A = rig.cp(rig.bones[a]), Bp = rig.cp(rig.bones[b]), C = rig.cp(rig.bones[c]); return r4(THREE.MathUtils.radToDeg(A.sub(Bp).angleTo(C.sub(Bp)))); }
+function diag(t = 0) {
+  const P = applyPose(t); const b = rig.bones, out = { pose: POSE, world: WORLD, ik: { ...rig.diag } };
+  out.joints = {}; for (const n of ['Hips', 'Spine2', 'Neck', 'Head', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightArm', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightLeg', 'RightFoot']) out.joints[n] = arr(rig.cp(b[n]));
+  out.angles = { elbowL: angle('LeftArm', 'LeftForeArm', 'LeftHand'), elbowR: angle('RightArm', 'RightForeArm', 'RightHand'), kneeL: angle('LeftUpLeg', 'LeftLeg', 'LeftFoot'), kneeR: angle('RightUpLeg', 'RightLeg', 'RightFoot'),
+    hipL: angle('Spine', 'LeftUpLeg', 'LeftLeg'), wristL_bend: r4(THREE.MathUtils.radToDeg(2 * Math.acos(Math.min(1, Math.abs(b.LeftHand.quaternion.w))))), wristR_bend: r4(THREE.MathUtils.radToDeg(2 * Math.acos(Math.min(1, Math.abs(b.RightHand.quaternion.w))))),
+    shoulderAbductL: r4(THREE.MathUtils.radToDeg(rig.cp(b.LeftForeArm).sub(rig.cp(b.LeftArm)).angleTo(new THREE.Vector3(0, -1, 0)))), chestPitch: r4(THREE.MathUtils.radToDeg(new THREE.Vector3(0, 1, 0).applyQuaternion(rig.cq(b.Spine2)).angleTo(new THREE.Vector3(0, 1, 0)))),
+    headPitchDown: r4(-THREE.MathUtils.radToDeg(Math.asin(new THREE.Vector3(0, 0, 1).applyQuaternion(rig.cq(b.Head)).y))) };
+  const eye = new THREE.Vector3().fromArray(DIM.eyeCentreInHead).applyQuaternion(rig.cq(b.Head)).add(rig.cp(b.Head)); out.eye = arr(eye);
+  if (P && P.look) { const tgt = WORLD ? rig.worldToChar(new THREE.Vector3().fromArray(P.look.target)) : new THREE.Vector3().fromArray(P.look.target); out.gazeErrorDeg = r4(THREE.MathUtils.radToDeg(new THREE.Vector3(0, 0, 1).applyQuaternion(rig.cq(b.Head)).angleTo(tgt.sub(eye)))); }
+  // end-effector errors against the descriptor
+  if (P) for (const s of ['L', 'R']) { const a = P['arm' + s]; if (a && a.target) { const S = s === 'L' ? 'Left' : 'Right'; const hp = rig.cp(b[S + 'Hand']).add(rig.handPoint(s, a.point || 'wrist').applyQuaternion(rig.cq(b[S + 'Hand'])));
+        const tgt = WORLD ? rig.worldToChar(new THREE.Vector3().fromArray(a.target)) : new THREE.Vector3().fromArray(a.target); out['armTargetError' + s + '_mm'] = r4(hp.distanceTo(tgt) * 1000); out['armPoint' + s] = arr(hp); }
+      const l = P['leg' + s]; if (l) { const S = s === 'L' ? 'Left' : 'Right'; const an = rig.cp(b[S + 'Foot']); const tgt = (WORLD ? rig.worldToChar(new THREE.Vector3().fromArray(l.foot)) : new THREE.Vector3().fromArray(l.foot)); tgt.y += DIM.ankleHeight; out['ankleError' + s + '_mm'] = r4(an.distanceTo(tgt) * 1000); } }
+  // mesh-level checks (stage space = character space of the android here)
+  const all = skinned().map(v => ({ p: toStage(v.p), bone: v.bone }));
+  const low = f => { let m = 1e9, at = null; for (const v of all) if (f(v.bone) && v.p.y < m) { m = v.p.y; at = v; } return at ? { y: r4(m), at: arr(at.p), bone: at.bone } : null; };
+  out.lowest = { footL: low(n => /^Left(Foot|Toe)/.test(n)), footR: low(n => /^Right(Foot|Toe)/.test(n)), pelvis: low(n => n === 'Hips'), thighL: low(n => n === 'LeftUpLeg'), thighR: low(n => n === 'RightUpLeg'), handL: low(n => /^LeftHand/.test(n)), handR: low(n => /^RightHand/.test(n)), forearmL: low(n => n === 'LeftForeArm'), forearmR: low(n => n === 'RightForeArm') };
+  const zmax = f => { let m = -1e9; for (const v of all) if (f(v) && v.p.z > m) m = v.p.z; return r4(m); };
+  out.chestFrontZ = zmax(v => /^Spine[12]$/.test(v.bone) && Math.abs(v.p.x) < 0.06); out.bellyFrontZ = zmax(v => v.bone === 'Spine' || v.bone === 'Hips'); out.headTopY = r4(Math.max(...all.filter(v => v.bone === 'Head').map(v => v.p.y)));
+  out.fingertipsY = {}; for (const s of ['L', 'R']) for (const f of ['thumb', 'index', 'middle', 'ring', 'pinky']) { const S = s === 'L' ? 'Left' : 'Right'; const hp = rig.cp(b[S + 'Hand']).add(rig.handPoint(s, f + 'Tip').applyQuaternion(rig.cq(b[S + 'Hand']))); out.fingertipsY[s + f] = arr(hp); }
+  if (showFurniture) { out.penetration = {}; for (const bx of boxes) { let n = 0, depth = 0, who = {}; for (const v of all) { const p = v.p; if (p.x > bx.min.x && p.x < bx.max.x && p.y > bx.min.y && p.y < bx.max.y && p.z > bx.min.z && p.z < bx.max.z) { const dd = Math.min(p.x - bx.min.x, bx.max.x - p.x, p.y - bx.min.y, bx.max.y - p.y, p.z - bx.min.z, bx.max.z - p.z); n++; depth = Math.max(depth, dd); who[v.bone] = Math.max(who[v.bone] || 0, r4(dd * 1000)); } }
+      out.penetration[bx.name] = { vertsInside: n, maxDepth_mm: r4(depth * 1000), bones: who }; } }
+  return out;
+}
+// height of the Hips joint above the lowest pelvis / thigh vertex for a range of pelvis pitches (calibrates hipsAboveSeat)
+function seatCalib() { const res = []; for (let pitch = -30; pitch <= 15; pitch += 5) { rig.reset(); const P = seatedPose(ws({})); P.hips.pitch = pitch; P.hips.pos[1] = 0.46 + 0.2; rig.apply(P); stage.updateMatrixWorld(true);
+    const vs = skinned(n => n === 'Hips' || /UpLeg$/.test(n)).map(v => toStage(v.p)).filter(p => p.z > -0.2 && p.z < 0.26); const minY = Math.min(...vs.map(p => p.y)); res.push({ pelvisPitch: pitch, hipsAboveLowest: r4(0.66 - minY) }); } return res; }
+// walk clip: stride and the ground speed that cancels foot sliding
+function walkInfo() { const clip = rig.clips.walk, N = 240, d = clip.duration; const L = [], R = [], hips = [];
+  for (let i = 0; i < N; i++) { rig.sampleClip('walk', d * i / N); L.push(rig.cp(rig.bones.LeftFoot)); R.push(rig.cp(rig.bones.RightFoot)); hips.push(rig.cp(rig.bones.Hips)); }
+  const stat = a => ({ zMin: r4(Math.min(...a.map(p => p.z))), zMax: r4(Math.max(...a.map(p => p.z))), yMin: r4(Math.min(...a.map(p => p.y))), yMax: r4(Math.max(...a.map(p => p.y))) });
+  const speed = a => { const v = []; for (let i = 0; i < N; i++) { const p0 = a[i], p1 = a[(i + 1) % N]; if (p0.y < 0.105 && p1.y < 0.105) v.push(-(p1.z - p0.z) / (d / N)); } v.sort((x, y) => x - y); return { samples: v.length, median: r4(v[v.length >> 1] || 0), stanceFraction: r4(v.length / N) }; };
+  return { duration: r4(d), left: stat(L), right: stat(R), hips: { yMin: r4(Math.min(...hips.map(p => p.y))), yMax: r4(Math.max(...hips.map(p => p.y))), xMin: r4(Math.min(...hips.map(p => p.x))), xMax: r4(Math.max(...hips.map(p => p.x))), z: r4(hips[0].z) }, stanceSpeedL: speed(L), stanceSpeedR: speed(R) }; }
+// pen grip check: distance of every right-hand vertex from the pen axis (must not be closer than the shaft radius), and of the three pads
+function penCheck(table) { rig.reset(); rig.setHand('R', table || HAND.pen); stage.updateMatrixWorld(true); const pl = rig.penLocal('R'); const hq = rig.cq(rig.bones.RightHand), hp = rig.cp(rig.bones.RightHand);
+  const toC = v => v.clone().applyQuaternion(hq).add(hp); const tip = toC(pl.tip), dir = pl.dir.clone().applyQuaternion(hq), L = 0.14, R = 0.0042;
+  const dist = p => { const w = p.clone().sub(tip); const s = THREE.MathUtils.clamp(w.dot(dir), 0, L); return { d: w.addScaledVector(dir, -s).length(), s }; };
+  const per = {}; for (const v of skinned(n => /^RightHand/.test(n))) { const p = toStage(v.p), r = dist(p); if (!per[v.bone] || r.d < per[v.bone].d) per[v.bone] = { d: r.d, s: r.s }; }
+  const out = { penLocal: { tip: arr(pl.tip), dir: arr(pl.dir), grip: arr(pl.grip) }, shaftRadius_mm: R * 1000, closestVertex_mm: {}, pads_mm: {} };
+  for (const [k, v] of Object.entries(per).sort((a, b) => a[1].d - b[1].d).slice(0, 9)) out.closestVertex_mm[k.replace('RightHand', '')] = [r4(v.d * 1000), 'at s=' + r4(v.s * 1000)];
+  for (const f of ['thumb', 'index', 'middle', 'ring']) { const r = dist(toC(rig.handPoint('R', f + 'Pad'))); const c = dist(toC(rig.handPoint('R', f + 'Tip'))); out.pads_mm[f] = { padToAxis: r4(r.d * 1000), padAlong: r4(r.s * 1000), tipCentreToAxis: r4(c.d * 1000) }; }
+  return out; }
+// Fit the pen grip: nudge thumb + middle finger (and where the shaft leans on the hand) until the pads just touch the shaft and
+// nothing is inside it. Coordinate descent on a contact cost; the result is pasted into HAND.pen / PEN_REST in pose.js.
+function fitPen(iters = 60) { const R = 0.0042, L = 0.14; const tbl = JSON.parse(JSON.stringify(HAND.pen)); let rest = [-0.0041, 0.0171, 0.026];
+  const hand = skinnedIndex(n => /^RightHand/.test(n));
+  const cost = () => { rig.reset(); rig.setHand('R', tbl); stage.updateMatrixWorld(true); for (const m of [rig.surface, rig.joints]) m.skeleton.update(); const pl = rig.penLocal('R', { rest }); const hq = rig.cq(rig.bones.RightHand), hp = rig.cp(rig.bones.RightHand);
+    const tip = pl.tip.clone().applyQuaternion(hq).add(hp), dir = pl.dir.clone().applyQuaternion(hq); const per = {}; const v = new THREE.Vector3(), w = new THREE.Vector3(), inv = new THREE.Matrix4().copy(stage.matrixWorld).invert();
+    for (const h of hand) { h.mesh.getVertexPosition(h.i, v); v.applyMatrix4(h.mesh.matrixWorld).applyMatrix4(inv); w.copy(v).sub(tip); const sA = THREE.MathUtils.clamp(w.dot(dir), 0, L); const d = w.addScaledVector(dir, -sA).length(); if (!(h.bone in per) || d < per[h.bone].d) per[h.bone] = { d, s: sA }; }
+    const g = k => per['RightHand' + k] || { d: 1, s: 0 }; let c = 0; const touch = (k, w8 = 1) => { c += w8 * ((g(k).d - R) * 1000) ** 2; }, clear = (k, m = 0.0006) => { const e = Math.max(0, R + m - g(k).d) * 1000; c += 4 * e * e; };
+    touch('Thumb3'); touch('Middle3'); touch('Index3', 2); clear('Thumb2'); clear('Thumb1'); clear('Index2'); clear('', 0.0004); clear('Middle2'); clear('Middle1'); clear('Ring3'); clear('Ring2');
+    const leanD = Math.min(g('Index1').d, g('').d); c += 0.6 * ((leanD - R - 0.0005) * 1000) ** 2;                      // the shaft leans on the index knuckle / edge of the hand
+    c += 0.05 * Math.max(0, 30 - g('Thumb3').s * 1000) ** 2 + 0.05 * Math.max(0, g('Thumb3').s * 1000 - 46) ** 2; c += 0.08 * Math.max(0, 15 - g('Middle3').s * 1000) ** 2;
+    return { c, per }; };
+  const P = [['Thumb', 0, 1], ['Thumb', 1, 1], ['Thumb', 3, 1], ['Thumb', 4, 1], ['Middle', 0, 1], ['Middle', 1, 1], ['Middle', 3, 0.25], ['Index', 3, 0.25], ['rest', 2, 0.001], ['rest', 1, 0.001], ['rest', 0, 0.001]];
+  const init = JSON.parse(JSON.stringify(tbl)); const reg = () => { let r = 0; for (const f in tbl) tbl[f].forEach((x, i) => r += (i === 3 && f !== 'Thumb' ? 0.05 : 0.004) * (x - init[f][i]) ** 2); return r; };
+  let best = cost().c + reg(); let step = 4;
+  for (let it = 0; it < iters; it++) { let improved = false; for (const [f, i, sc] of P) for (const sgn of [1, -1]) { const ref = f === 'rest' ? rest : tbl[f]; const old = ref[i]; ref[i] = old + sgn * step * sc; const c = cost().c + reg(); if (c < best - 1e-6) { best = c; improved = true; } else ref[i] = old; }
+    if (!improved) { step *= 0.5; if (step < 0.05) break; } }
+  const fin = cost(); const rep = {}; for (const k of ['Thumb3', 'Thumb2', 'Index3', 'Index2', 'Index1', '', 'Middle3', 'Middle2', 'Ring3']) rep[k || 'hand'] = [r4(fin.per['RightHand' + k].d * 1000), r4(fin.per['RightHand' + k].s * 1000)];
+  for (const f in tbl) tbl[f] = tbl[f].map(x => +x.toFixed(1)); return { cost: r4(best), table: tbl, rest: rest.map(r4), distToAxis_mm_and_s: rep }; }
+function skinnedIndex(filter) { const out = []; for (const m of [rig.surface, rig.joints]) { const si = m.geometry.attributes.skinIndex, sw = m.geometry.attributes.skinWeight, names = m.skeleton.bones.map(b => b.name.replace(/^mixamorig:?/, ''));
+    for (let i = 0; i < si.count; i++) { let best = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } } if (filter(names[best])) out.push({ mesh: m, i, bone: names[best] }); } } return out; }
+window.__film = { get rig() { return rig; }, THREE, seatedPose, typingHand, HAND, ready, info: { duration: 4, fps: 24, shots: [] }, render, diag: async (t) => { await ready; return diag(t || 0); }, seatCalib: async () => { await ready; return seatCalib(); }, walkInfo: async () => { await ready; return walkInfo(); }, penCheck: async (t) => { await ready; return penCheck(t); }, fitPen: async (n) => { await ready; return fitPen(n); } };
+</script></body></html>

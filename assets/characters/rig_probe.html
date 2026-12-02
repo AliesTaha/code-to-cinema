@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Xbot rig probe</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#111}</style></head><body><canvas id="film"></canvas>
+<script type="module">
+// rig_probe.html: experiments on the Xbot rig (which local axis does what), measured with three.js itself.
+//   node tools/render.mjs eval  --page assets/characters/rig_probe.html --js "window.__film.axes()"         -> JSON of rotate-and-measure experiments
+//   node tools/render.mjs still --page assets/characters/rig_probe.html --q "sheet=axes" --out assets/characters/xbot_axis_tests.png
+//   sheets: axes (flexion picture proof), head (orthographic head studies with a centimetre grid), hands, parts
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search); const SHEET = q.get('sheet') || 'axes'; const TW = +q.get('tw') || 480, TH = +q.get('th') || 480;
+const gl = document.createElement('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(2); renderer.setSize(TW, TH, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x30343b);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+const key = new THREE.DirectionalLight(0xfff1e0, 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; scene.add(key, key.target);
+const rim = new THREE.DirectionalLight(0x9db8ff, 1.4); scene.add(rim, rim.target);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(50, 50), new THREE.MeshStandardMaterial({ color: 0x3a3e46, roughness: 0.95 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const pcam = new THREE.PerspectiveCamera(26, TW / TH, 0.01, 100), ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100); let cam = pcam;
+const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), AX = { x: X, y: Y, z: Z };
+let root, bones = {}, rest = [], meshes = [], gltf;
+const B = n => bones[n]; const wp = n => B(n).getWorldPosition(new THREE.Vector3());
+const ready = (async () => { gltf = await new GLTFLoader().loadAsync('/assets/characters/Xbot.glb'); root = gltf.scene; scene.add(root);
+  root.traverse(o => { if (o.isBone) bones[o.name.replace(/^mixamorig:?/, '')] = o; if (o.isMesh) { meshes.push(o); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } rest.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]); });
+  root.updateMatrixWorld(true); return true; })();
+function reset() { for (const [o, p, r, s] of rest) { o.position.copy(p); o.quaternion.copy(r); o.scale.copy(s); } root.updateMatrixWorld(true); }
+function rot(name, axis, deg) { B(name).quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(AX[axis], THREE.MathUtils.degToRad(deg))); }   // rotate about the bone's LOCAL axis
+const r4 = x => +x.toFixed(4);
+
+// ---------- experiment 1: rotate each bone +30 deg about each local axis, measure where the child joint and a far descendant go ----------
+const CHAINS = {    // bone: [child joint used for "along-bone" axis, far point used to see the swing]
+  Hips: ['Spine', 'Head'], Spine: ['Spine1', 'Head'], Spine1: ['Spine2', 'Head'], Spine2: ['Neck', 'Head'], Neck: ['Head', 'HeadTop_End'], Head: ['HeadTop_End', 'LeftEye'],
+  LeftShoulder: ['LeftArm', 'LeftHand'], LeftArm: ['LeftForeArm', 'LeftHand'], LeftForeArm: ['LeftHand', 'LeftHandMiddle4'], LeftHand: ['LeftHandMiddle1', 'LeftHandMiddle4'],
+  RightShoulder: ['RightArm', 'RightHand'], RightArm: ['RightForeArm', 'RightHand'], RightForeArm: ['RightHand', 'RightHandMiddle4'], RightHand: ['RightHandMiddle1', 'RightHandMiddle4'],
+  LeftUpLeg: ['LeftLeg', 'LeftFoot'], LeftLeg: ['LeftFoot', 'LeftToe_End'], LeftFoot: ['LeftToeBase', 'LeftToe_End'], LeftToeBase: ['LeftToe_End', 'LeftToe_End'],
+  RightUpLeg: ['RightLeg', 'RightFoot'], RightLeg: ['RightFoot', 'RightToe_End'], RightFoot: ['RightToeBase', 'RightToe_End'], RightToeBase: ['RightToe_End', 'RightToe_End'] };
+for (const s of ['Left', 'Right']) for (const f of ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']) for (const k of [1, 2, 3]) CHAINS[`${s}Hand${f}${k}`] = [`${s}Hand${f}${k + 1}`, `${s}Hand${f}4`];
+function axes(deg = 30) {
+  const out = { note: `each entry: bone rotated +${deg} deg about its own local axis (quaternion.multiply(axisAngle)), matrices updated, displacement of the far joint measured in world metres [x = character left, y = up, z = character forward]`, bones: {} };
+  for (const [name, [child, far]] of Object.entries(CHAINS)) { reset(); const b = B(name); const along = B(child).position.clone().normalize();
+    const q0 = b.getWorldQuaternion(new THREE.Quaternion()); const p0 = wp(far), c0 = wp(child), o0 = wp(name);
+    const e = { alongBoneLocal: along.toArray().map(r4), alongBoneWorldRest: c0.clone().sub(o0).normalize().toArray().map(r4), restWorldQuat: q0.toArray().map(r4), lengthToChild_m: r4(c0.distanceTo(o0)), farJoint: far, rot: {} };
+    for (const a of ['x', 'y', 'z']) { reset(); rot(name, a, deg); root.updateMatrixWorld(true); const d = wp(far).sub(p0); e.rot['+' + a] = d.toArray().map(r4); }
+    out.bones[name] = e; }
+  reset(); return out;
+}
+// ---------- experiment 2: joint angle after a named flexion (angle between segments), to confirm sign = flexion ----------
+function angleAt(a, b, c) { const u = wp(a).sub(wp(b)), v = wp(c).sub(wp(b)); return r4(THREE.MathUtils.radToDeg(u.angleTo(v))); }
+function flexChecks() { const res = {}; const t = (label, fn, meas) => { reset(); const before = meas(); fn(); root.updateMatrixWorld(true); res[label] = { before, after: meas() }; };
+  t('LeftForeArm y-90 (elbow interior angle shoulder-elbow-wrist; hand z)', () => rot('LeftForeArm', 'y', -90), () => [angleAt('LeftArm', 'LeftForeArm', 'LeftHand'), ...wp('LeftHand').toArray().map(r4)]);
+  t('RightForeArm y+90', () => rot('RightForeArm', 'y', 90), () => [angleAt('RightArm', 'RightForeArm', 'RightHand'), ...wp('RightHand').toArray().map(r4)]);
+  t('LeftLeg x+90 (knee interior angle hip-knee-ankle; ankle pos)', () => rot('LeftLeg', 'x', 90), () => [angleAt('LeftUpLeg', 'LeftLeg', 'LeftFoot'), ...wp('LeftFoot').toArray().map(r4)]);
+  t('RightLeg x+90', () => rot('RightLeg', 'x', 90), () => [angleAt('RightUpLeg', 'RightLeg', 'RightFoot'), ...wp('RightFoot').toArray().map(r4)]);
+  t('LeftUpLeg x-90 (hip flexion: knee pos)', () => rot('LeftUpLeg', 'x', -90), () => wp('LeftLeg').toArray().map(r4));
+  t('LeftHand z-60 (palmar flexion: middle fingertip pos)', () => rot('LeftHand', 'z', -60), () => wp('LeftHandMiddle4').toArray().map(r4));
+  t('RightHand z+60 (palmar flexion)', () => rot('RightHand', 'z', 60), () => wp('RightHandMiddle4').toArray().map(r4));
+  t('LeftHandIndex1/2/3 z-60 each (curl: fingertip pos)', () => { for (const k of [1, 2, 3]) rot('LeftHandIndex' + k, 'z', -60); }, () => wp('LeftHandIndex4').toArray().map(r4));
+  t('RightHandIndex1/2/3 z+60 each', () => { for (const k of [1, 2, 3]) rot('RightHandIndex' + k, 'z', 60); }, () => wp('RightHandIndex4').toArray().map(r4));
+  t('Spine/Spine1/Spine2 x+20 each (forward flexion: head pos)', () => { for (const n of ['Spine', 'Spine1', 'Spine2']) rot(n, 'x', 20); }, () => wp('Head').toArray().map(r4));
+  t('Neck x+30 (forward flexion: head-top pos)', () => rot('Neck', 'x', 30), () => wp('HeadTop_End').toArray().map(r4));
+  t('Head x+30 (nod down: eye pos)', () => rot('Head', 'x', 30), () => wp('LeftEye').toArray().map(r4));
+  t('Head y+40 (turn to its left: eye pos)', () => rot('Head', 'y', 40), () => wp('LeftEye').toArray().map(r4));
+  t('LeftFoot x+30 (plantar flexion, toes down: toe-end pos)', () => rot('LeftFoot', 'x', 30), () => wp('LeftToe_End').toArray().map(r4));
+  t('LeftArm z-75 (arm lowered to the side: hand pos)', () => rot('LeftArm', 'z', -75), () => wp('LeftHand').toArray().map(r4));
+  t('RightArm z+75', () => rot('RightArm', 'z', 75), () => wp('RightHand').toArray().map(r4));
+  reset(); return res; }
+
+// ---------- pictures ----------
+function light(c, dir, radius) { key.target.position.copy(c); key.position.copy(c).addScaledVector(dir, 3 * radius).add(new THREE.Vector3(2.5 * radius, 5 * radius, 0)); const sc = key.shadow.camera; sc.left = sc.bottom = -radius * 1.6; sc.right = sc.top = radius * 1.6; sc.near = 0.05 * radius; sc.far = 20 * radius; sc.updateProjectionMatrix();
+  rim.target.position.copy(c); rim.position.copy(c).addScaledVector(dir, -4 * radius).add(new THREE.Vector3(0, 3 * radius, 0)); }
+function persp(c, radius, yawDeg, pitchDeg) { cam = pcam; const yaw = THREE.MathUtils.degToRad(yawDeg), pitch = THREE.MathUtils.degToRad(pitchDeg); const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad(pcam.fov / 2)); pcam.position.copy(c).addScaledVector(dir, dist); pcam.near = dist / 60; pcam.far = dist * 40; pcam.up.set(0, 1, 0); pcam.lookAt(c); pcam.updateProjectionMatrix(); light(c, dir, radius); }
+function ortho(c, half, dir, up = Y) { cam = ocam; ocam.left = -half; ocam.right = half; ocam.top = half * TH / TW; ocam.bottom = -half * TH / TW; ocam.position.copy(c).addScaledVector(dir, 5); ocam.up.copy(up); ocam.lookAt(c); ocam.near = 0.01; ocam.far = 20; ocam.updateProjectionMatrix(); light(c, dir, half * 2); }
+const mid = (...n) => n.reduce((s, k) => s.add(wp(k)), new THREE.Vector3()).multiplyScalar(1 / n.length);
+let overlay = null;    // optional 2D overlay drawn on a tile: fn(ctx, x, y, w, h)
+
+const SHEETS = {
+  axes: () => [
+    ['T-pose (rest): +X = its left, +Y up, +Z forward', () => persp(new THREE.Vector3(0, 0.95, 0), 1.05, 25, 8)],
+    ['LeftForeArm rot local Y −90°  → left elbow flexes', () => { rot('LeftForeArm', 'y', -90); persp(new THREE.Vector3(0, 1.3, 0.1), 0.62, 25, 14); }],
+    ['RightForeArm rot local Y +90° → right elbow flexes', () => { rot('RightForeArm', 'y', 90); persp(new THREE.Vector3(0, 1.3, 0.1), 0.62, -25, 14); }],
+    ['LeftArm Z −75°, RightArm Z +75° → arms down', () => { rot('LeftArm', 'z', -75); rot('RightArm', 'z', 75); persp(new THREE.Vector3(0, 0.95, 0), 1.0, 25, 8); }],
+    ['arms down, then ForeArm Y ∓90° (elbows flex forward)', () => { rot('LeftArm', 'z', -75); rot('RightArm', 'z', 75); rot('LeftForeArm', 'y', -90); rot('RightForeArm', 'y', 90); persp(new THREE.Vector3(0, 1.2, 0.1), 0.6, 60, 10); }],
+    ['LeftLeg X +90°, RightUpLeg X −60° (knee flex / hip flex)', () => { rot('LeftLeg', 'x', 90); rot('RightUpLeg', 'x', -60); rot('RightLeg', 'x', 60); persp(new THREE.Vector3(0, 0.6, 0.1), 0.75, 70, 6); }],
+    ['Spine, Spine1, Spine2 X +20° each (forward flexion)', () => { rot('LeftArm', 'z', -75); rot('RightArm', 'z', 75); for (const n of ['Spine', 'Spine1', 'Spine2']) rot(n, 'x', 20); persp(new THREE.Vector3(0, 1.25, 0.15), 0.62, 90, 4); }],
+    ['Neck X +25°, Head X +25° (nod down)', () => { rot('Neck', 'x', 25); rot('Head', 'x', 25); persp(new THREE.Vector3(0, 1.6, 0.03), 0.3, 90, 2); }],
+    ['Head Y +45° (turns to ITS left)', () => { rot('Head', 'y', 45); persp(new THREE.Vector3(0, 1.6, 0.03), 0.3, 0, 4); }],
+    ['LeftHand Z −50° (palmar flexion), view from front', () => { rot('LeftHand', 'z', -50); persp(mid('LeftHand', 'LeftHandMiddle1'), 0.2, 10, 10); }],
+    ['LeftHand Y −30° (ulnar side sweep toward −Z?), top view', () => { rot('LeftHand', 'y', -30); ortho(mid('LeftHand', 'LeftHandMiddle1'), 0.17, Y, new THREE.Vector3(0, 0, -1)); }],
+    ['Left fingers 1/2/3 Z −55° each, thumb curled', () => { for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (const k of [1, 2, 3]) rot('LeftHand' + f + k, 'z', -55); persp(mid('LeftHand', 'LeftHandMiddle1'), 0.16, 20, 12); }],
+    ['Right fingers 1/2/3 Z +55° each', () => { for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (const k of [1, 2, 3]) rot('RightHand' + f + k, 'z', 55); persp(mid('RightHand', 'RightHandMiddle1'), 0.16, -20, 12); }],
+    ['LeftFoot X +30° (toes down), RightFoot X −20° (toes up)', () => { rot('LeftFoot', 'x', 30); rot('RightFoot', 'x', -20); rot('LeftUpLeg', 'x', -20); rot('RightUpLeg', 'x', -20); persp(new THREE.Vector3(0, 0.25, 0.25), 0.4, 80, 6); }],
+    ['LeftShoulder (clavicle) Z +20° shrug, RightShoulder Y +20° forward', () => { rot('LeftShoulder', 'z', 20); rot('RightShoulder', 'y', 20); persp(new THREE.Vector3(0, 1.42, 0), 0.55, 0, 20); }],
+    ['LeftForeArm X +90° (twist about its own axis: palm turns)', () => { rot('LeftForeArm', 'x', 90); persp(mid('LeftForeArm', 'LeftHandMiddle1'), 0.3, 15, 14); }],
+  ],
+  head: () => { const hc = new THREE.Vector3(0, 1.6728, 0.0037); const grid = (plane) => (ctx, x, y, w, h) => { const half = 0.17, ppm = w / (2 * half); ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.fillStyle = '#ffe9a8'; ctx.font = '10px ui-monospace, Menlo, monospace'; ctx.lineWidth = 1;
+      for (let cm = -16; cm <= 16; cm += 2) { const px = cm * 0.01 * ppm; ctx.globalAlpha = cm % 10 === 0 ? 1 : 0.5; ctx.beginPath(); ctx.moveTo(px, -h / 2); ctx.lineTo(px, h / 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-w / 2, px); ctx.lineTo(w / 2, px); ctx.stroke(); }
+      ctx.globalAlpha = 1; for (let cm = -16; cm <= 16; cm += 4) { const px = cm * 0.01 * ppm; const hv = plane === 'front' ? (hc.x + cm * 0.01) : plane === 'side' ? (hc.z - cm * 0.01) : (hc.x + cm * 0.01); const vv = plane === 'top' ? (hc.z + cm * 0.01) : (hc.y - cm * 0.01);
+        ctx.fillText((plane === 'side' ? 'z' : 'x') + hv.toFixed(2), px + 2, h / 2 - 34); ctx.fillText((plane === 'top' ? 'z' : 'y') + vv.toFixed(2), -w / 2 + 2, px - 2); } ctx.restore(); };
+    return [
+      ['head FRONT ortho (camera on +Z), grid 2 cm', () => { ortho(hc, 0.17, Z); overlay = grid('front'); }],
+      ['head SIDE ortho (camera on +X = its left; face points left of image)', () => { ortho(hc, 0.17, X); overlay = grid('side'); }],
+      ['head TOP ortho (camera above, +Z down in image)', () => { ortho(hc, 0.17, Y, new THREE.Vector3(0, 0, -1)); overlay = grid('top'); }],
+      ['head 3/4 perspective', () => persp(hc, 0.19, 35, 5)],
+      ['head FRONT wireframe', () => { wire(true); ortho(hc, 0.17, Z); }],
+      ['head SIDE wireframe', () => { wire(true); ortho(hc, 0.17, X); }],
+      ['head 3/4 wireframe', () => { wire(true); persp(hc, 0.19, 35, 5); }],
+      ['head from below-front (chin / neck ball)', () => persp(new THREE.Vector3(0, 1.6, 0.0), 0.2, 20, -35)],
+    ]; },
+  hands: () => [
+    ['left hand TOP ortho (rest): fingers +X, thumb +Z', () => ortho(mid('LeftHand', 'LeftHandMiddle3'), 0.14, Y, new THREE.Vector3(0, 0, -1))],
+    ['left hand PALM side (from below)', () => ortho(mid('LeftHand', 'LeftHandMiddle3'), 0.14, new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1))],
+    ['left hand FRONT ortho (camera +Z)', () => ortho(mid('LeftHand', 'LeftHandMiddle3'), 0.14, Z)],
+    ['left hand 3/4', () => persp(mid('LeftHand', 'LeftHandMiddle3'), 0.15, 40, 30)],
+    ['left hand wireframe 3/4', () => { wire(true); persp(mid('LeftHand', 'LeftHandMiddle3'), 0.15, 40, 30); }],
+    ['RIGHT hand TOP ortho (rest)', () => ortho(mid('RightHand', 'RightHandMiddle3'), 0.14, Y, new THREE.Vector3(0, 0, -1))],
+    ['RIGHT middle finger distal joint, close (stray duplicate part?)', () => persp(wp('RightHandMiddle3'), 0.035, -30, 35)],
+    ['LEFT middle finger distal joint, close (reference)', () => persp(wp('LeftHandMiddle3'), 0.035, 30, 35)],
+    ['RIGHT fingers curled Z +50°: distal joint close', () => { for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (const k of [1, 2, 3]) rot('RightHand' + f + k, 'z', 50); root.updateMatrixWorld(true); persp(wp('RightHandMiddle3'), 0.05, -30, 35); }],
+    ['LEFT fingers curled Z −50°: distal joint close', () => { for (const f of ['Index', 'Middle', 'Ring', 'Pinky']) for (const k of [1, 2, 3]) rot('LeftHand' + f + k, 'z', -50); root.updateMatrixWorld(true); persp(wp('LeftHandMiddle3'), 0.05, 30, 35); }],
+    ['left foot side ortho', () => ortho(new THREE.Vector3(0.082, 0.07, 0.05), 0.2, X)],
+    ['left foot top ortho', () => ortho(new THREE.Vector3(0.082, 0.07, 0.05), 0.2, Y, new THREE.Vector3(0, 0, -1))],
+  ],
+  parts: () => [
+    ['both materials', () => persp(new THREE.Vector3(0, 0.92, 0), 1.0, 25, 8)],
+    ['ONLY Beta_Joints_MAT (mesh Beta_Joints)', () => { show('Beta_Surface', false); persp(new THREE.Vector3(0, 0.92, 0), 1.0, 25, 8); }],
+    ['ONLY asdf1:Beta_HighLimbsGeoSG2 (mesh Beta_Surface)', () => { show('Beta_Joints', false); persp(new THREE.Vector3(0, 0.92, 0), 1.0, 25, 8); }],
+    ['Beta_Joints back', () => { show('Beta_Surface', false); persp(new THREE.Vector3(0, 0.92, 0), 1.0, 205, 8); }],
+    ['Beta_Surface back', () => { show('Beta_Joints', false); persp(new THREE.Vector3(0, 0.92, 0), 1.0, 205, 8); }],
+    ['torso close, both', () => persp(new THREE.Vector3(0, 1.25, 0), 0.42, 30, 5)],
+    ['torso close, joints only', () => { show('Beta_Surface', false); persp(new THREE.Vector3(0, 1.25, 0), 0.42, 30, 5); }],
+    ['torso wireframe', () => { wire(true); persp(new THREE.Vector3(0, 1.25, 0), 0.42, 30, 5); }],
+    ['shoulder + upper arm close (T-pose)', () => persp(new THREE.Vector3(0.25, 1.42, -0.03), 0.26, 20, 20)],
+    ['shoulder wireframe', () => { wire(true); persp(new THREE.Vector3(0.25, 1.42, -0.03), 0.26, 20, 20); }],
+    ['leg close, both', () => persp(new THREE.Vector3(0.08, 0.5, 0), 0.55, 40, 5)],
+    ['leg joints only', () => { show('Beta_Surface', false); persp(new THREE.Vector3(0.08, 0.5, 0), 0.55, 40, 5); }],
+  ],
+};
+function wire(on) { for (const m of meshes) m.material.wireframe = on; }
+function show(name, v) { root.getObjectByName(name).visible = v; }
+async function render() {
+  const tiles = SHEETS[SHEET](); const n = tiles.length, cols = Math.min(n, 4), rows = Math.ceil(n / cols);
+  const film = document.getElementById('film'); film.width = cols * TW; film.height = rows * TH; const ctx = film.getContext('2d');
+  for (let i = 0; i < n; i++) { reset(); wire(false); show('Beta_Joints', true); show('Beta_Surface', true); overlay = null; tiles[i][1](); root.updateMatrixWorld(true); renderer.render(scene, cam);
+    const x = (i % cols) * TW, y = Math.floor(i / cols) * TH; ctx.drawImage(gl, x, y, TW, TH); if (overlay) overlay(ctx, x, y, TW, TH);
+    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, y + TH - 26, TW, 26); ctx.fillStyle = '#f2ead6'; ctx.font = '13px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle'; ctx.fillText(tiles[i][0], x + 8, y + TH - 13);
+    ctx.strokeStyle = '#16181c'; ctx.lineWidth = 2; ctx.strokeRect(x, y, TW, TH); }
+  reset(); wire(false);
+}
+window.__film = { ready, info: { duration: 1, fps: 24, shots: [] }, render, axes: async (d) => { await ready; return axes(d); }, flex: async () => { await ready; return flexChecks(); } };
+</script></body></html>

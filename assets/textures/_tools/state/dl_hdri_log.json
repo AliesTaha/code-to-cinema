@@ -1,0 +1,50 @@
+[
+ {
+  "id": "kloppenheim_02",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_02_2k.hdr",
+  "size": 6936669,
+  "md5": "f8a1442ec877bd87c584415d1268c8b1",
+  "path": "assets/hdri/kloppenheim_02_2k.hdr",
+  "ok": true
+ },
+ {
+  "id": "zwinger_night",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/zwinger_night_2k.hdr",
+  "size": 6630866,
+  "md5": "bf80d1419934910b202e9bc9a9a80339",
+  "path": "assets/hdri/zwinger_night_2k.hdr",
+  "ok": true
+ },
+ {
+  "id": "empty_warehouse_01",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/empty_warehouse_01_2k.hdr",
+  "size": 6581920,
+  "md5": "bc3fa539601289d2a176b5e8d3be1740",
+  "path": "assets/hdri/empty_warehouse_01_2k.hdr",
+  "ok": true
+ },
+ {
+  "id": "aarfontein_dusk",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/aarfontein_dusk_2k.hdr",
+  "size": 6291436,
+  "md5": "33d4db02c5901c9f909e1278eda74e8c",
+  "path": "assets/hdri/aarfontein_dusk_2k.hdr",
+  "ok": true
+ },
+ {
+  "id": "cobblestone_street_night",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/cobblestone_street_night_2k.hdr",
+  "size": 7064424,
+  "md5": "739ade89e23a42a52e1ffb051eef8dcd",
+  "path": "assets/hdri/cobblestone_street_night_2k.hdr",
+  "ok": true
+ },
+ {
+  "id": "beach_parking",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/beach_parking_2k.hdr",
+  "size": 5675355,
+  "md5": "9f6459f33c6f7aaf1b70d66ad724fd32",
+  "path": "assets/hdri/beach_parking_2k.hdr",
+  "ok": true
+ }
+]

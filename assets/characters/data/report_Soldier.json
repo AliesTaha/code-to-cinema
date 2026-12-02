@@ -1,0 +1,195 @@
+{
+ "model": "/assets/characters/Soldier.glb",
+ "sub": null,
+ "facing": [
+  0.0044,
+  0,
+  -1
+ ],
+ "bboxRest": {
+  "min": [
+   -0.9239,
+   -0.0004,
+   -0.219
+  ],
+  "max": [
+   0.9241,
+   1.8318,
+   0.2248
+  ],
+  "size": [
+   1.8479,
+   1.8322,
+   0.4439
+  ]
+ },
+ "meshes": [
+  {
+   "name": "vanguard_Mesh",
+   "type": "SkinnedMesh",
+   "vertices": 7325,
+   "triangles": 11186,
+   "material": "VanguardBodyMat",
+   "attributes": [
+    "skinIndex",
+    "skinWeight",
+    "normal",
+    "position",
+    "uv",
+    "uv1",
+    "uv2",
+    "uv3",
+    "texcoord_4",
+    "texcoord_5",
+    "texcoord_6"
+   ],
+   "morphTargets": 0,
+   "bones": 49
+  },
+  {
+   "name": "vanguard_visor",
+   "type": "SkinnedMesh",
+   "vertices": 109,
+   "triangles": 190,
+   "material": "Vanguard_VisorMat",
+   "attributes": [
+    "skinIndex",
+    "skinWeight",
+    "normal",
+    "position",
+    "uv",
+    "uv1",
+    "uv2",
+    "uv3",
+    "texcoord_4",
+    "texcoord_5",
+    "texcoord_6"
+   ],
+   "morphTargets": 0,
+   "bones": 2
+  }
+ ],
+ "materials": [
+  {
+   "name": "VanguardBodyMat",
+   "type": "MeshStandardMaterial",
+   "color": "#e7e7e7",
+   "metalness": 0,
+   "roughness": 1,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Vanguard_VisorMat",
+   "type": "MeshStandardMaterial",
+   "color": "#e7e7e7",
+   "metalness": 0,
+   "roughness": 1,
+   "map": true,
+   "normalMap": true,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  }
+ ],
+ "skeletons": [
+  {
+   "usedBy": [
+    "vanguard_Mesh"
+   ],
+   "bones": [
+    "mixamorigHips",
+    "mixamorigSpine",
+    "mixamorigSpine1",
+    "mixamorigSpine2",
+    "mixamorigNeck",
+    "mixamorigHead",
+    "mixamorigLeftShoulder",
+    "mixamorigLeftArm",
+    "mixamorigLeftForeArm",
+    "mixamorigLeftHand",
+    "mixamorigLeftHandThumb1",
+    "mixamorigLeftHandThumb2",
+    "mixamorigLeftHandIndex1",
+    "mixamorigLeftHandIndex2",
+    "mixamorigLeftHandIndex3",
+    "mixamorigLeftHandMiddle1",
+    "mixamorigLeftHandMiddle2",
+    "mixamorigLeftHandMiddle3",
+    "mixamorigLeftHandRing1",
+    "mixamorigLeftHandRing2",
+    "mixamorigLeftHandRing3",
+    "mixamorigLeftHandPinky1",
+    "mixamorigLeftHandPinky2",
+    "mixamorigRightShoulder",
+    "mixamorigRightArm",
+    "mixamorigRightForeArm",
+    "mixamorigRightHand",
+    "mixamorigRightHandThumb1",
+    "mixamorigRightHandThumb2",
+    "mixamorigRightHandThumb3",
+    "mixamorigRightHandIndex1",
+    "mixamorigRightHandIndex2",
+    "mixamorigRightHandIndex3",
+    "mixamorigRightHandMiddle1",
+    "mixamorigRightHandMiddle2",
+    "mixamorigRightHandMiddle3",
+    "mixamorigRightHandRing1",
+    "mixamorigRightHandRing2",
+    "mixamorigRightHandRing3",
+    "mixamorigRightHandPinky1",
+    "mixamorigRightHandPinky2",
+    "mixamorigLeftUpLeg",
+    "mixamorigLeftLeg",
+    "mixamorigLeftFoot",
+    "mixamorigLeftToeBase",
+    "mixamorigRightUpLeg",
+    "mixamorigRightLeg",
+    "mixamorigRightFoot",
+    "mixamorigRightToeBase"
+   ]
+  },
+  {
+   "usedBy": [
+    "vanguard_visor"
+   ],
+   "bones": [
+    "mixamorigNeck",
+    "mixamorigHead"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "Idle",
+   "duration": 1.9667,
+   "tracks": 156
+  },
+  {
+   "name": "Run",
+   "duration": 0.7,
+   "tracks": 156
+  },
+  {
+   "name": "TPose",
+   "duration": 0.0333,
+   "tracks": 156
+  },
+  {
+   "name": "Walk",
+   "duration": 1.0333,
+   "tracks": 156
+  }
+ ],
+ "triangles": 11376,
+ "vertices": 7434
+}

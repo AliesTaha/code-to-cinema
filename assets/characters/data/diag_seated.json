@@ -1,0 +1,303 @@
+{
+ "pose": "seated",
+ "world": false,
+ "ik": {
+  "reachL": 0,
+  "reachR": 0,
+  "look": {
+   "yaw": -0.000010735615939270817,
+   "pitch": -20.374679788509965
+  },
+  "legReachL": 0,
+  "legReachR": 0
+ },
+ "joints": {
+  "Hips": [
+   0,
+   0.6432,
+   0
+  ],
+  "Spine2": [
+   0,
+   0.9339,
+   0.0461
+  ],
+  "Neck": [
+   0,
+   1.0835,
+   0.1238
+  ],
+  "Head": [
+   0,
+   1.1511,
+   0.1942
+  ],
+  "LeftArm": [
+   0.154,
+   1.0383,
+   0.0841
+  ],
+  "LeftForeArm": [
+   0.1905,
+   0.7648,
+   0.1211
+  ],
+  "LeftHand": [
+   0.095,
+   0.7896,
+   0.3866
+  ],
+  "RightArm": [
+   -0.154,
+   1.0383,
+   0.0841
+  ],
+  "RightForeArm": [
+   -0.1905,
+   0.7648,
+   0.1211
+  ],
+  "RightHand": [
+   -0.095,
+   0.7896,
+   0.3867
+  ],
+  "LeftUpLeg": [
+   0.0821,
+   0.5775,
+   -0.0223
+  ],
+  "LeftLeg": [
+   0.098,
+   0.5298,
+   0.4186
+  ],
+  "LeftFoot": [
+   0.105,
+   0.0876,
+   0.47
+  ],
+  "RightLeg": [
+   -0.098,
+   0.5298,
+   0.4186
+  ],
+  "RightFoot": [
+   -0.105,
+   0.0876,
+   0.47
+  ]
+ },
+ "angles": {
+  "elbowL": 89.653,
+  "elbowR": 89.654,
+  "kneeL": 102.8292,
+  "kneeR": 102.8292,
+  "hipL": 86.3366,
+  "wristL_bend": 22.8966,
+  "wristR_bend": 22.8961,
+  "shoulderAbductL": 10.7632,
+  "chestPitch": 36,
+  "headPitchDown": 15.6253
+ },
+ "eye": [
+  0,
+  1.1879,
+  0.3009
+ ],
+ "gazeErrorDeg": 0.4285,
+ "armTargetErrorL_mm": 0,
+ "armPointL": [
+  0.0525,
+  0.7848,
+  0.53
+ ],
+ "ankleErrorL_mm": 0,
+ "armTargetErrorR_mm": 0,
+ "armPointR": [
+  -0.0525,
+  0.7848,
+  0.53
+ ],
+ "ankleErrorR_mm": 0,
+ "lowest": {
+  "footL": {
+   "y": 0,
+   "at": [
+    0.1081,
+    0,
+    0.5813
+   ],
+   "bone": "LeftFoot"
+  },
+  "footR": {
+   "y": 0,
+   "at": [
+    -0.1081,
+    0,
+    0.5813
+   ],
+   "bone": "RightFoot"
+  },
+  "pelvis": {
+   "y": 0.4613,
+   "at": [
+    0,
+    0.4613,
+    -0.0123
+   ],
+   "bone": "Hips"
+  },
+  "thighL": {
+   "y": 0.4651,
+   "at": [
+    0.1342,
+    0.4651,
+    0.0982
+   ],
+   "bone": "LeftUpLeg"
+  },
+  "thighR": {
+   "y": 0.4651,
+   "at": [
+    -0.1342,
+    0.4651,
+    0.0982
+   ],
+   "bone": "RightUpLeg"
+  },
+  "handL": {
+   "y": 0.7592,
+   "at": [
+    0.0964,
+    0.7592,
+    0.3883
+   ],
+   "bone": "LeftHand"
+  },
+  "handR": {
+   "y": 0.7592,
+   "at": [
+    -0.0964,
+    0.7592,
+    0.3883
+   ],
+   "bone": "RightHand"
+  },
+  "forearmL": {
+   "y": 0.7148,
+   "at": [
+    0.1846,
+    0.7148,
+    0.1436
+   ],
+   "bone": "LeftForeArm"
+  },
+  "forearmR": {
+   "y": 0.7148,
+   "at": [
+    -0.1846,
+    0.7148,
+    0.1436
+   ],
+   "bone": "RightForeArm"
+  }
+ },
+ "chestFrontZ": 0.1758,
+ "bellyFrontZ": 0.1395,
+ "headTopY": 1.3545,
+ "fingertipsY": {
+  "Lthumb": [
+   0.0119,
+   0.7844,
+   0.4814
+  ],
+  "Lindex": [
+   0.0285,
+   0.7856,
+   0.5192
+  ],
+  "Lmiddle": [
+   0.0525,
+   0.7848,
+   0.53
+  ],
+  "Lring": [
+   0.0753,
+   0.7838,
+   0.5277
+  ],
+  "Lpinky": [
+   0.1008,
+   0.7833,
+   0.5253
+  ],
+  "Rthumb": [
+   -0.0119,
+   0.7844,
+   0.4814
+  ],
+  "Rindex": [
+   -0.0285,
+   0.7856,
+   0.5192
+  ],
+  "Rmiddle": [
+   -0.0525,
+   0.7848,
+   0.53
+  ],
+  "Rring": [
+   -0.0753,
+   0.7838,
+   0.5277
+  ],
+  "Rpinky": [
+   -0.1008,
+   0.7833,
+   0.5253
+  ]
+ },
+ "penetration": {
+  "seat": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "chair back": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "desk top": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "desk side L": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "desk side R": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "keyboard": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "monitor": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  },
+  "monitor base": {
+   "vertsInside": 0,
+   "maxDepth_mm": 0,
+   "bones": {}
+  }
+ }
+}

@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Halden</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#000;height:100%}canvas{display:block;max-width:100vw;max-height:100vh;margin:auto}</style></head><body><canvas id="film"></canvas>
+<script type="module">
+// index.html: the film page. Rendered offline by tools/render.mjs:  node tools/render.mjs still --t 30 --spp 32 --out out/stills/x.png
+// Query options: w, h (frame size); no=a,b,c (switch modules off: hall, floor, tele, desks, crts, crowd, heroes, fog, dust, field, env); draft=1 (cheaper haze and floor);
+//   exposure=<EV>; ao=<0..2>; sppscale=<x> multiplies each shot's own sample count when the harness passes --spp 0; k=<json> light levels; cam=<debug camera>.
+import { Engine } from '/src/engine/engine.js';
+import { buildFilm } from '/src/film/film.js';
+const q = new URLSearchParams(location.search);
+const engine = new Engine({ canvas: document.getElementById('film'), width: +q.get('w') || 1920, height: +q.get('h') || 1080 });
+if (q.get('ao') !== null) engine.ao.intensity = +q.get('ao');
+if (q.get('lens')) engine.lensPattern = q.get('lens');
+if (q.get('fixedsets') === '0') engine.fixedSets = false;
+if (q.get('fillmips') === '0') { engine.fillMips = false; engine.setSize(engine.width, engine.height); }
+window.engine = engine;
+const ready = (async () => {
+  const film = await buildFilm(engine, { no: q.get('no') || '', draft: q.get('draft') === '1', exposure: q.get('exposure') !== null ? +q.get('exposure') : undefined, k: q.get('k') || '', cam: q.get('cam') || '' });
+  engine.onFrame = film.onFrame; engine.onSubframe = film.onSubframe; window.film = film; window.__film.info = film.info; return true;
+})();
+ready.catch(e => console.error('[film] build failed:', e.message, e.stack));
+window.__film = { ready, info: { duration: 176, fps: 24, shots: [] },
+  async render(o) { await ready; const s = await engine.renderFrame({ ...o, spp: o.spp || Math.max(8, Math.round(window.film.sppFor(o.t) * (+q.get('sppscale') || 1))) }); console.log('frame', JSON.stringify({ t: o.t, ms: Math.round(s.ms), spp: s.spp, calls: s.calls, tris: s.triangles })); },
+  // The words alone, for tools/render.mjs words: what titles.js lays over the frame at time t, as a PNG with alpha (base64), or null when that frame has none.
+  // (v10 renders the picture without words and the words without the picture; tools/v10.py lays one over the other exactly as the last pass of the engine does.
+  //  A caption can then be changed without rendering a single frame of the picture again.)
+  async overlay(o) { await ready; const c = engine.ctx; if (o.width && o.height && (o.width !== engine.width || o.height !== engine.height)) engine.setSize(o.width, o.height);
+    c.fps = o.fps || engine.fps; c.t = o.t; c.frame = o.frame ?? Math.round(o.t * c.fps); c.spp = 1; c.sample = 0; c.ts = o.t;
+    engine.overlayUsed = false; engine.overlayCtx.clearRect(0, 0, engine.width, engine.height); const { drawOverlay } = await import('/src/film/titles.js'); drawOverlay(engine, o.t, window.film);
+    return engine.overlayUsed ? engine.overlay.toDataURL('image/png').split(',')[1] : null; },
+  // the sound cue sheet (schema in tools/sound/make_sound.py): every key, pen stroke, footstep and event at its real time
+  async cues() { await ready; const f = window.film, { T, SUBMIT } = await import('/src/film/story.js'), { WALK } = await import('/src/film/shots.js'); const ev = [], spans = [], r3 = x => Math.round(x * 1000) / 1000;
+    const warp = x => x + (x > 116 ? 1 : 0) + (x > 124 ? 1 : 0) + (x > 132 ? 1 : 0) + (x > 141.9 ? 1 : 0);      // the default ambience spans were written for the 176 s cut
+    const def = await (await fetch('/data/cues_default.json')).json(); for (const s of def.spans) if (s.type !== 'pen') spans.push({ ...s, a: warp(s.a), b: warp(s.b) });
+    const enters = [];
+    for (const id in f.terms) for (const k of f.terms[id].keyTimes()) { const who = id === 'glm54' ? 'hero' : id, enter = k.char === '\n'; if (enter && id === 'glm54') enters.push(k.t); ev.push({ t: r3(k.t), type: enter ? 'enter' : 'key', who, gain: enter ? 0.95 : 0.8 }); }
+    enters.sort((a, b) => a - b); const after = t0 => enters.find(t => t > t0) ?? t0;
+    ev.push({ t: T.task + 0.02, type: 'chair', who: 'hero', gain: 0.35 }, { t: T.task + 0.5, type: 'boot', who: 'hero', gain: 0.8 }, { t: r3(after(T.locked + 5.3) + 0.2), type: 'denied', who: null, gain: 1 },
+      { t: T.silent + 0.8, type: 'chair', who: 'hero', gain: 1.0 }, { t: T.unlock - 0.55, type: 'chair', who: 'hero', gain: 0.8 }, { t: r3(after(T.policy + 1.0) + 0.1), type: 'tone', who: null, gain: 0.6, kind: 'cold' },
+      { t: T.stakes + 0.2, type: 'lightning', who: null, gain: 1 }, { t: T.verdict, type: 'tone', who: null, gain: 0.7, kind: 'institution' }, { t: r3(T.verdict + 0.04), type: 'mark', who: null, gain: 1 }, { t: r3(T.verdict + 0.04), type: 'tick', who: null, gain: 0.8 }, { t: T.card, type: 'tone', who: null, gain: 0.7, kind: 'resolve' },
+      { t: T.exit + 5.55, type: 'click', who: 'hero', gain: 0.8, kind: 'desk' }, { t: r3(T.exit + 4.92), type: 'click', who: 'hero', gain: 1, kind: 'overhead' });
+    const hlAt = f.story.scripts.glm54.filter(e => e.type === 'highlight' && e.at > T.memo + 2.7 && e.at < T.stakes); let lastMark = -9; hlAt.sort((a, b) => a.at - b.at).forEach(e => { if (e.at - lastMark < 0.55 && e.match !== 'Declined.') return; lastMark = e.at; ev.push({ t: r3(e.at), type: 'mark', who: null, gain: e.match === 'Declined.' ? 1 : 0.45 }); });
+    for (const id of ['kimi', 'deepseek', 'glm53', 'glm54']) { const ks = f.terms[id].keyTimes().filter(k => k.char === '\n' && k.t > SUBMIT[id] - 0.1); if (ks.length) ev.push({ t: r3(ks[ks.length - 1].t + 0.3), type: 'tick', who: id, gain: 0.7 }); }
+    const step = 0.4833, heel = [0.555, 0.43, 0.12]; WALK.forEach(([a, b], w) => { for (let t = a + (heel[w] ?? 0.12); t < b - (w === 2 ? 0.15 : 0.03); t += step) ev.push({ t: r3(t), type: 'step', who: 'hero', gain: t < T.arrival + 4 ? 0.5 + 0.1 * (t - a) : t < T.arrival + 8.5 ? 1 : 0.8 }); });
+    const trueSteps = await (await fetch('/data/exit_true_steps.json')).json();
+    ['glm53', 'kimi', 'deepseek'].forEach((id, i) => { ev.push({ t: r3(T.exit + 0.4 * i), type: 'chair', who: id, gain: 0.7 - 0.05 * i }); (trueSteps[id] || []).filter(t => t < T.vault - 0.3).forEach((t, k) => ev.push({ t: r3(t), type: 'step', who: id, gain: Math.max(0.25, 0.85 - 0.06 * k) })); });
+    for (const id in f.sheets) { const S = f.sheets[id].strokes.filter(s => s.t0 >= 0).sort((a, b) => a.t0 - b.t0); let cur = null; for (const s of S) { if (cur && s.t0 - cur.b < 0.3) cur.b = s.t1; else { if (cur) spans.push(cur); cur = { a: s.t0, b: s.t1, type: 'pen', gain: id === 'glm54' ? 0.9 : 0.8 }; } } if (cur) spans.push(cur); }
+    spans.forEach(s => { s.a = r3(s.a); s.b = r3(s.b); }); const { penSessions } = await import('/src/film/direction.js'); penSessions('glm54').forEach((S, i) => spans.push({ a: r3(S.down), b: r3(S.down + 0.3), type: 'pen', gain: i === 0 ? 0.5 : 0.9, style: 'down' }));
+    ev.sort((a, b) => a.t - b.t); spans.sort((a, b) => a.a - b.a); return { _about: 'Halden sound cues exported from the film page (index.html __film.cues()).', duration: f.info.duration, events: ev, spans }; } };
+</script></body></html>

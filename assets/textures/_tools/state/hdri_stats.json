@@ -1,0 +1,266 @@
+[
+ {
+  "id": "kloppenheim_02",
+  "role": "night_moonlit",
+  "requested": true,
+  "label": "Moonlit night exterior",
+  "file": "assets/hdri/kloppenheim_02_2k.hdr",
+  "url": "/assets/hdri/kloppenheim_02_2k.hdr",
+  "width": 2048,
+  "height": 1024,
+  "bytes": 6936669,
+  "md5": "f8a1442ec877bd87c584415d1268c8b1",
+  "source": "https://polyhaven.com/a/kloppenheim_02",
+  "source_file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_02_2k.hdr",
+  "licence": "CC0 1.0",
+  "mean_luminance": 0.3242,
+  "log_average_luminance": 0.0786,
+  "max_luminance": 55835.0,
+  "p999_luminance": 2.24,
+  "mean_rgb": [
+   0.2926,
+   0.3305,
+   0.3557
+  ],
+  "sky_rgb": [
+   0.4968,
+   0.5428,
+   0.6298
+  ],
+  "ground_rgb": [
+   0.0883,
+   0.1182,
+   0.0816
+  ],
+  "sky_cct_K": 7666,
+  "key_dir_three": [
+   0.778,
+   0.292,
+   0.557
+  ],
+  "key_azimuth_deg": 35.6,
+  "key_elevation_deg": 17.0,
+  "key_energy_share": 0.41,
+  "exposure_to_mid_grey": 2.29
+ },
+ {
+  "id": "zwinger_night",
+  "role": "night_urban_sodium",
+  "requested": true,
+  "label": "Night city square, sodium lamps",
+  "file": "assets/hdri/zwinger_night_2k.hdr",
+  "url": "/assets/hdri/zwinger_night_2k.hdr",
+  "width": 2048,
+  "height": 1024,
+  "bytes": 6630866,
+  "md5": "bf80d1419934910b202e9bc9a9a80339",
+  "source": "https://polyhaven.com/a/zwinger_night",
+  "source_file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/zwinger_night_2k.hdr",
+  "licence": "CC0 1.0",
+  "mean_luminance": 1.1188,
+  "log_average_luminance": 0.0676,
+  "max_luminance": 197248.2,
+  "p999_luminance": 4.45,
+  "mean_rgb": [
+   1.4171,
+   1.0829,
+   0.5959
+  ],
+  "sky_rgb": [
+   2.7604,
+   2.1198,
+   1.1777
+  ],
+  "ground_rgb": [
+   0.0738,
+   0.046,
+   0.014
+  ],
+  "sky_cct_K": 4370,
+  "key_dir_three": [
+   0.57,
+   0.121,
+   0.812
+  ],
+  "key_azimuth_deg": 54.9,
+  "key_elevation_deg": 6.9,
+  "key_energy_share": 0.162,
+  "exposure_to_mid_grey": 2.66
+ },
+ {
+  "id": "empty_warehouse_01",
+  "role": "interior_industrial_dim",
+  "requested": true,
+  "label": "Dim industrial interior",
+  "file": "assets/hdri/empty_warehouse_01_2k.hdr",
+  "url": "/assets/hdri/empty_warehouse_01_2k.hdr",
+  "width": 2048,
+  "height": 1024,
+  "bytes": 6581920,
+  "md5": "bc3fa539601289d2a176b5e8d3be1740",
+  "source": "https://polyhaven.com/a/empty_warehouse_01",
+  "source_file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/empty_warehouse_01_2k.hdr",
+  "licence": "CC0 1.0",
+  "mean_luminance": 0.7751,
+  "log_average_luminance": 0.1785,
+  "max_luminance": 508.4,
+  "p999_luminance": 126.89,
+  "mean_rgb": [
+   0.8107,
+   0.7715,
+   0.7068
+  ],
+  "sky_rgb": [
+   1.2919,
+   1.2451,
+   1.1984
+  ],
+  "ground_rgb": [
+   0.3294,
+   0.2979,
+   0.2151
+  ],
+  "sky_cct_K": 6213,
+  "key_dir_three": [
+   0.547,
+   0.772,
+   0.324
+  ],
+  "key_azimuth_deg": 30.7,
+  "key_elevation_deg": 50.5,
+  "key_energy_share": 0.081,
+  "exposure_to_mid_grey": 1.01
+ },
+ {
+  "id": "aarfontein_dusk",
+  "role": "dusk_overcast",
+  "requested": true,
+  "label": "Overcast dusk",
+  "file": "assets/hdri/aarfontein_dusk_2k.hdr",
+  "url": "/assets/hdri/aarfontein_dusk_2k.hdr",
+  "width": 2048,
+  "height": 1024,
+  "bytes": 6291436,
+  "md5": "33d4db02c5901c9f909e1278eda74e8c",
+  "source": "https://polyhaven.com/a/aarfontein_dusk",
+  "source_file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/aarfontein_dusk_2k.hdr",
+  "licence": "CC0 1.0",
+  "mean_luminance": 0.6677,
+  "log_average_luminance": 0.3262,
+  "max_luminance": 7.2,
+  "p999_luminance": 6.13,
+  "mean_rgb": [
+   0.6285,
+   0.6687,
+   0.7732
+  ],
+  "sky_rgb": [
+   1.1263,
+   1.2263,
+   1.4574
+  ],
+  "ground_rgb": [
+   0.1308,
+   0.1112,
+   0.0891
+  ],
+  "sky_cct_K": 7813,
+  "key_dir_three": [
+   0.753,
+   0.327,
+   0.571
+  ],
+  "key_azimuth_deg": 37.2,
+  "key_elevation_deg": 19.1,
+  "key_energy_share": 0.017,
+  "exposure_to_mid_grey": 0.55
+ },
+ {
+  "id": "cobblestone_street_night",
+  "role": "night_urban_street_alt",
+  "requested": false,
+  "label": "Night street, warm lamps (alternate)",
+  "file": "assets/hdri/cobblestone_street_night_2k.hdr",
+  "url": "/assets/hdri/cobblestone_street_night_2k.hdr",
+  "width": 2048,
+  "height": 1024,
+  "bytes": 7064424,
+  "md5": "739ade89e23a42a52e1ffb051eef8dcd",
+  "source": "https://polyhaven.com/a/cobblestone_street_night",
+  "source_file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/cobblestone_street_night_2k.hdr",
+  "licence": "CC0 1.0",
+  "mean_luminance": 0.7772,
+  "log_average_luminance": 0.0577,
+  "max_luminance": 35217.1,
+  "p999_luminance": 9.21,
+  "mean_rgb": [
+   1.3532,
+   0.655,
+   0.2924
+  ],
+  "sky_rgb": [
+   2.3725,
+   1.1466,
+   0.5296
+  ],
+  "ground_rgb": [
+   0.3338,
+   0.1633,
+   0.0553
+  ],
+  "sky_cct_K": 3160,
+  "key_dir_three": [
+   0.777,
+   0.265,
+   0.571
+  ],
+  "key_azimuth_deg": 36.3,
+  "key_elevation_deg": 15.4,
+  "key_energy_share": 0.343,
+  "exposure_to_mid_grey": 3.12
+ },
+ {
+  "id": "beach_parking",
+  "role": "dusk_blue_fog_alt",
+  "requested": false,
+  "label": "Blue-hour fog (alternate)",
+  "file": "assets/hdri/beach_parking_2k.hdr",
+  "url": "/assets/hdri/beach_parking_2k.hdr",
+  "width": 2048,
+  "height": 1024,
+  "bytes": 5675355,
+  "md5": "9f6459f33c6f7aaf1b70d66ad724fd32",
+  "source": "https://polyhaven.com/a/beach_parking",
+  "source_file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/beach_parking_2k.hdr",
+  "licence": "CC0 1.0",
+  "mean_luminance": 0.3374,
+  "log_average_luminance": 0.1751,
+  "max_luminance": 481.2,
+  "p999_luminance": 2.09,
+  "mean_rgb": [
+   0.2635,
+   0.3313,
+   0.6154
+  ],
+  "sky_rgb": [
+   0.4708,
+   0.6005,
+   1.137
+  ],
+  "ground_rgb": [
+   0.0563,
+   0.0621,
+   0.0937
+  ],
+  "sky_cct_K": 17268,
+  "key_dir_three": [
+   0.742,
+   0.066,
+   0.667
+  ],
+  "key_azimuth_deg": 41.9,
+  "key_elevation_deg": 3.8,
+  "key_energy_share": 0.027,
+  "exposure_to_mid_grey": 1.03
+ }
+]

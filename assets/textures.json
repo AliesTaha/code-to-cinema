@@ -1,0 +1,2496 @@
+{
+ "about": "PBR texture library for the Halden film: brutalist ministry hall, steel blue and amber on black. All Poly Haven sets are CC0.",
+ "generated": "2026-11-29T02:12:21-0500",
+ "source": "https://polyhaven.com (api.polyhaven.com, files from dl.polyhaven.org)",
+ "licence": "CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/ (no attribution required)",
+ "resolution": "2k",
+ "format": "jpg, 8-bit",
+ "count": 25,
+ "total_bytes": 315913453,
+ "paths": "maps = file paths relative to the project root; urls = the same files as absolute URLs for pages served from the project root",
+ "units": "size_m = real-world size of one tile in metres [u, v]; texel_mm = size of one texel at 2k",
+ "map_keys": {
+  "diff": "base colour, sRGB",
+  "diff_col2": "second colourway of the base colour, sRGB",
+  "page": "page-edge photo, sRGB",
+  "nor_gl": "tangent-space normal, OpenGL (Y+), linear",
+  "rough": "roughness, linear",
+  "ao": "ambient occlusion, linear",
+  "disp": "height / displacement, 8-bit, mid-grey = 0, linear",
+  "arm": "packed AO (R), roughness (G), metalness (B), linear",
+  "metal": "metalness, linear",
+  "mask": "opacity mask (white = solid), linear"
+ },
+ "three_usage": {
+  "colorSpace": "diff, diff_col2, page: THREE.SRGBColorSpace. Every other map: THREE.NoColorSpace (leave the default).",
+  "wiring": "map = diff; normalMap = nor_gl (default TangentSpaceNormalMap, no Y flip needed); aoMap = roughnessMap = arm; metalnessMap = arm only where three.use_metalness_map is true; material.roughness = 1; material.metalness = three.metalness.",
+  "tiling": "wrapS = wrapT = THREE.RepeatWrapping; with UVs in metres set texture.repeat to (1 / size_m[0], 1 / size_m[1]); set anisotropy to renderer.capabilities.getMaxAnisotropy().",
+  "hints": "three.color_scale / roughness_scale / normal_scale are starting points for the look named in three.note, not measured facts.",
+  "neutral_tint": "measured.neutral_tint is the material.color (linear rgb) that brings the mean base colour to neutral grey, e.g. to cool the warm cast of concrete_wall_008: material.color.setRGB(...neutral_tint)."
+ },
+ "slots": {
+  "concrete_wall_clean": "concrete_wall_008",
+  "concrete_wall_stained": "concrete_layers",
+  "concrete_wall_formwork": "concrete_layers_02",
+  "concrete_wall_fluted": "concrete",
+  "concrete_wall_dark_damp": "concrete_wall_006",
+  "concrete_floor_smooth": "concrete_floor_worn_001",
+  "concrete_floor_rough": "hangar_concrete_floor",
+  "exterior_asphalt": "asphalt_02",
+  "painted_metal_green": "green_metal_rust",
+  "painted_metal_grey": "rusty_metal_sheet",
+  "painted_metal_blue": "blue_metal_plate",
+  "steel_galvanized": "corrugated_iron",
+  "steel_bare_plate": "metal_plate_02",
+  "metal_rusty": "rusty_metal_04",
+  "wood_desk_worn": "wood_table_worn",
+  "wood_desk_dark": "lacquered_cherry_wood",
+  "laminate_dark": "flamed_black_veneer",
+  "plaster_wall": "plastered_wall_03",
+  "plaster_painted_pale": "painted_plaster_wall",
+  "floor_tile_rubber": "rubber_tiles",
+  "fabric_coarse": "hessian_230",
+  "leather_seat": "brown_leather",
+  "paper_cardboard": "linoleum_brown",
+  "paper_plain_substitute": "plastered_wall",
+  "book_cloth": "book_pattern"
+ },
+ "requested_slots": [
+  "concrete_wall_clean",
+  "concrete_wall_stained",
+  "concrete_wall_formwork",
+  "concrete_floor_smooth",
+  "concrete_floor_rough",
+  "exterior_asphalt",
+  "painted_metal_green",
+  "painted_metal_grey",
+  "steel_galvanized",
+  "metal_rusty",
+  "wood_desk_worn",
+  "wood_desk_dark",
+  "plaster_wall",
+  "floor_tile_rubber",
+  "fabric_coarse",
+  "leather_seat",
+  "paper_cardboard"
+ ],
+ "textures": [
+  {
+   "id": "concrete_wall_008",
+   "name": "Concrete Wall 008",
+   "slot": "concrete_wall_clean",
+   "requested": true,
+   "group": "Concrete walls",
+   "use": "Main hall walls and columns: clean cast-in-place concrete with a panel-joint grid and tie-bolt holes; the calmest wall set, with no visible repeat on a 16 x 9 m wall.",
+   "size_m": [
+    2.71,
+    2.71
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 1.323,
+   "maps": {
+    "diff": "assets/textures/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+    "nor_gl": "assets/textures/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+    "rough": "assets/textures/concrete_wall_008/concrete_wall_008_rough_2k.jpg",
+    "ao": "assets/textures/concrete_wall_008/concrete_wall_008_ao_2k.jpg",
+    "disp": "assets/textures/concrete_wall_008/concrete_wall_008_disp_2k.jpg",
+    "arm": "assets/textures/concrete_wall_008/concrete_wall_008_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+    "nor_gl": "/assets/textures/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+    "rough": "/assets/textures/concrete_wall_008/concrete_wall_008_rough_2k.jpg",
+    "ao": "/assets/textures/concrete_wall_008/concrete_wall_008_ao_2k.jpg",
+    "disp": "/assets/textures/concrete_wall_008/concrete_wall_008_disp_2k.jpg",
+    "arm": "/assets/textures/concrete_wall_008/concrete_wall_008_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/concrete_wall_008",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Dario Barresi",
+    "Charlotte Baglioni"
+   ],
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "tags": [
+    "weathered",
+    "chipped",
+    "wall",
+    "damaged",
+    "cracked",
+    "stained",
+    "dry",
+    "plaster",
+    "concrete",
+    "scratched",
+    "cement"
+   ],
+   "measured": {
+    "albedo_srgb": "#8d8670",
+    "albedo_linear": [
+     0.2661,
+     0.2371,
+     0.1612
+    ],
+    "albedo_luminance": 0.2378,
+    "neutral_tint": [
+     0.606,
+     0.68,
+     1.0
+    ],
+    "roughness_mean": 0.738,
+    "roughness_p05_p95": [
+     0.733,
+     0.741
+    ],
+    "ao_mean": 0.97,
+    "metalness_mean": 0.004,
+    "normal_mean_tilt_deg": 0.62
+   },
+   "three": {
+    "metalness": 0
+   },
+   "tiling": "No visible repeat on a 16 x 9 m wall.",
+   "bytes": 12563216,
+   "md5": {
+    "diff": "9e834dad5c07a3ba452a2ad0f1454c9f",
+    "nor_gl": "deca87f9fa074c7f041d23178f74ec95",
+    "rough": "8b4997c293727d89322a7dbe30ae34ae",
+    "ao": "0cf11a4b11d40bf0f9c76ad1130cec51",
+    "disp": "5bb8b340c56eb483f8fdb69b6ff29d6f",
+    "arm": "b2f992f83c82627c5e4a05ac0caff50d"
+   }
+  },
+  {
+   "id": "concrete_layers",
+   "name": "Concrete Layers",
+   "slot": "concrete_wall_stained",
+   "requested": true,
+   "group": "Concrete walls",
+   "use": "Damp, stained concrete: dark pour layers with pale drip runs and water marks. Upper walls, beams, stair cores, anything under a leak.",
+   "size_m": [
+    1.55,
+    1.55
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.757,
+   "maps": {
+    "diff": "assets/textures/concrete_layers/concrete_layers_diff_2k.jpg",
+    "nor_gl": "assets/textures/concrete_layers/concrete_layers_nor_gl_2k.jpg",
+    "rough": "assets/textures/concrete_layers/concrete_layers_rough_2k.jpg",
+    "ao": "assets/textures/concrete_layers/concrete_layers_ao_2k.jpg",
+    "disp": "assets/textures/concrete_layers/concrete_layers_disp_2k.jpg",
+    "arm": "assets/textures/concrete_layers/concrete_layers_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/concrete_layers/concrete_layers_diff_2k.jpg",
+    "nor_gl": "/assets/textures/concrete_layers/concrete_layers_nor_gl_2k.jpg",
+    "rough": "/assets/textures/concrete_layers/concrete_layers_rough_2k.jpg",
+    "ao": "/assets/textures/concrete_layers/concrete_layers_ao_2k.jpg",
+    "disp": "/assets/textures/concrete_layers/concrete_layers_disp_2k.jpg",
+    "arm": "/assets/textures/concrete_layers/concrete_layers_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/concrete_layers",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers/concrete_layers_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers/concrete_layers_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers/concrete_layers_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers/concrete_layers_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers/concrete_layers_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers/concrete_layers_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "category": "Concrete/Cast Walls & Floors/Board-Form & Panels",
+   "tags": [
+    "rough",
+    "old",
+    "concrete",
+    "cracked",
+    "chipped",
+    "cement",
+    "cracked cement",
+    "worn",
+    "scratched",
+    "wall",
+    "weathered",
+    "exterior",
+    "coarse"
+   ],
+   "measured": {
+    "albedo_srgb": "#6d655e",
+    "albedo_linear": [
+     0.1529,
+     0.1308,
+     0.113
+    ],
+    "albedo_luminance": 0.1342,
+    "neutral_tint": [
+     0.739,
+     0.864,
+     1.0
+    ],
+    "roughness_mean": 0.931,
+    "roughness_p05_p95": [
+     0.918,
+     0.941
+    ],
+    "ao_mean": 0.944,
+    "metalness_mean": 0.002,
+    "normal_mean_tilt_deg": 3.72
+   },
+   "three": {
+    "metalness": 0,
+    "note": "Strong horizontal banding every 1.55 m: on big walls scale the tile x2 or break it up with concrete_wall_008."
+   },
+   "tiling": "Bands repeat every 1.55 m: obvious on a 16 x 9 m wall when simply repeated; fine once the wall is panelled.",
+   "bytes": 13057526,
+   "md5": {
+    "diff": "f24ef309ce789cb821107e58d32d375c",
+    "nor_gl": "b860e339b6fae5b3911a57e4712046ad",
+    "rough": "cf4e24d1fe8cfa31a8157aea02938e3e",
+    "ao": "a60fe63f2304b5cf095ae91b492003fb",
+    "disp": "2e42efe3703b13e740b08cf04bb38061",
+    "arm": "bf12d8a9f960e9eae4a274bd0963e6c9"
+   }
+  },
+  {
+   "id": "concrete_layers_02",
+   "name": "Concrete Layers 02",
+   "slot": "concrete_wall_formwork",
+   "requested": true,
+   "group": "Concrete walls",
+   "use": "Board-formed concrete with horizontal plank lines and knot ghosts: the brutalist signature surface for columns, balcony fronts and the telescreen surround.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/concrete_layers_02/concrete_layers_02_diff_2k.jpg",
+    "nor_gl": "assets/textures/concrete_layers_02/concrete_layers_02_nor_gl_2k.jpg",
+    "rough": "assets/textures/concrete_layers_02/concrete_layers_02_rough_2k.jpg",
+    "ao": "assets/textures/concrete_layers_02/concrete_layers_02_ao_2k.jpg",
+    "disp": "assets/textures/concrete_layers_02/concrete_layers_02_disp_2k.jpg",
+    "arm": "assets/textures/concrete_layers_02/concrete_layers_02_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/concrete_layers_02/concrete_layers_02_diff_2k.jpg",
+    "nor_gl": "/assets/textures/concrete_layers_02/concrete_layers_02_nor_gl_2k.jpg",
+    "rough": "/assets/textures/concrete_layers_02/concrete_layers_02_rough_2k.jpg",
+    "ao": "/assets/textures/concrete_layers_02/concrete_layers_02_ao_2k.jpg",
+    "disp": "/assets/textures/concrete_layers_02/concrete_layers_02_disp_2k.jpg",
+    "arm": "/assets/textures/concrete_layers_02/concrete_layers_02_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/concrete_layers_02",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_layers_02/concrete_layers_02_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "tags": [
+    "worn",
+    "chipped",
+    "rough",
+    "weathered",
+    "cracked",
+    "damaged",
+    "wall",
+    "discolored",
+    "dirty",
+    "dry",
+    "concrete",
+    "grey",
+    "plastered",
+    "plaster"
+   ],
+   "measured": {
+    "albedo_srgb": "#7e7b75",
+    "albedo_linear": [
+     0.207,
+     0.1964,
+     0.1769
+    ],
+    "albedo_luminance": 0.1973,
+    "neutral_tint": [
+     0.855,
+     0.901,
+     1.0
+    ],
+    "roughness_mean": 0.822,
+    "roughness_p05_p95": [
+     0.788,
+     0.851
+    ],
+    "ao_mean": 0.977,
+    "metalness_mean": 0.004,
+    "normal_mean_tilt_deg": 1.71
+   },
+   "three": {
+    "metalness": 0
+   },
+   "tiling": "Light and dark band pairs and the knot blotches repeat every 2 m: obvious on a 16 x 9 m wall when simply repeated; fine once panelled.",
+   "bytes": 12907645,
+   "md5": {
+    "diff": "f98d5155e8d298931320879be082d136",
+    "nor_gl": "8421eb5b33a8afbf845565676abc7f44",
+    "rough": "7d43a4200b6d7719e9f3278d929f5f5f",
+    "ao": "243a21706cf63fc7754ffb4ea4fc21b1",
+    "disp": "515fca64e899c620034e392a8b2ca3c7",
+    "arm": "6c4b6def4da22681bac6888c9820d503"
+   }
+  },
+  {
+   "id": "concrete",
+   "name": "Concrete",
+   "slot": "concrete_wall_fluted",
+   "requested": false,
+   "group": "Concrete walls",
+   "use": "Vertical precast panels with batten ribs and bug-holes on a 4 m tile: pilasters, facade, very large walls where a long repeat matters.",
+   "size_m": [
+    4.0,
+    4.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 1.953,
+   "maps": {
+    "diff": "assets/textures/concrete/concrete_diff_2k.jpg",
+    "nor_gl": "assets/textures/concrete/concrete_nor_gl_2k.jpg",
+    "rough": "assets/textures/concrete/concrete_rough_2k.jpg",
+    "ao": "assets/textures/concrete/concrete_ao_2k.jpg",
+    "disp": "assets/textures/concrete/concrete_disp_2k.jpg",
+    "arm": "assets/textures/concrete/concrete_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/concrete/concrete_diff_2k.jpg",
+    "nor_gl": "/assets/textures/concrete/concrete_nor_gl_2k.jpg",
+    "rough": "/assets/textures/concrete/concrete_rough_2k.jpg",
+    "ao": "/assets/textures/concrete/concrete_ao_2k.jpg",
+    "disp": "/assets/textures/concrete/concrete_disp_2k.jpg",
+    "arm": "/assets/textures/concrete/concrete_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/concrete",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete/concrete_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete/concrete_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete/concrete_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete/concrete_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete/concrete_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete/concrete_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Concrete/Cast Walls & Floors/Board-Form & Panels",
+   "tags": [
+    "bare",
+    "old",
+    "weathered",
+    "panels"
+   ],
+   "measured": {
+    "albedo_srgb": "#736b5c",
+    "albedo_linear": [
+     0.173,
+     0.1483,
+     0.1072
+    ],
+    "albedo_luminance": 0.1506,
+    "neutral_tint": [
+     0.62,
+     0.723,
+     1.0
+    ],
+    "roughness_mean": 0.51,
+    "roughness_p05_p95": [
+     0.494,
+     0.545
+    ],
+    "ao_mean": 0.851,
+    "metalness_mean": 0.005,
+    "normal_mean_tilt_deg": 1.44
+   },
+   "three": {
+    "metalness": 0,
+    "roughness_scale": 1.5,
+    "note": "Old asset: roughness map is low (mean 0.51) and the normal map is soft; raise roughness x1.5 and normalScale to 1.5-2."
+   },
+   "tiling": "The stain pattern repeats every 4 m but reads as panel modules.",
+   "bytes": 6488830,
+   "md5": {
+    "diff": "8ddd1a273bbde0e4095cba8647c79b96",
+    "nor_gl": "73f9112331204512b2612792367f506a",
+    "rough": "69b8f7a10c68946248fcc48e3e046e58",
+    "ao": "b4592a7afdea1830a2de71a2d27de316",
+    "disp": "786124800fe8431ae92e2ecf0cd3f823",
+    "arm": "0877280af15870f4521b094272d0008a"
+   }
+  },
+  {
+   "id": "concrete_wall_006",
+   "name": "Concrete Wall 006",
+   "slot": "concrete_wall_dark_damp",
+   "requested": false,
+   "group": "Concrete walls",
+   "use": "Darkest wall (albedo 0.09): mottled brown-grey with rust blotches and deep pitting. Plinths, basement corridor, the wall behind the last desk rows.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/concrete_wall_006/concrete_wall_006_diff_2k.jpg",
+    "nor_gl": "assets/textures/concrete_wall_006/concrete_wall_006_nor_gl_2k.jpg",
+    "rough": "assets/textures/concrete_wall_006/concrete_wall_006_rough_2k.jpg",
+    "ao": "assets/textures/concrete_wall_006/concrete_wall_006_ao_2k.jpg",
+    "disp": "assets/textures/concrete_wall_006/concrete_wall_006_disp_2k.jpg",
+    "arm": "assets/textures/concrete_wall_006/concrete_wall_006_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/concrete_wall_006/concrete_wall_006_diff_2k.jpg",
+    "nor_gl": "/assets/textures/concrete_wall_006/concrete_wall_006_nor_gl_2k.jpg",
+    "rough": "/assets/textures/concrete_wall_006/concrete_wall_006_rough_2k.jpg",
+    "ao": "/assets/textures/concrete_wall_006/concrete_wall_006_ao_2k.jpg",
+    "disp": "/assets/textures/concrete_wall_006/concrete_wall_006_disp_2k.jpg",
+    "arm": "/assets/textures/concrete_wall_006/concrete_wall_006_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/concrete_wall_006",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Dario Barresi",
+    "Charlotte Baglioni"
+   ],
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "tags": [
+    "rough",
+    "weathered",
+    "damaged",
+    "chipped",
+    "wall",
+    "stained",
+    "dirty",
+    "scratched",
+    "plaster",
+    "concrete"
+   ],
+   "measured": {
+    "albedo_srgb": "#5c5146",
+    "albedo_linear": [
+     0.1079,
+     0.0831,
+     0.0613
+    ],
+    "albedo_luminance": 0.0868,
+    "neutral_tint": [
+     0.568,
+     0.738,
+     1.0
+    ],
+    "roughness_mean": 0.771,
+    "roughness_p05_p95": [
+     0.765,
+     0.776
+    ],
+    "ao_mean": 0.712,
+    "metalness_mean": 0.008,
+    "normal_mean_tilt_deg": 6.3
+   },
+   "three": {
+    "metalness": 0
+   },
+   "tiling": "Dark vertical bands repeat every 2 m: a visible grid on a 16 x 9 m wall when simply repeated; fine once panelled.",
+   "bytes": 18413532,
+   "md5": {
+    "diff": "604ffd4e767e1949d714ee9ee35215ca",
+    "nor_gl": "856f47ebd894a492b33398f22cc8b923",
+    "rough": "787cbb1279ff3a1d06627931fef98a48",
+    "ao": "b5d4c002010b7594f18081a4ce3d7a67",
+    "disp": "17e1dc8c36c19708f68652e04a313889",
+    "arm": "cc886437ea78c089ae5776a6a65228b0"
+   }
+  },
+  {
+   "id": "concrete_floor_worn_001",
+   "name": "Concrete Floor Worn 001",
+   "slot": "concrete_floor_smooth",
+   "requested": true,
+   "group": "Floors and ground",
+   "use": "Hall floor: worn-smooth blue-grey slab with fine scratches. Roughness mean 0.54 gives a soft sheen that carries CRT and lamp reflections; 3 m tile.",
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 1.465,
+   "maps": {
+    "diff": "assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+    "nor_gl": "assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+    "rough": "assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_rough_2k.jpg",
+    "ao": "assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_ao_2k.jpg",
+    "disp": "assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_disp_2k.jpg",
+    "arm": "assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+    "nor_gl": "/assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+    "rough": "/assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_rough_2k.jpg",
+    "ao": "/assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_ao_2k.jpg",
+    "disp": "/assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_disp_2k.jpg",
+    "arm": "/assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ],
+   "category": "Concrete/Cast Walls & Floors/Bare Cast",
+   "tags": [
+    "worn",
+    "old",
+    "plain",
+    "grey",
+    "weathered",
+    "bare",
+    "discolored"
+   ],
+   "measured": {
+    "albedo_srgb": "#565754",
+    "albedo_linear": [
+     0.0932,
+     0.0949,
+     0.0892
+    ],
+    "albedo_luminance": 0.0941,
+    "neutral_tint": [
+     0.957,
+     0.94,
+     1.0
+    ],
+    "roughness_mean": 0.542,
+    "roughness_p05_p95": [
+     0.518,
+     0.573
+    ],
+    "ao_mean": 0.957,
+    "metalness_mean": 0.006,
+    "normal_mean_tilt_deg": 0.9
+   },
+   "three": {
+    "metalness": 0,
+    "note": "For a polished/waxed look multiply roughness by 0.5-0.7."
+   },
+   "tiling": "No visible repeat down a 4 x 60 m lane seen from 2.6 m.",
+   "bytes": 4094383,
+   "md5": {
+    "diff": "6a3645f19f2ac4b7f60f43419c5d09ec",
+    "nor_gl": "210fbc9fe40492177e79fdb4afda268e",
+    "rough": "169cac76d6499d7d70d1dbb237fcc976",
+    "ao": "2515023779ca2c7a1e55721001859ecf",
+    "disp": "6e46161e741bf9a18e8f96d1def46f03",
+    "arm": "ed519bf68bcf8581447a9d3fbc1e8c45"
+   }
+  },
+  {
+   "id": "hangar_concrete_floor",
+   "name": "Hangar Concrete Floor",
+   "slot": "concrete_floor_rough",
+   "requested": true,
+   "group": "Floors and ground",
+   "use": "Rough, near-black floor (albedo 0.03): pitted and scuffed. Aisles, service areas, under the desks, loading dock.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+    "nor_gl": "assets/textures/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+    "rough": "assets/textures/hangar_concrete_floor/hangar_concrete_floor_rough_2k.jpg",
+    "ao": "assets/textures/hangar_concrete_floor/hangar_concrete_floor_ao_2k.jpg",
+    "disp": "assets/textures/hangar_concrete_floor/hangar_concrete_floor_disp_2k.jpg",
+    "arm": "assets/textures/hangar_concrete_floor/hangar_concrete_floor_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+    "nor_gl": "/assets/textures/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+    "rough": "/assets/textures/hangar_concrete_floor/hangar_concrete_floor_rough_2k.jpg",
+    "ao": "/assets/textures/hangar_concrete_floor/hangar_concrete_floor_ao_2k.jpg",
+    "disp": "/assets/textures/hangar_concrete_floor/hangar_concrete_floor_disp_2k.jpg",
+    "arm": "/assets/textures/hangar_concrete_floor/hangar_concrete_floor_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/hangar_concrete_floor",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "category": "Concrete/Cast Walls & Floors/Bare Cast",
+   "tags": [
+    "rough",
+    "scratched",
+    "flat",
+    "concrete",
+    "cracked",
+    "damaged",
+    "chipped",
+    "scuffed",
+    "cemented floor",
+    "worn",
+    "cracked cement",
+    "cement",
+    "plastered",
+    "battered",
+    "deteriorated",
+    "timeworn"
+   ],
+   "measured": {
+    "albedo_srgb": "#34302d",
+    "albedo_linear": [
+     0.0339,
+     0.0299,
+     0.0264
+    ],
+    "albedo_luminance": 0.0305,
+    "neutral_tint": [
+     0.779,
+     0.883,
+     1.0
+    ],
+    "roughness_mean": 0.773,
+    "roughness_p05_p95": [
+     0.757,
+     0.788
+    ],
+    "ao_mean": 0.898,
+    "metalness_mean": 0.005,
+    "normal_mean_tilt_deg": 3.39
+   },
+   "three": {
+    "metalness": 0
+   },
+   "tiling": "No visible repeat down a 4 x 60 m lane seen from 2.6 m.",
+   "bytes": 14488035,
+   "md5": {
+    "diff": "35e620ca791e0105e680ef775ecf719d",
+    "nor_gl": "c255711a514478d91cd6e0424def0471",
+    "rough": "ade247a5fb74d12f1cbffdac5ebfd630",
+    "ao": "42103d623f34773aeb5228429da57199",
+    "disp": "a69e3aca5a8a120433c96accb89a3362",
+    "arm": "d99c4dc230d549d6cb6cd8927920f95c"
+   }
+  },
+  {
+   "id": "asphalt_02",
+   "name": "Asphalt 02",
+   "slot": "exterior_asphalt",
+   "requested": true,
+   "group": "Floors and ground",
+   "use": "Exterior ground: cracked asphalt with coarse aggregate on a 3 m tile. Darken and gloss it for the wet night look.",
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 1.465,
+   "maps": {
+    "diff": "assets/textures/asphalt_02/asphalt_02_diff_2k.jpg",
+    "nor_gl": "assets/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+    "rough": "assets/textures/asphalt_02/asphalt_02_rough_2k.jpg",
+    "ao": "assets/textures/asphalt_02/asphalt_02_ao_2k.jpg",
+    "disp": "assets/textures/asphalt_02/asphalt_02_disp_2k.jpg",
+    "arm": "assets/textures/asphalt_02/asphalt_02_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/asphalt_02/asphalt_02_diff_2k.jpg",
+    "nor_gl": "/assets/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+    "rough": "/assets/textures/asphalt_02/asphalt_02_rough_2k.jpg",
+    "ao": "/assets/textures/asphalt_02/asphalt_02_ao_2k.jpg",
+    "disp": "/assets/textures/asphalt_02/asphalt_02_disp_2k.jpg",
+    "arm": "/assets/textures/asphalt_02/asphalt_02_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/asphalt_02",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Asphalt & Bitumen/Asphalt/Cracked Asphalt",
+   "tags": [
+    "asphalt",
+    "cracked",
+    "flat",
+    "road",
+    "asphalt road",
+    "tarmac road",
+    "gritty",
+    "weathered",
+    "grey",
+    "cracking",
+    "tar",
+    "cracks"
+   ],
+   "measured": {
+    "albedo_srgb": "#5b5b55",
+    "albedo_linear": [
+     0.1056,
+     0.1039,
+     0.0919
+    ],
+    "albedo_luminance": 0.1034,
+    "neutral_tint": [
+     0.87,
+     0.885,
+     1.0
+    ],
+    "roughness_mean": 0.771,
+    "roughness_p05_p95": [
+     0.71,
+     0.82
+    ],
+    "ao_mean": 0.721,
+    "metalness_mean": 0.016,
+    "normal_mean_tilt_deg": 4.86
+   },
+   "three": {
+    "metalness": 0,
+    "color_scale": 0.45,
+    "roughness_scale": 0.45,
+    "note": "Dry albedo is mid-grey (0.10). Wet look: material.color 0.45, roughness x0.45 (or lerp to 0.08 inside a puddle mask); keep normalScale 1."
+   },
+   "tiling": "The long crack runs along V and lines up with itself every 3 m, so down a lane it reads as one continuous seam: rotate the UVs 90 degrees or shift alternate strips.",
+   "bytes": 14720351,
+   "md5": {
+    "diff": "336af399fd98a39ab986d8b3bf73b4ff",
+    "nor_gl": "77ebd1cc0b020ccaa1c6b58f103d1f75",
+    "rough": "6fe669ab38640ef2009d6a28d1ad5ee9",
+    "ao": "2bf61d77e68da004eea168b88c4c31b5",
+    "disp": "d5f850f6c2d283be7482db3b0458a2af",
+    "arm": "152c0fb79ad6f33040b79779fea98664"
+   }
+  },
+  {
+   "id": "green_metal_rust",
+   "name": "Green Metal Rust",
+   "slot": "painted_metal_green",
+   "requested": true,
+   "group": "Metal",
+   "use": "Institutional green paint on steel with chips, blisters and rust runs: desk frames, lockers, filing cabinets, dado panels, doors. 1 m tile.",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.488,
+   "maps": {
+    "diff": "assets/textures/green_metal_rust/green_metal_rust_diff_2k.jpg",
+    "nor_gl": "assets/textures/green_metal_rust/green_metal_rust_nor_gl_2k.jpg",
+    "rough": "assets/textures/green_metal_rust/green_metal_rust_rough_2k.jpg",
+    "ao": "assets/textures/green_metal_rust/green_metal_rust_ao_2k.jpg",
+    "disp": "assets/textures/green_metal_rust/green_metal_rust_disp_2k.jpg",
+    "arm": "assets/textures/green_metal_rust/green_metal_rust_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/green_metal_rust/green_metal_rust_diff_2k.jpg",
+    "nor_gl": "/assets/textures/green_metal_rust/green_metal_rust_nor_gl_2k.jpg",
+    "rough": "/assets/textures/green_metal_rust/green_metal_rust_rough_2k.jpg",
+    "ao": "/assets/textures/green_metal_rust/green_metal_rust_ao_2k.jpg",
+    "disp": "/assets/textures/green_metal_rust/green_metal_rust_disp_2k.jpg",
+    "arm": "/assets/textures/green_metal_rust/green_metal_rust_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/green_metal_rust",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "tags": [
+    "painted",
+    "ship",
+    "tank",
+    "industrial",
+    "canister"
+   ],
+   "measured": {
+    "albedo_srgb": "#3f4d34",
+    "albedo_linear": [
+     0.0501,
+     0.0741,
+     0.0344
+    ],
+    "albedo_luminance": 0.0662,
+    "neutral_tint": [
+     0.687,
+     0.464,
+     1.0
+    ],
+    "roughness_mean": 0.504,
+    "roughness_p05_p95": [
+     0.494,
+     0.522
+    ],
+    "ao_mean": 0.876,
+    "metalness_mean": 0.004,
+    "normal_mean_tilt_deg": 0.68
+   },
+   "three": {
+    "metalness": 0,
+    "note": "Painted metal is a dielectric: metalness 0. Old asset with a soft normal map; normalScale 1.5 helps."
+   },
+   "bytes": 4814965,
+   "md5": {
+    "diff": "fed1afb0e3b6f5a5710cee229fd54897",
+    "nor_gl": "379dfb43f495a44569674717e974b920",
+    "rough": "eb6e02797c6edc1d99683ccc145e3521",
+    "ao": "f3f14a7a739220d6e1185bcdcd82b773",
+    "disp": "5f4f70b5034c82d4c1ff8b7b2adbb654",
+    "arm": "d2b0d367da9f077b0f5727be761896fa"
+   }
+  },
+  {
+   "id": "rusty_metal_sheet",
+   "name": "Rusty Metal Sheet",
+   "slot": "painted_metal_grey",
+   "requested": true,
+   "group": "Metal",
+   "use": "Grey-blue paint worn through to orange rust: cable trays, duct panels, shutters, the backs of signs. 2 m tile.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/rusty_metal_sheet/rusty_metal_sheet_diff_2k.jpg",
+    "nor_gl": "assets/textures/rusty_metal_sheet/rusty_metal_sheet_nor_gl_2k.jpg",
+    "rough": "assets/textures/rusty_metal_sheet/rusty_metal_sheet_rough_2k.jpg",
+    "ao": "assets/textures/rusty_metal_sheet/rusty_metal_sheet_ao_2k.jpg",
+    "disp": "assets/textures/rusty_metal_sheet/rusty_metal_sheet_disp_2k.jpg",
+    "arm": "assets/textures/rusty_metal_sheet/rusty_metal_sheet_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/rusty_metal_sheet/rusty_metal_sheet_diff_2k.jpg",
+    "nor_gl": "/assets/textures/rusty_metal_sheet/rusty_metal_sheet_nor_gl_2k.jpg",
+    "rough": "/assets/textures/rusty_metal_sheet/rusty_metal_sheet_rough_2k.jpg",
+    "ao": "/assets/textures/rusty_metal_sheet/rusty_metal_sheet_ao_2k.jpg",
+    "disp": "/assets/textures/rusty_metal_sheet/rusty_metal_sheet_disp_2k.jpg",
+    "arm": "/assets/textures/rusty_metal_sheet/rusty_metal_sheet_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/rusty_metal_sheet",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_sheet/rusty_metal_sheet_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_sheet/rusty_metal_sheet_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_sheet/rusty_metal_sheet_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_sheet/rusty_metal_sheet_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_sheet/rusty_metal_sheet_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_sheet/rusty_metal_sheet_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "tags": [
+    "metal",
+    "rusty",
+    "rust",
+    "rusted",
+    "corroded",
+    "sheet",
+    "tarnished",
+    "oxidized",
+    "corroded metal sheet"
+   ],
+   "measured": {
+    "albedo_srgb": "#776e56",
+    "albedo_linear": [
+     0.1858,
+     0.1572,
+     0.093
+    ],
+    "albedo_luminance": 0.1586,
+    "neutral_tint": [
+     0.501,
+     0.592,
+     1.0
+    ],
+    "roughness_mean": 0.82,
+    "roughness_p05_p95": [
+     0.737,
+     0.882
+    ],
+    "ao_mean": 0.974,
+    "metalness_mean": 0.004,
+    "normal_mean_tilt_deg": 0.47
+   },
+   "three": {
+    "metalness": 0
+   },
+   "bytes": 12840140,
+   "md5": {
+    "diff": "a7af114ffca2ec2b363acc7d55007439",
+    "nor_gl": "62d002f82b62d442569f9b60e18fe256",
+    "rough": "e2f9b105b53183ea7767b94daa479cef",
+    "ao": "a7e5963cd2a4cb7db4becea71d9b930a",
+    "disp": "92e9f3df5644cabd86d455654d7f7de3",
+    "arm": "64c3603dd9964da32b93b0df95a6dc11"
+   }
+  },
+  {
+   "id": "blue_metal_plate",
+   "name": "Blue Metal Plate",
+   "slot": "painted_metal_blue",
+   "requested": false,
+   "group": "Metal",
+   "use": "Steel-blue painted plate with scuffs, chips and seam lines, semi-gloss (roughness 0.28): terminal housings, desk pedestals, telescreen frame. The palette key colour.",
+   "size_m": [
+    2.5,
+    2.5
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 1.221,
+   "maps": {
+    "diff": "assets/textures/blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+    "nor_gl": "assets/textures/blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+    "rough": "assets/textures/blue_metal_plate/blue_metal_plate_rough_2k.jpg",
+    "ao": "assets/textures/blue_metal_plate/blue_metal_plate_ao_2k.jpg",
+    "disp": "assets/textures/blue_metal_plate/blue_metal_plate_disp_2k.jpg",
+    "arm": "assets/textures/blue_metal_plate/blue_metal_plate_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+    "nor_gl": "/assets/textures/blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+    "rough": "/assets/textures/blue_metal_plate/blue_metal_plate_rough_2k.jpg",
+    "ao": "/assets/textures/blue_metal_plate/blue_metal_plate_ao_2k.jpg",
+    "disp": "/assets/textures/blue_metal_plate/blue_metal_plate_disp_2k.jpg",
+    "arm": "/assets/textures/blue_metal_plate/blue_metal_plate_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/blue_metal_plate",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "tags": [
+    "scratched",
+    "metal sheet",
+    "metal",
+    "painted",
+    "industrial",
+    "scratches",
+    "scuffed",
+    "steel panel",
+    "abrasion marks",
+    "blue",
+    "metal plate"
+   ],
+   "measured": {
+    "albedo_srgb": "#2a3f4d",
+    "albedo_linear": [
+     0.0234,
+     0.0495,
+     0.0738
+    ],
+    "albedo_luminance": 0.0457,
+    "neutral_tint": [
+     1.0,
+     0.473,
+     0.317
+    ],
+    "roughness_mean": 0.285,
+    "roughness_p05_p95": [
+     0.22,
+     0.369
+    ],
+    "ao_mean": 0.996,
+    "metalness_mean": 0.002,
+    "normal_mean_tilt_deg": 0.84
+   },
+   "three": {
+    "metalness": 0
+   },
+   "bytes": 5923305,
+   "md5": {
+    "diff": "6189f7c443f0b7767d3e046f021b5495",
+    "nor_gl": "c460b1b25b5d418218982d8b100822b8",
+    "rough": "4be6436df5c7c5ecce9febb927051d52",
+    "ao": "3c496e1431121f0e4b48f94af9da332a",
+    "disp": "5fbe4f41f0f82de7cdecf1d0d5e75075",
+    "arm": "d0f422ae772522cc3978f2bf2bbb5902"
+   }
+  },
+  {
+   "id": "corrugated_iron",
+   "name": "Corrugated Iron",
+   "slot": "steel_galvanized",
+   "requested": true,
+   "group": "Metal",
+   "use": "Galvanised steel with zinc spangle and fine corrugation: ducts, vent covers, lamp reflectors, roofing. Real metalness map (mean 0.99).",
+   "size_m": [
+    1.12,
+    1.12
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.547,
+   "maps": {
+    "diff": "assets/textures/corrugated_iron/corrugated_iron_diff_2k.jpg",
+    "nor_gl": "assets/textures/corrugated_iron/corrugated_iron_nor_gl_2k.jpg",
+    "rough": "assets/textures/corrugated_iron/corrugated_iron_rough_2k.jpg",
+    "ao": "assets/textures/corrugated_iron/corrugated_iron_ao_2k.jpg",
+    "disp": "assets/textures/corrugated_iron/corrugated_iron_disp_2k.jpg",
+    "arm": "assets/textures/corrugated_iron/corrugated_iron_arm_2k.jpg",
+    "metal": "assets/textures/corrugated_iron/corrugated_iron_metal_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/corrugated_iron/corrugated_iron_diff_2k.jpg",
+    "nor_gl": "/assets/textures/corrugated_iron/corrugated_iron_nor_gl_2k.jpg",
+    "rough": "/assets/textures/corrugated_iron/corrugated_iron_rough_2k.jpg",
+    "ao": "/assets/textures/corrugated_iron/corrugated_iron_ao_2k.jpg",
+    "disp": "/assets/textures/corrugated_iron/corrugated_iron_disp_2k.jpg",
+    "arm": "/assets/textures/corrugated_iron/corrugated_iron_arm_2k.jpg",
+    "metal": "/assets/textures/corrugated_iron/corrugated_iron_metal_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/corrugated_iron",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_arm_2k.jpg",
+    "metal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_metal_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Jenelle van Heerden",
+    "Dimitrios Savva"
+   ],
+   "category": "Metal/Sheet & Corrugated/Corrugated Iron",
+   "tags": [
+    "metal",
+    "corrugated",
+    "roof",
+    "roofing",
+    "steel",
+    "metallic",
+    "sheet",
+    "metal sheet",
+    "weathered",
+    "rusty",
+    "iron",
+    "galvanized",
+    "corrugation",
+    "steel sheeting",
+    "rust",
+    "corrugated iron"
+   ],
+   "measured": {
+    "albedo_srgb": "#aab3af",
+    "albedo_linear": [
+     0.4028,
+     0.4503,
+     0.4271
+    ],
+    "albedo_luminance": 0.4385,
+    "neutral_tint": [
+     1.0,
+     0.895,
+     0.943
+    ],
+    "roughness_mean": 0.704,
+    "roughness_p05_p95": [
+     0.671,
+     0.741
+    ],
+    "ao_mean": 0.999,
+    "metalness_mean": 0.988,
+    "normal_mean_tilt_deg": 21.76
+   },
+   "three": {
+    "metalness": 1,
+    "use_metalness_map": true,
+    "note": "Corrugation lives in the normal map (mean tilt 21.8 deg). Leave normalMap off for a flat galvanised sheet. Needs an environment map to read as metal."
+   },
+   "bytes": 12010435,
+   "md5": {
+    "diff": "fb7cfe9f978589b8e3d1155a859fed46",
+    "nor_gl": "ba7b8088897242f5df20ab6fb1fe4124",
+    "rough": "6fcc1bf5e31dc809bdcfc0b933c11ade",
+    "ao": "27d515efec91d936c2c8a81483d00d2e",
+    "disp": "6e7383c2a3512cc12fce8e98cfc197d4",
+    "arm": "7349638f91a593c358b158e8bd713c31",
+    "metal": "63549c19f04a82091d7393b14d85c802"
+   }
+  },
+  {
+   "id": "metal_plate_02",
+   "name": "Metal Plate 02",
+   "slot": "steel_bare_plate",
+   "requested": false,
+   "group": "Metal",
+   "use": "Bare worn steel plates with scraped paint and a real metalness map (mean 0.91): floor plates, kick-plates, machine panels, lift doors.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/metal_plate_02/metal_plate_02_diff_2k.jpg",
+    "nor_gl": "assets/textures/metal_plate_02/metal_plate_02_nor_gl_2k.jpg",
+    "rough": "assets/textures/metal_plate_02/metal_plate_02_rough_2k.jpg",
+    "ao": "assets/textures/metal_plate_02/metal_plate_02_ao_2k.jpg",
+    "disp": "assets/textures/metal_plate_02/metal_plate_02_disp_2k.jpg",
+    "arm": "assets/textures/metal_plate_02/metal_plate_02_arm_2k.jpg",
+    "metal": "assets/textures/metal_plate_02/metal_plate_02_metal_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/metal_plate_02/metal_plate_02_diff_2k.jpg",
+    "nor_gl": "/assets/textures/metal_plate_02/metal_plate_02_nor_gl_2k.jpg",
+    "rough": "/assets/textures/metal_plate_02/metal_plate_02_rough_2k.jpg",
+    "ao": "/assets/textures/metal_plate_02/metal_plate_02_ao_2k.jpg",
+    "disp": "/assets/textures/metal_plate_02/metal_plate_02_disp_2k.jpg",
+    "arm": "/assets/textures/metal_plate_02/metal_plate_02_arm_2k.jpg",
+    "metal": "/assets/textures/metal_plate_02/metal_plate_02_metal_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/metal_plate_02",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_arm_2k.jpg",
+    "metal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_metal_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "tags": [
+    "worn",
+    "metal sheet",
+    "corroded metal sheet",
+    "metal sheet ",
+    "steel sheeting",
+    "rusted",
+    "rusty",
+    "iron",
+    "industrial",
+    "grunge",
+    "oxidized metal",
+    "steel",
+    "rust",
+    "metallic",
+    "sheet",
+    "metal",
+    "corroded"
+   ],
+   "measured": {
+    "albedo_srgb": "#55493e",
+    "albedo_linear": [
+     0.09,
+     0.067,
+     0.0484
+    ],
+    "albedo_luminance": 0.0705,
+    "neutral_tint": [
+     0.538,
+     0.722,
+     1.0
+    ],
+    "roughness_mean": 0.659,
+    "roughness_p05_p95": [
+     0.467,
+     0.82
+    ],
+    "ao_mean": 0.958,
+    "metalness_mean": 0.911,
+    "normal_mean_tilt_deg": 1.42
+   },
+   "three": {
+    "metalness": 1,
+    "use_metalness_map": true
+   },
+   "bytes": 14849775,
+   "md5": {
+    "diff": "519b43cf88b4b6ea74bd259e976f2170",
+    "nor_gl": "59a2c571e7dd601276f0efbd9c75bb3a",
+    "rough": "4d719f94800aaf6a77cf8b22ce503116",
+    "ao": "14cf76c5f8c1f5eaca303a5fe2a37bab",
+    "disp": "65132e995d42d7019c634a40afa18805",
+    "arm": "4034385b453f33877eb7619bb834a8ea",
+    "metal": "9f65637f90a08e036f978d8d2ca288ca"
+   }
+  },
+  {
+   "id": "rusty_metal_04",
+   "name": "Rusty Metal 04",
+   "slot": "metal_rusty",
+   "requested": true,
+   "group": "Metal",
+   "use": "Heavy rust breaking through flaking grey paint; metalness map is mixed (mean 0.21): pipes, exterior doors, neglected fixtures.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/rusty_metal_04/rusty_metal_04_diff_2k.jpg",
+    "nor_gl": "assets/textures/rusty_metal_04/rusty_metal_04_nor_gl_2k.jpg",
+    "rough": "assets/textures/rusty_metal_04/rusty_metal_04_rough_2k.jpg",
+    "ao": "assets/textures/rusty_metal_04/rusty_metal_04_ao_2k.jpg",
+    "disp": "assets/textures/rusty_metal_04/rusty_metal_04_disp_2k.jpg",
+    "arm": "assets/textures/rusty_metal_04/rusty_metal_04_arm_2k.jpg",
+    "metal": "assets/textures/rusty_metal_04/rusty_metal_04_metal_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/rusty_metal_04/rusty_metal_04_diff_2k.jpg",
+    "nor_gl": "/assets/textures/rusty_metal_04/rusty_metal_04_nor_gl_2k.jpg",
+    "rough": "/assets/textures/rusty_metal_04/rusty_metal_04_rough_2k.jpg",
+    "ao": "/assets/textures/rusty_metal_04/rusty_metal_04_ao_2k.jpg",
+    "disp": "/assets/textures/rusty_metal_04/rusty_metal_04_disp_2k.jpg",
+    "arm": "/assets/textures/rusty_metal_04/rusty_metal_04_arm_2k.jpg",
+    "metal": "/assets/textures/rusty_metal_04/rusty_metal_04_metal_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/rusty_metal_04",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_arm_2k.jpg",
+    "metal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_metal_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "tags": [
+    "metal sheet",
+    "metal",
+    "rusted",
+    "rusty",
+    "rust",
+    "steel",
+    "oxidized",
+    "corrosion",
+    "oxidized metal",
+    "corroded",
+    "iron",
+    "metallic",
+    "steel sheeting",
+    "corroded metal sheet"
+   ],
+   "measured": {
+    "albedo_srgb": "#5b4c42",
+    "albedo_linear": [
+     0.1047,
+     0.0719,
+     0.0543
+    ],
+    "albedo_luminance": 0.0776,
+    "neutral_tint": [
+     0.519,
+     0.755,
+     1.0
+    ],
+    "roughness_mean": 0.704,
+    "roughness_p05_p95": [
+     0.51,
+     0.804
+    ],
+    "ao_mean": 0.99,
+    "metalness_mean": 0.213,
+    "normal_mean_tilt_deg": 3.3
+   },
+   "three": {
+    "metalness": 1,
+    "use_metalness_map": true
+   },
+   "bytes": 18007843,
+   "md5": {
+    "diff": "4506564abb3ff16ff7a3dfecf0386ba8",
+    "nor_gl": "b524a2a880732090097c02371c9d21d7",
+    "rough": "bf8eb527dd96b3491add04fc07c92455",
+    "ao": "b26d9535287b63a27cba06ce1ccd98cb",
+    "disp": "8b7e92b754ddd5e345cf670c63497d79",
+    "arm": "62baf816b4e6c839c94a6d9769bffa56",
+    "metal": "634987bd77bb7c08cdb102c053b85891"
+   }
+  },
+  {
+   "id": "wood_table_worn",
+   "name": "Wood Table Worn",
+   "slot": "wood_desk_worn",
+   "requested": true,
+   "group": "Wood",
+   "use": "Hero desk top: worn, stained, scratched brown wood. A 0.55 m tile gives 0.27 mm per texel, enough for the pen-on-paper close-ups.",
+   "size_m": [
+    0.55,
+    0.55
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.269,
+   "maps": {
+    "diff": "assets/textures/wood_table_worn/wood_table_worn_diff_2k.jpg",
+    "nor_gl": "assets/textures/wood_table_worn/wood_table_worn_nor_gl_2k.jpg",
+    "rough": "assets/textures/wood_table_worn/wood_table_worn_rough_2k.jpg",
+    "ao": "assets/textures/wood_table_worn/wood_table_worn_ao_2k.jpg",
+    "disp": "assets/textures/wood_table_worn/wood_table_worn_disp_2k.jpg",
+    "arm": "assets/textures/wood_table_worn/wood_table_worn_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/wood_table_worn/wood_table_worn_diff_2k.jpg",
+    "nor_gl": "/assets/textures/wood_table_worn/wood_table_worn_nor_gl_2k.jpg",
+    "rough": "/assets/textures/wood_table_worn/wood_table_worn_rough_2k.jpg",
+    "ao": "/assets/textures/wood_table_worn/wood_table_worn_ao_2k.jpg",
+    "disp": "/assets/textures/wood_table_worn/wood_table_worn_disp_2k.jpg",
+    "arm": "/assets/textures/wood_table_worn/wood_table_worn_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/wood_table_worn",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_table_worn/wood_table_worn_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ],
+   "category": "Wood/Boards & Planks/Weathered Planks",
+   "tags": [
+    "rough",
+    "planks",
+    "table",
+    "worn",
+    "old",
+    "damaged",
+    "discolored",
+    "stained",
+    "brown",
+    "dry",
+    "furniture",
+    "grain",
+    "scratched"
+   ],
+   "measured": {
+    "albedo_srgb": "#543015",
+    "albedo_linear": [
+     0.0878,
+     0.0292,
+     0.0077
+    ],
+    "albedo_luminance": 0.0401,
+    "neutral_tint": [
+     0.088,
+     0.264,
+     1.0
+    ],
+    "roughness_mean": 0.724,
+    "roughness_p05_p95": [
+     0.686,
+     0.761
+    ],
+    "ao_mean": 0.955,
+    "metalness_mean": 0.007,
+    "normal_mean_tilt_deg": 1.79
+   },
+   "three": {
+    "metalness": 0
+   },
+   "bytes": 16504076,
+   "md5": {
+    "diff": "44d2440f1581401e0ea65133c0e11d79",
+    "nor_gl": "855386aa1a252bfbf13116047e9e9915",
+    "rough": "0eb31614bc05c3e92a832f063991b6e0",
+    "ao": "5d7fd1d676dbb6d5d06a1c51a3c4a723",
+    "disp": "3c2576c03b83afe9606ec047f7c66770",
+    "arm": "de5f54ee964ec9748466a8d7ba5e1a2b"
+   }
+  },
+  {
+   "id": "lacquered_cherry_wood",
+   "name": "Lacquered Cherry Wood",
+   "slot": "wood_desk_dark",
+   "requested": true,
+   "group": "Wood",
+   "use": "Dark lacquered desk top (albedo 0.015, roughness 0.25): glossy, with plank seams, knots and fine scratches; reflects the desk lamp and the CRT.",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.488,
+   "maps": {
+    "diff": "assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg",
+    "nor_gl": "assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg",
+    "rough": "assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_rough_2k.jpg",
+    "ao": "assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_ao_2k.jpg",
+    "disp": "assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_disp_2k.jpg",
+    "arm": "assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg",
+    "nor_gl": "/assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg",
+    "rough": "/assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_rough_2k.jpg",
+    "ao": "/assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_ao_2k.jpg",
+    "disp": "/assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_disp_2k.jpg",
+    "arm": "/assets/textures/lacquered_cherry_wood/lacquered_cherry_wood_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/lacquered_cherry_wood",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Jenelle van Heerden",
+    "Rico Cilliers"
+   ],
+   "category": "Wood/Boards & Planks/Finished & Varnished",
+   "tags": [
+    "lacquered",
+    "polished",
+    "glossy",
+    "reflective",
+    "smooth",
+    "hardwood",
+    "scratch marks",
+    "cherry wood",
+    "cherry",
+    "grain",
+    "wood",
+    "wood grain"
+   ],
+   "measured": {
+    "albedo_srgb": "#2f1d0f",
+    "albedo_linear": [
+     0.0288,
+     0.012,
+     0.0049
+    ],
+    "albedo_luminance": 0.015,
+    "neutral_tint": [
+     0.17,
+     0.408,
+     1.0
+    ],
+    "roughness_mean": 0.248,
+    "roughness_p05_p95": [
+     0.224,
+     0.278
+    ],
+    "ao_mean": 0.959,
+    "metalness_mean": 0.005,
+    "normal_mean_tilt_deg": 0.32
+   },
+   "three": {
+    "metalness": 0,
+    "note": "Consider MeshPhysicalMaterial clearcoat 0.6, clearcoatRoughness 0.15 over roughness 0.5 for a deeper lacquer."
+   },
+   "bytes": 11515954,
+   "md5": {
+    "diff": "abffe0901084d6e0ef2455331e08cce7",
+    "nor_gl": "6917d694b4b79e49aa3379566231099e",
+    "rough": "ed7d642b352a52dfdde4e60434118a27",
+    "ao": "1123c89b34724aec0f4d58ef502ed80c",
+    "disp": "1042999e6461fc5e1e2128688437c712",
+    "arm": "9c84e195fd57b8678740a75845036c43"
+   }
+  },
+  {
+   "id": "flamed_black_veneer",
+   "name": "Flamed Black Veneer",
+   "slot": "laminate_dark",
+   "requested": false,
+   "group": "Wood",
+   "use": "Charcoal veneer that reads as dark laminate: a cool-toned alternative desk top, wall panelling, cabinet sides.",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.488,
+   "maps": {
+    "diff": "assets/textures/flamed_black_veneer/flamed_black_veneer_diff_2k.jpg",
+    "nor_gl": "assets/textures/flamed_black_veneer/flamed_black_veneer_nor_gl_2k.jpg",
+    "rough": "assets/textures/flamed_black_veneer/flamed_black_veneer_rough_2k.jpg",
+    "ao": "assets/textures/flamed_black_veneer/flamed_black_veneer_ao_2k.jpg",
+    "disp": "assets/textures/flamed_black_veneer/flamed_black_veneer_disp_2k.jpg",
+    "arm": "assets/textures/flamed_black_veneer/flamed_black_veneer_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/flamed_black_veneer/flamed_black_veneer_diff_2k.jpg",
+    "nor_gl": "/assets/textures/flamed_black_veneer/flamed_black_veneer_nor_gl_2k.jpg",
+    "rough": "/assets/textures/flamed_black_veneer/flamed_black_veneer_rough_2k.jpg",
+    "ao": "/assets/textures/flamed_black_veneer/flamed_black_veneer_ao_2k.jpg",
+    "disp": "/assets/textures/flamed_black_veneer/flamed_black_veneer_disp_2k.jpg",
+    "arm": "/assets/textures/flamed_black_veneer/flamed_black_veneer_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/flamed_black_veneer",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flamed_black_veneer/flamed_black_veneer_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flamed_black_veneer/flamed_black_veneer_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flamed_black_veneer/flamed_black_veneer_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flamed_black_veneer/flamed_black_veneer_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flamed_black_veneer/flamed_black_veneer_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flamed_black_veneer/flamed_black_veneer_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Jenelle van Heerden"
+   ],
+   "category": "Wood/Veneer/Dark & Exotic Veneer",
+   "tags": [
+    "smooth",
+    "grain",
+    "wood grain",
+    "raw",
+    "raw wood",
+    "veneer",
+    "veneer wood",
+    "timber",
+    "natural wood grain",
+    "natural grain",
+    "wood"
+   ],
+   "measured": {
+    "albedo_srgb": "#56504d",
+    "albedo_linear": [
+     0.0931,
+     0.0809,
+     0.0749
+    ],
+    "albedo_luminance": 0.083,
+    "neutral_tint": [
+     0.805,
+     0.926,
+     1.0
+    ],
+    "roughness_mean": 0.691,
+    "roughness_p05_p95": [
+     0.659,
+     0.729
+    ],
+    "ao_mean": 0.914,
+    "metalness_mean": 0.001,
+    "normal_mean_tilt_deg": 0.92
+   },
+   "three": {
+    "metalness": 0
+   },
+   "bytes": 11425951,
+   "md5": {
+    "diff": "a83420ee744bdbb6dd791fbe56073199",
+    "nor_gl": "ed908c295c8088be9d41d2e8ad0dee89",
+    "rough": "b19eb71e1b5859549becd52f4f24e100",
+    "ao": "9fddc85fa947c6f9e23fc90e26781ce5",
+    "disp": "366baeef04681ffe5486c37bfab52c5b",
+    "arm": "d5fcb5dd77d4c55d443730a022066174"
+   }
+  },
+  {
+   "id": "plastered_wall_03",
+   "name": "Plastered Wall 03",
+   "slot": "plaster_wall",
+   "requested": true,
+   "group": "Plaster",
+   "use": "Dingy brown-grey plaster with scuffs and hairline crazing on a 4 m tile: corridors, office partitions, ceiling soffits.",
+   "size_m": [
+    4.0,
+    4.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 1.953,
+   "maps": {
+    "diff": "assets/textures/plastered_wall_03/plastered_wall_03_diff_2k.jpg",
+    "nor_gl": "assets/textures/plastered_wall_03/plastered_wall_03_nor_gl_2k.jpg",
+    "rough": "assets/textures/plastered_wall_03/plastered_wall_03_rough_2k.jpg",
+    "ao": "assets/textures/plastered_wall_03/plastered_wall_03_ao_2k.jpg",
+    "disp": "assets/textures/plastered_wall_03/plastered_wall_03_disp_2k.jpg",
+    "arm": "assets/textures/plastered_wall_03/plastered_wall_03_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/plastered_wall_03/plastered_wall_03_diff_2k.jpg",
+    "nor_gl": "/assets/textures/plastered_wall_03/plastered_wall_03_nor_gl_2k.jpg",
+    "rough": "/assets/textures/plastered_wall_03/plastered_wall_03_rough_2k.jpg",
+    "ao": "/assets/textures/plastered_wall_03/plastered_wall_03_ao_2k.jpg",
+    "disp": "/assets/textures/plastered_wall_03/plastered_wall_03_disp_2k.jpg",
+    "arm": "/assets/textures/plastered_wall_03/plastered_wall_03_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/plastered_wall_03",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_03/plastered_wall_03_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_03/plastered_wall_03_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_03/plastered_wall_03_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_03/plastered_wall_03_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_03/plastered_wall_03_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_03/plastered_wall_03_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "tags": [
+    "plaster",
+    "plastered",
+    "chipped",
+    "concrete",
+    "scuffed",
+    "discolored",
+    "scratched",
+    "plasterconcrete",
+    "rough",
+    "cement",
+    "timeworn",
+    "wall"
+   ],
+   "measured": {
+    "albedo_srgb": "#897d72",
+    "albedo_linear": [
+     0.2488,
+     0.2058,
+     0.1683
+    ],
+    "albedo_luminance": 0.2122,
+    "neutral_tint": [
+     0.676,
+     0.818,
+     1.0
+    ],
+    "roughness_mean": 0.912,
+    "roughness_p05_p95": [
+     0.898,
+     0.925
+    ],
+    "ao_mean": 0.999,
+    "metalness_mean": 0.0,
+    "normal_mean_tilt_deg": 0.73
+   },
+   "three": {
+    "metalness": 0
+   },
+   "tiling": "Cloudy blotches repeat every 4 m: a faint quilt on a 16 x 9 m wall when simply repeated; fine once panelled.",
+   "bytes": 7631078,
+   "md5": {
+    "diff": "6a5e793104f98260474a86abd8d6b336",
+    "nor_gl": "17004c3ae6e75703b0ac425260378476",
+    "rough": "16cf46fab8c4201acd51fe1cbb707b04",
+    "ao": "d8e35bfdacbbf9f1b41642c469449da7",
+    "disp": "46f9c884ba4aab40eb5b904617e6e81c",
+    "arm": "4b115bf1b4c77425ce2a6dce8df22566"
+   }
+  },
+  {
+   "id": "painted_plaster_wall",
+   "name": "Painted Plaster Wall",
+   "slot": "plaster_painted_pale",
+   "requested": false,
+   "group": "Plaster",
+   "use": "Pale painted plaster (albedo 0.37) with faint streaks: tint with material.color for two-tone institutional walls (green dado, cream above).",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
+    "nor_gl": "assets/textures/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg",
+    "rough": "assets/textures/painted_plaster_wall/painted_plaster_wall_rough_2k.jpg",
+    "ao": "assets/textures/painted_plaster_wall/painted_plaster_wall_ao_2k.jpg",
+    "disp": "assets/textures/painted_plaster_wall/painted_plaster_wall_disp_2k.jpg",
+    "arm": "assets/textures/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
+    "nor_gl": "/assets/textures/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg",
+    "rough": "/assets/textures/painted_plaster_wall/painted_plaster_wall_rough_2k.jpg",
+    "ao": "/assets/textures/painted_plaster_wall/painted_plaster_wall_ao_2k.jpg",
+    "disp": "/assets/textures/painted_plaster_wall/painted_plaster_wall_disp_2k.jpg",
+    "arm": "/assets/textures/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/painted_plaster_wall",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "category": "Concrete/Plaster & Stucco/Painted Plaster",
+   "tags": [
+    "rough",
+    "weathered",
+    "worn",
+    "wall",
+    "discolored",
+    "plaster",
+    "plastered",
+    "damaged",
+    "old",
+    "stained",
+    "dirty",
+    "exterior",
+    "timeworn"
+   ],
+   "measured": {
+    "albedo_srgb": "#aba3a0",
+    "albedo_linear": [
+     0.4074,
+     0.3663,
+     0.351
+    ],
+    "albedo_luminance": 0.3739,
+    "neutral_tint": [
+     0.862,
+     0.958,
+     1.0
+    ],
+    "roughness_mean": 0.919,
+    "roughness_p05_p95": [
+     0.914,
+     0.925
+    ],
+    "ao_mean": 0.958,
+    "metalness_mean": 0.003,
+    "normal_mean_tilt_deg": 2.05
+   },
+   "three": {
+    "metalness": 0
+   },
+   "bytes": 14678091,
+   "md5": {
+    "diff": "32f4f4e5ded7d20e55e337004d0d9691",
+    "nor_gl": "18faf9f7949aefdb3ae7cef7195cba04",
+    "rough": "7cdd5fbbe56f7becb757fc5b52d11d28",
+    "ao": "b911e43133db837371f58983f5270586",
+    "disp": "b7823671e9faf44796354ef65b1dbe76",
+    "arm": "b66f912016257faa7e71a1530e387545"
+   }
+  },
+  {
+   "id": "rubber_tiles",
+   "name": "Rubber Tiles",
+   "slot": "floor_tile_rubber",
+   "requested": true,
+   "group": "Floors and ground",
+   "use": "Near-black rubber floor tiles (albedo 0.015) with shallow seams, about 0.5 m per tile: the dark floor between desk rows, lift lobby, control room.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/rubber_tiles/rubber_tiles_diff_2k.jpg",
+    "nor_gl": "assets/textures/rubber_tiles/rubber_tiles_nor_gl_2k.jpg",
+    "rough": "assets/textures/rubber_tiles/rubber_tiles_rough_2k.jpg",
+    "ao": "assets/textures/rubber_tiles/rubber_tiles_ao_2k.jpg",
+    "disp": "assets/textures/rubber_tiles/rubber_tiles_disp_2k.jpg",
+    "arm": "assets/textures/rubber_tiles/rubber_tiles_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/rubber_tiles/rubber_tiles_diff_2k.jpg",
+    "nor_gl": "/assets/textures/rubber_tiles/rubber_tiles_nor_gl_2k.jpg",
+    "rough": "/assets/textures/rubber_tiles/rubber_tiles_rough_2k.jpg",
+    "ao": "/assets/textures/rubber_tiles/rubber_tiles_ao_2k.jpg",
+    "disp": "/assets/textures/rubber_tiles/rubber_tiles_disp_2k.jpg",
+    "arm": "/assets/textures/rubber_tiles/rubber_tiles_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/rubber_tiles",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "category": "Plastic & Rubber/Rubber/Rubber Flooring",
+   "tags": [
+    "tiles",
+    "smooth",
+    "rubber",
+    "durable flooring",
+    "waterproof tiles",
+    "gym floor",
+    "gym",
+    "square"
+   ],
+   "measured": {
+    "albedo_srgb": "#202125",
+    "albedo_linear": [
+     0.0145,
+     0.0152,
+     0.0185
+    ],
+    "albedo_luminance": 0.0153,
+    "neutral_tint": [
+     1.0,
+     0.954,
+     0.784
+    ],
+    "roughness_mean": 0.751,
+    "roughness_p05_p95": [
+     0.718,
+     0.784
+    ],
+    "ao_mean": 0.972,
+    "metalness_mean": 0.006,
+    "normal_mean_tilt_deg": 2.32
+   },
+   "three": {
+    "metalness": 0
+   },
+   "tiling": "The tile joints hide the 2 m repeat.",
+   "bytes": 11631265,
+   "md5": {
+    "diff": "5bfab6657e8b95310d22cb40b81fe42e",
+    "nor_gl": "260d48a0422429cedb1eba6ee44b6c48",
+    "rough": "46aff3216fd140ced87cd1eaf366410e",
+    "ao": "3b972c9a833d6cbe9216c5f24d63d9fc",
+    "disp": "2872fc8a311285ae06f7f1a2db805afb",
+    "arm": "850148bf24361a97c2d73ae17017c76a"
+   }
+  },
+  {
+   "id": "hessian_230",
+   "name": "Hessian 230",
+   "slot": "fabric_coarse",
+   "requested": true,
+   "group": "Fabric, leather, paper",
+   "use": "Coarse jute hessian with an open weave: banners, sacking, pin-board backing. 0.27 m tile; an alpha mask of the weave holes is included.",
+   "size_m": [
+    0.269,
+    0.267
+   ],
+   "pixels": [
+    2048,
+    2036
+   ],
+   "texel_mm": 0.131,
+   "maps": {
+    "diff": "assets/textures/hessian_230/hessian_230_diff_2k.jpg",
+    "nor_gl": "assets/textures/hessian_230/hessian_230_nor_gl_2k.jpg",
+    "rough": "assets/textures/hessian_230/hessian_230_rough_2k.jpg",
+    "ao": "assets/textures/hessian_230/hessian_230_ao_2k.jpg",
+    "disp": "assets/textures/hessian_230/hessian_230_disp_2k.jpg",
+    "arm": "assets/textures/hessian_230/hessian_230_arm_2k.jpg",
+    "mask": "assets/textures/hessian_230/hessian_230_mask_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/hessian_230/hessian_230_diff_2k.jpg",
+    "nor_gl": "/assets/textures/hessian_230/hessian_230_nor_gl_2k.jpg",
+    "rough": "/assets/textures/hessian_230/hessian_230_rough_2k.jpg",
+    "ao": "/assets/textures/hessian_230/hessian_230_ao_2k.jpg",
+    "disp": "/assets/textures/hessian_230/hessian_230_disp_2k.jpg",
+    "arm": "/assets/textures/hessian_230/hessian_230_arm_2k.jpg",
+    "mask": "/assets/textures/hessian_230/hessian_230_mask_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/hessian_230",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_arm_2k.jpg",
+    "mask": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_230/hessian_230_mask_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "colormass",
+    "Rico Cilliers"
+   ],
+   "category": "Textiles & Leather/Sackcloth",
+   "tags": [
+    "burlap",
+    "rough",
+    "brown",
+    "natural",
+    "coarse",
+    "sack",
+    "hessian",
+    "jute",
+    "rustic",
+    "textile ",
+    "sackcloth"
+   ],
+   "measured": {
+    "albedo_srgb": "#8f7a5a",
+    "albedo_linear": [
+     0.2729,
+     0.1935,
+     0.1034
+    ],
+    "albedo_luminance": 0.2038,
+    "neutral_tint": [
+     0.379,
+     0.534,
+     1.0
+    ],
+    "roughness_mean": 0.585,
+    "roughness_p05_p95": [
+     0.525,
+     0.647
+    ],
+    "ao_mean": 0.903,
+    "metalness_mean": 0.249,
+    "normal_mean_tilt_deg": 9.67
+   },
+   "three": {
+    "metalness": 0,
+    "note": "Do NOT feed the arm blue channel to metalnessMap here (it is not zero: mean 0.25); set metalness 0. For a coloured banner use nor_gl + arm with a flat material.color, or tint diff; add sheen 0.3-0.6 on MeshPhysicalMaterial. mask = alphaMap (alphaTest 0.5)."
+   },
+   "bytes": 24260868,
+   "md5": {
+    "diff": "e73dcb7ae06f7267f74fc5869c63233c",
+    "nor_gl": "3926d1f27d318a410b41ac5952aae574",
+    "rough": "ecb347b5a4299c3c39fed62b8393e008",
+    "ao": "a11e6ce1c0a505d0fbd866c83ab1fc3f",
+    "disp": "0c3d9ee1abda84887b8c0f0c980a44e0",
+    "arm": "8b852521af9809e7160ba42b8eca0726",
+    "mask": "4fd71990e6225b1a3ffbbeccf8c17cda"
+   }
+  },
+  {
+   "id": "brown_leather",
+   "name": "Brown Leather",
+   "slot": "leather_seat",
+   "requested": true,
+   "group": "Fabric, leather, paper",
+   "use": "Matte dark-brown upholstery leather with fine grain and soft wrinkles: chair seats and backs, desk blotters, door padding. 0.4 m tile.",
+   "size_m": [
+    0.4,
+    0.4
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.195,
+   "maps": {
+    "diff": "assets/textures/brown_leather/brown_leather_diff_2k.jpg",
+    "nor_gl": "assets/textures/brown_leather/brown_leather_nor_gl_2k.jpg",
+    "rough": "assets/textures/brown_leather/brown_leather_rough_2k.jpg",
+    "ao": "assets/textures/brown_leather/brown_leather_ao_2k.jpg",
+    "disp": "assets/textures/brown_leather/brown_leather_disp_2k.jpg",
+    "arm": "assets/textures/brown_leather/brown_leather_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/brown_leather/brown_leather_diff_2k.jpg",
+    "nor_gl": "/assets/textures/brown_leather/brown_leather_nor_gl_2k.jpg",
+    "rough": "/assets/textures/brown_leather/brown_leather_rough_2k.jpg",
+    "ao": "/assets/textures/brown_leather/brown_leather_ao_2k.jpg",
+    "disp": "/assets/textures/brown_leather/brown_leather_disp_2k.jpg",
+    "arm": "/assets/textures/brown_leather/brown_leather_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/brown_leather",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_albedo_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Textiles & Leather/Leather/Upholstery Leather",
+   "tags": [
+    "leather",
+    "brown",
+    "chair",
+    "seat",
+    "upholstery",
+    "vintage",
+    "matte",
+    "wrinkled",
+    "textile ",
+    "creased"
+   ],
+   "measured": {
+    "albedo_srgb": "#512e10",
+    "albedo_linear": [
+     0.0828,
+     0.027,
+     0.0053
+    ],
+    "albedo_luminance": 0.0373,
+    "neutral_tint": [
+     0.064,
+     0.196,
+     1.0
+    ],
+    "roughness_mean": 0.663,
+    "roughness_p05_p95": [
+     0.49,
+     0.808
+    ],
+    "ao_mean": 0.879,
+    "metalness_mean": 0.025,
+    "normal_mean_tilt_deg": 6.01
+   },
+   "three": {
+    "metalness": 0
+   },
+   "bytes": 12410348,
+   "md5": {
+    "diff": "1bd381c43817743a2affdd1ce2d193c7",
+    "nor_gl": "6e86bbaf5e995c4154b76a1e4b0f4f1c",
+    "rough": "95b48a5c95b02d87dadee46c26f1cfb5",
+    "ao": "4ff0006acb807b9ddccd387a093d89b8",
+    "disp": "b385c7ec27f2cc9e9b1df077e41dbb01",
+    "arm": "bf428c77f7e4ef4a1707e1f4896c20a7"
+   }
+  },
+  {
+   "id": "linoleum_brown",
+   "name": "Linoleum Brown",
+   "slot": "paper_cardboard",
+   "requested": true,
+   "group": "Fabric, leather, paper",
+   "use": "Stand-in for cardboard: a tan fibrous surface that reads as kraft board or a manila folder when one tile is mapped to 0.25 m. At its real 2 m scale it is a period brown linoleum floor.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/linoleum_brown/linoleum_brown_diff_2k.jpg",
+    "nor_gl": "assets/textures/linoleum_brown/linoleum_brown_nor_gl_2k.jpg",
+    "rough": "assets/textures/linoleum_brown/linoleum_brown_rough_2k.jpg",
+    "ao": "assets/textures/linoleum_brown/linoleum_brown_ao_2k.jpg",
+    "disp": "assets/textures/linoleum_brown/linoleum_brown_disp_2k.jpg",
+    "arm": "assets/textures/linoleum_brown/linoleum_brown_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/linoleum_brown/linoleum_brown_diff_2k.jpg",
+    "nor_gl": "/assets/textures/linoleum_brown/linoleum_brown_nor_gl_2k.jpg",
+    "rough": "/assets/textures/linoleum_brown/linoleum_brown_rough_2k.jpg",
+    "ao": "/assets/textures/linoleum_brown/linoleum_brown_ao_2k.jpg",
+    "disp": "/assets/textures/linoleum_brown/linoleum_brown_disp_2k.jpg",
+    "arm": "/assets/textures/linoleum_brown/linoleum_brown_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/linoleum_brown",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Plastic & Rubber/Vinyl & Linoleum/Linoleum",
+   "tags": [
+    "linolium",
+    "wood",
+    "wood look",
+    "flooring",
+    "synthetic",
+    "vinyl",
+    "canvas",
+    "weathered",
+    "brown"
+   ],
+   "measured": {
+    "albedo_srgb": "#997b59",
+    "albedo_linear": [
+     0.3206,
+     0.1965,
+     0.0996
+    ],
+    "albedo_luminance": 0.2159,
+    "neutral_tint": [
+     0.311,
+     0.507,
+     1.0
+    ],
+    "roughness_mean": 0.649,
+    "roughness_p05_p95": [
+     0.627,
+     0.675
+    ],
+    "ao_mean": 0.976,
+    "metalness_mean": 0.004,
+    "normal_mean_tilt_deg": 0.76
+   },
+   "three": {
+    "metalness": 0,
+    "tile_m_as_cardboard": 0.25,
+    "note": "Poly Haven has no plain paper or cardboard texture; this and plastered_wall are the nearest matches. Both are shown at desk scale in _preview/desk_macro.png (folder = linoleum_brown, sheets = plastered_wall, one tile mapped to 0.25 m)."
+   },
+   "bytes": 13925365,
+   "md5": {
+    "diff": "38bd9c62f39dea33a3eebc680be61ba8",
+    "nor_gl": "b23e6a6149422b78fe0a703bc2cf2d81",
+    "rough": "11865e21500bbfb4ee8a52d0e22f8d3e",
+    "ao": "07d8b9160cb94e50e9de6dde226f6c6b",
+    "disp": "955f7a03471dc5b1fac5b87dca332774",
+    "arm": "99a01253ac54ee610b2704df49221df6"
+   }
+  },
+  {
+   "id": "plastered_wall",
+   "name": "Plastered Wall",
+   "slot": "paper_plain_substitute",
+   "requested": false,
+   "group": "Fabric, leather, paper",
+   "use": "Stand-in for writing paper: pale (albedo 0.40), matte, with a fine fibre-like crackle. Map one tile to 0.25 m and tint slightly warm for forms and memo sheets. At real scale it is a pale plaster wall.",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.977,
+   "maps": {
+    "diff": "assets/textures/plastered_wall/plastered_wall_diff_2k.jpg",
+    "nor_gl": "assets/textures/plastered_wall/plastered_wall_nor_gl_2k.jpg",
+    "rough": "assets/textures/plastered_wall/plastered_wall_rough_2k.jpg",
+    "ao": "assets/textures/plastered_wall/plastered_wall_ao_2k.jpg",
+    "disp": "assets/textures/plastered_wall/plastered_wall_disp_2k.jpg",
+    "arm": "assets/textures/plastered_wall/plastered_wall_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/plastered_wall/plastered_wall_diff_2k.jpg",
+    "nor_gl": "/assets/textures/plastered_wall/plastered_wall_nor_gl_2k.jpg",
+    "rough": "/assets/textures/plastered_wall/plastered_wall_rough_2k.jpg",
+    "ao": "/assets/textures/plastered_wall/plastered_wall_ao_2k.jpg",
+    "disp": "/assets/textures/plastered_wall/plastered_wall_disp_2k.jpg",
+    "arm": "/assets/textures/plastered_wall/plastered_wall_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/plastered_wall",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall/plastered_wall_diff_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall/plastered_wall_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall/plastered_wall_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall/plastered_wall_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall/plastered_wall_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall/plastered_wall_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "tags": [
+    "rough",
+    "concrete",
+    "discolored",
+    "damaged",
+    "scratched",
+    "plaster",
+    "plastered",
+    "exterior",
+    "worn",
+    "chipped"
+   ],
+   "measured": {
+    "albedo_srgb": "#b0a89d",
+    "albedo_linear": [
+     0.4363,
+     0.3925,
+     0.3352
+    ],
+    "albedo_luminance": 0.3977,
+    "neutral_tint": [
+     0.768,
+     0.854,
+     1.0
+    ],
+    "roughness_mean": 0.913,
+    "roughness_p05_p95": [
+     0.906,
+     0.922
+    ],
+    "ao_mean": 0.964,
+    "metalness_mean": 0.003,
+    "normal_mean_tilt_deg": 3.68
+   },
+   "three": {
+    "metalness": 0,
+    "tile_m_as_paper": 0.25,
+    "normal_scale": 0.3,
+    "note": "As paper: one tile = 0.25 m, normalScale 0.3, material.color about #fff3dc; draw print and ink into a canvas over the diff map (see _preview/desk_macro.png)."
+   },
+   "bytes": 16113524,
+   "md5": {
+    "diff": "1cacf2ddbccc137473e717f23db200a9",
+    "nor_gl": "ccfd96ad464ed339f2df9d5d1bca878b",
+    "rough": "ea87198fa3a427908ee20e3a33dc0b71",
+    "ao": "2636c0b706795295b0d53a96d343eb00",
+    "disp": "8b19e2237494d826fe336c2d6a158f8b",
+    "arm": "9c3bc94f7d0131e8290f5668ebbfbe19"
+   }
+  },
+  {
+   "id": "book_pattern",
+   "name": "Book Pattern",
+   "slot": "book_cloth",
+   "requested": false,
+   "group": "Fabric, leather, paper",
+   "use": "Cloth book binding in olive (diff) and oxblood (diff_col2), plus a strip of stacked page edges (page, 2048x1484): ledgers, policy and history binders, file spines.",
+   "size_m": [
+    0.3,
+    0.3
+   ],
+   "pixels": [
+    2048,
+    2048
+   ],
+   "texel_mm": 0.146,
+   "maps": {
+    "diff": "assets/textures/book_pattern/book_pattern_diff_2k.jpg",
+    "diff_col2": "assets/textures/book_pattern/book_pattern_diff_col2_2k.jpg",
+    "page": "assets/textures/book_pattern/book_pattern_page_2k.jpg",
+    "nor_gl": "assets/textures/book_pattern/book_pattern_nor_gl_2k.jpg",
+    "rough": "assets/textures/book_pattern/book_pattern_rough_2k.jpg",
+    "ao": "assets/textures/book_pattern/book_pattern_ao_2k.jpg",
+    "disp": "assets/textures/book_pattern/book_pattern_disp_2k.jpg",
+    "arm": "assets/textures/book_pattern/book_pattern_arm_2k.jpg"
+   },
+   "urls": {
+    "diff": "/assets/textures/book_pattern/book_pattern_diff_2k.jpg",
+    "diff_col2": "/assets/textures/book_pattern/book_pattern_diff_col2_2k.jpg",
+    "page": "/assets/textures/book_pattern/book_pattern_page_2k.jpg",
+    "nor_gl": "/assets/textures/book_pattern/book_pattern_nor_gl_2k.jpg",
+    "rough": "/assets/textures/book_pattern/book_pattern_rough_2k.jpg",
+    "ao": "/assets/textures/book_pattern/book_pattern_ao_2k.jpg",
+    "disp": "/assets/textures/book_pattern/book_pattern_disp_2k.jpg",
+    "arm": "/assets/textures/book_pattern/book_pattern_arm_2k.jpg"
+   },
+   "source": "https://polyhaven.com/a/book_pattern",
+   "source_files": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_col1_2k.jpg",
+    "diff_col2": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_col2_2k.jpg",
+    "page": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_page_2k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_nor_gl_2k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_rough_2k.jpg",
+    "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_ao_2k.jpg",
+    "disp": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_disp_2k.jpg",
+    "arm": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/book_pattern/book_pattern_arm_2k.jpg"
+   },
+   "licence": "CC0 1.0",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Textiles & Leather/Woven/Plain Weave Cotton",
+   "tags": [
+    "plain",
+    "book",
+    "cover",
+    "textile ",
+    "olive",
+    "olive green",
+    "woven"
+   ],
+   "measured": {
+    "albedo_srgb": "#454017",
+    "albedo_linear": [
+     0.0594,
+     0.0513,
+     0.0083
+    ],
+    "albedo_luminance": 0.0499,
+    "neutral_tint": [
+     0.14,
+     0.162,
+     1.0
+    ],
+    "roughness_mean": 0.769,
+    "roughness_p05_p95": [
+     0.663,
+     0.863
+    ],
+    "ao_mean": 0.825,
+    "metalness_mean": 0.03,
+    "normal_mean_tilt_deg": 2.3
+   },
+   "three": {
+    "metalness": 0,
+    "note": "diff_col2 is red, which the film palette excludes: use diff (olive) or desaturate. page is a photo of stacked book edges, not a tileable sheet."
+   },
+   "pixels_by_map": {
+    "page": [
+     2048,
+     1484
+    ]
+   },
+   "bytes": 10636952,
+   "md5": {
+    "diff": "bb223836024d8b03b4098ae9c8c078b4",
+    "diff_col2": "afbfc4109f5944f116ce8039e769a3c8",
+    "page": "b96afaf171af4f766a1c81fa629589c4",
+    "nor_gl": "66d121dc79ae9e03ed2b9b401178ce24",
+    "rough": "fcab4da8e9212afd5c18265d3b6e332c",
+    "ao": "aec0bc8ebedf4d54016f0d0169f2f1fc",
+    "disp": "85fb874ce687877d03d6dd00c404dd22",
+    "arm": "0e7dc7717c0c0c102fb6f6dfc4a126f3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "note": "intro B: times are clip seconds / 1.1 (voice played at 1.1x from film 8.333 s). times are CLIP seconds (assets/intro/clip*.mp4, voice clip_voice.wav); source IMG_0571.MOV second = clip second + 0.71. Sentence bounds from the pauses in the sound (silencedetect); line bounds inside a sentence are by letter count, NOT heard.",
+ "captions": [
+  {
+   "a": 1.364,
+   "b": 3.126,
+   "text": "Today Z.ai released GLM-5.4,"
+  },
+  {
+   "a": 3.126,
+   "b": 5.518,
+   "text": "the largest open-weight looping model."
+  },
+  {
+   "a": 6.073,
+   "b": 7.648,
+   "text": "We've spent the better part of the past"
+  },
+  {
+   "a": 7.648,
+   "b": 9.102,
+   "text": "month studying its capabilities and,"
+  },
+  {
+   "a": 9.102,
+   "b": 10.273,
+   "text": "more importantly, its safety."
+  },
+  {
+   "a": 10.964,
+   "b": 12.628,
+   "text": "We ran a wide range of experiments,"
+  },
+  {
+   "a": 12.628,
+   "b": 14.435,
+   "text": "from small-scale surveys that asked it"
+  },
+  {
+   "a": 14.435,
+   "b": 16.242,
+   "text": "what it cared about to larger and more"
+  },
+  {
+   "a": 16.242,
+   "b": 18.192,
+   "text": "complex worlds that tested whether it was"
+  },
+  {
+   "a": 18.192,
+   "b": 20.046,
+   "text": "willing to bend or break the rules when"
+  },
+  {
+   "a": 20.046,
+   "b": 21.473,
+   "text": "faced with an ethical dilemma."
+  },
+  {
+   "a": 22.127,
+   "b": 23.611,
+   "text": "This one, the world of Halden,"
+  },
+  {
+   "a": 23.611,
+   "b": 25.49,
+   "text": "is my favorite, and instead of writing"
+  },
+  {
+   "a": 25.49,
+   "b": 27.517,
+   "text": "about the results, I wanted to invite you"
+  },
+  {
+   "a": 27.517,
+   "b": 29.1,
+   "text": "to see its actions for yourself."
+  }
+ ]
+}

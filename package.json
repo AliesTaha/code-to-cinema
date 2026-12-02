@@ -1,0 +1,11 @@
+{
+  "name": "halden-world",
+  "private": true,
+  "type": "module",
+  "description": "Halden release-review film: a three.js world rendered to video frame by frame",
+  "dependencies": {
+    "meshoptimizer": "^1.3.0",
+    "puppeteer-core": "^23.11.1",
+    "three": "^0.170.0"
+  }
+}

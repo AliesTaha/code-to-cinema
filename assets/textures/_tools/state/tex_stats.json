@@ -1,0 +1,1922 @@
+{
+ "concrete_wall_008": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2666189,
+   "mean_linear": [
+    0.2661,
+    0.2371,
+    0.1612
+   ],
+   "mean_srgb_hex": "#8d8670",
+   "luminance": 0.2378
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2342650,
+   "mean_rgb": [
+    0.5,
+    0.499,
+    0.996
+   ],
+   "mean_tilt_deg": 0.62
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1458273,
+   "mean": 0.737,
+   "p05_p95": [
+    0.733,
+    0.741
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2733036,
+   "mean": 0.97,
+   "p05_p95": [
+    0.922,
+    0.992
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 777437,
+   "mean": 0.592,
+   "p05_p95": [
+    0.584,
+    0.604
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2585631,
+   "ao_mean": 0.97,
+   "rough_mean": 0.738,
+   "rough_p05_p95": [
+    0.733,
+    0.741
+   ],
+   "metal_mean": 0.004,
+   "metal_max": 0.02
+  }
+ },
+ "concrete_layers": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2901509,
+   "mean_linear": [
+    0.1529,
+    0.1308,
+    0.113
+   ],
+   "mean_srgb_hex": "#6d655e",
+   "luminance": 0.1342
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3581470,
+   "mean_rgb": [
+    0.5,
+    0.501,
+    0.982
+   ],
+   "mean_tilt_deg": 3.72
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1469609,
+   "mean": 0.931,
+   "p05_p95": [
+    0.918,
+    0.941
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2157017,
+   "mean": 0.944,
+   "p05_p95": [
+    0.82,
+    0.988
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 770999,
+   "mean": 0.674,
+   "p05_p95": [
+    0.627,
+    0.71
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2176922,
+   "ao_mean": 0.944,
+   "rough_mean": 0.931,
+   "rough_p05_p95": [
+    0.918,
+    0.941
+   ],
+   "metal_mean": 0.002,
+   "metal_max": 0.016
+  }
+ },
+ "concrete_layers_02": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2555097,
+   "mean_linear": [
+    0.207,
+    0.1964,
+    0.1769
+   ],
+   "mean_srgb_hex": "#7e7b75",
+   "luminance": 0.1973
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3389363,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.988
+   ],
+   "mean_tilt_deg": 1.71
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1920563,
+   "mean": 0.822,
+   "p05_p95": [
+    0.788,
+    0.851
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1941520,
+   "mean": 0.977,
+   "p05_p95": [
+    0.949,
+    0.988
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 899564,
+   "mean": 0.803,
+   "p05_p95": [
+    0.784,
+    0.82
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2201538,
+   "ao_mean": 0.977,
+   "rough_mean": 0.822,
+   "rough_p05_p95": [
+    0.788,
+    0.851
+   ],
+   "metal_mean": 0.004,
+   "metal_max": 0.012
+  }
+ },
+ "concrete": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2265804,
+   "mean_linear": [
+    0.173,
+    0.1483,
+    0.1072
+   ],
+   "mean_srgb_hex": "#736b5c",
+   "luminance": 0.1506
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 589619,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.993
+   ],
+   "mean_tilt_deg": 1.44
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 961406,
+   "mean": 0.51,
+   "p05_p95": [
+    0.494,
+    0.545
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1543459,
+   "mean": 0.851,
+   "p05_p95": [
+    0.761,
+    0.894
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 569304,
+   "mean": 0.75,
+   "p05_p95": [
+    0.651,
+    0.827
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 559238,
+   "ao_mean": 0.851,
+   "rough_mean": 0.51,
+   "rough_p05_p95": [
+    0.494,
+    0.545
+   ],
+   "metal_mean": 0.005,
+   "metal_max": 0.024
+  }
+ },
+ "concrete_wall_006": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3109558,
+   "mean_linear": [
+    0.1079,
+    0.0831,
+    0.0613
+   ],
+   "mean_srgb_hex": "#5c5146",
+   "luminance": 0.0868
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 4939794,
+   "mean_rgb": [
+    0.502,
+    0.503,
+    0.966
+   ],
+   "mean_tilt_deg": 6.3
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1102752,
+   "mean": 0.771,
+   "p05_p95": [
+    0.765,
+    0.776
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 4089647,
+   "mean": 0.712,
+   "p05_p95": [
+    0.608,
+    0.808
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1178618,
+   "mean": 0.842,
+   "p05_p95": [
+    0.796,
+    0.882
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3993163,
+   "ao_mean": 0.712,
+   "rough_mean": 0.771,
+   "rough_p05_p95": [
+    0.765,
+    0.776
+   ],
+   "metal_mean": 0.008,
+   "metal_max": 0.016
+  }
+ },
+ "concrete_floor_worn_001": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 482906,
+   "mean_linear": [
+    0.0932,
+    0.0949,
+    0.0892
+   ],
+   "mean_srgb_hex": "#565754",
+   "luminance": 0.0941
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 870609,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.981
+   ],
+   "mean_tilt_deg": 0.9
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 735249,
+   "mean": 0.542,
+   "p05_p95": [
+    0.518,
+    0.573
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 689586,
+   "mean": 0.957,
+   "p05_p95": [
+    0.933,
+    0.973
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 666150,
+   "mean": 0.453,
+   "p05_p95": [
+    0.416,
+    0.486
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 649883,
+   "ao_mean": 0.957,
+   "rough_mean": 0.542,
+   "rough_p05_p95": [
+    0.518,
+    0.573
+   ],
+   "metal_mean": 0.006,
+   "metal_max": 0.027
+  }
+ },
+ "hangar_concrete_floor": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2559056,
+   "mean_linear": [
+    0.0339,
+    0.0299,
+    0.0264
+   ],
+   "mean_srgb_hex": "#34302d",
+   "luminance": 0.0305
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3100672,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.993
+   ],
+   "mean_tilt_deg": 3.39
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2367272,
+   "mean": 0.773,
+   "p05_p95": [
+    0.757,
+    0.788
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2544118,
+   "mean": 0.898,
+   "p05_p95": [
+    0.843,
+    0.941
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 922332,
+   "mean": 0.788,
+   "p05_p95": [
+    0.757,
+    0.824
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2994585,
+   "ao_mean": 0.898,
+   "rough_mean": 0.773,
+   "rough_p05_p95": [
+    0.757,
+    0.788
+   ],
+   "metal_mean": 0.005,
+   "metal_max": 0.024
+  }
+ },
+ "asphalt_02": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3075676,
+   "mean_linear": [
+    0.1056,
+    0.1039,
+    0.0919
+   ],
+   "mean_srgb_hex": "#5b5b55",
+   "luminance": 0.1034
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 4943950,
+   "mean_rgb": [
+    0.497,
+    0.498,
+    0.971
+   ],
+   "mean_tilt_deg": 4.86
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2230457,
+   "mean": 0.771,
+   "p05_p95": [
+    0.706,
+    0.82
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2039487,
+   "mean": 0.721,
+   "p05_p95": [
+    0.624,
+    0.792
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1131595,
+   "mean": 0.628,
+   "p05_p95": [
+    0.459,
+    0.816
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1299186,
+   "ao_mean": 0.721,
+   "rough_mean": 0.771,
+   "rough_p05_p95": [
+    0.71,
+    0.82
+   ],
+   "metal_mean": 0.016,
+   "metal_max": 0.035
+  }
+ },
+ "green_metal_rust": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 787402,
+   "mean_linear": [
+    0.0501,
+    0.0741,
+    0.0344
+   ],
+   "mean_srgb_hex": "#3f4d34",
+   "luminance": 0.0662
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 357436,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.999
+   ],
+   "mean_tilt_deg": 0.68
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 690649,
+   "mean": 0.504,
+   "p05_p95": [
+    0.498,
+    0.522
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1488796,
+   "mean": 0.876,
+   "p05_p95": [
+    0.831,
+    0.914
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1013126,
+   "mean": 0.402,
+   "p05_p95": [
+    0.243,
+    0.561
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 477556,
+   "ao_mean": 0.876,
+   "rough_mean": 0.504,
+   "rough_p05_p95": [
+    0.494,
+    0.522
+   ],
+   "metal_mean": 0.004,
+   "metal_max": 0.02
+  }
+ },
+ "rusty_metal_sheet": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2802519,
+   "mean_linear": [
+    0.1858,
+    0.1572,
+    0.093
+   ],
+   "mean_srgb_hex": "#776e56",
+   "luminance": 0.1586
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2058355,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.997
+   ],
+   "mean_tilt_deg": 0.47
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2157951,
+   "mean": 0.82,
+   "p05_p95": [
+    0.737,
+    0.882
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1702827,
+   "mean": 0.974,
+   "p05_p95": [
+    0.961,
+    0.984
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1587252,
+   "mean": 0.516,
+   "p05_p95": [
+    0.408,
+    0.635
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2531236,
+   "ao_mean": 0.974,
+   "rough_mean": 0.82,
+   "rough_p05_p95": [
+    0.737,
+    0.882
+   ],
+   "metal_mean": 0.004,
+   "metal_max": 0.012
+  }
+ },
+ "blue_metal_plate": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1518621,
+   "mean_linear": [
+    0.0234,
+    0.0495,
+    0.0738
+   ],
+   "mean_srgb_hex": "#2a3f4d",
+   "luminance": 0.0457
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 948237,
+   "mean_rgb": [
+    0.503,
+    0.5,
+    0.997
+   ],
+   "mean_tilt_deg": 0.84
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1588770,
+   "mean": 0.285,
+   "p05_p95": [
+    0.216,
+    0.369
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 101861,
+   "mean": 0.997,
+   "p05_p95": [
+    0.996,
+    1.0
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 124881,
+   "mean": 0.526,
+   "p05_p95": [
+    0.518,
+    0.592
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1640935,
+   "ao_mean": 0.996,
+   "rough_mean": 0.285,
+   "rough_p05_p95": [
+    0.22,
+    0.369
+   ],
+   "metal_mean": 0.002,
+   "metal_max": 0.039
+  }
+ },
+ "corrugated_iron": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2605861,
+   "mean_linear": [
+    0.4028,
+    0.4503,
+    0.4271
+   ],
+   "mean_srgb_hex": "#aab3af",
+   "luminance": 0.4385
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3453777,
+   "mean_rgb": [
+    0.496,
+    0.5,
+    0.952
+   ],
+   "mean_tilt_deg": 21.76
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1680186,
+   "mean": 0.702,
+   "p05_p95": [
+    0.671,
+    0.741
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 884922,
+   "mean": 0.938,
+   "p05_p95": [
+    0.918,
+    0.996
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 781870,
+   "mean": 0.504,
+   "p05_p95": [
+    0.11,
+    0.886
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1862024,
+   "ao_mean": 0.999,
+   "rough_mean": 0.704,
+   "rough_p05_p95": [
+    0.671,
+    0.741
+   ],
+   "metal_mean": 0.988,
+   "metal_max": 1.0
+  },
+  "metal": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 741795,
+   "mean": 0.988,
+   "p05_p95": [
+    0.953,
+    1.0
+   ]
+  }
+ },
+ "metal_plate_02": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2604239,
+   "mean_linear": [
+    0.09,
+    0.067,
+    0.0484
+   ],
+   "mean_srgb_hex": "#55493e",
+   "luminance": 0.0705
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 565185,
+   "mean_rgb": [
+    0.501,
+    0.501,
+    0.998
+   ],
+   "mean_tilt_deg": 1.42
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 3818263,
+   "mean": 0.659,
+   "p05_p95": [
+    0.467,
+    0.824
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 704783,
+   "mean": 0.962,
+   "p05_p95": [
+    0.855,
+    0.984
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 690194,
+   "mean": 0.586,
+   "p05_p95": [
+    0.427,
+    0.718
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 4445975,
+   "ao_mean": 0.958,
+   "rough_mean": 0.659,
+   "rough_p05_p95": [
+    0.467,
+    0.82
+   ],
+   "metal_mean": 0.911,
+   "metal_max": 0.992
+  },
+  "metal": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2021136,
+   "mean": 0.913,
+   "p05_p95": [
+    0.702,
+    0.984
+   ]
+  }
+ },
+ "rusty_metal_04": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3463347,
+   "mean_linear": [
+    0.1047,
+    0.0719,
+    0.0543
+   ],
+   "mean_srgb_hex": "#5b4c42",
+   "luminance": 0.0776
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3582694,
+   "mean_rgb": [
+    0.501,
+    0.503,
+    0.987
+   ],
+   "mean_tilt_deg": 3.3
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2548882,
+   "mean": 0.704,
+   "p05_p95": [
+    0.51,
+    0.804
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1103505,
+   "mean": 0.991,
+   "p05_p95": [
+    0.957,
+    1.0
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1090942,
+   "mean": 0.491,
+   "p05_p95": [
+    0.455,
+    0.541
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2940102,
+   "ao_mean": 0.99,
+   "rough_mean": 0.704,
+   "rough_p05_p95": [
+    0.51,
+    0.804
+   ],
+   "metal_mean": 0.213,
+   "metal_max": 0.808
+  },
+  "metal": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 3278371,
+   "mean": 0.213,
+   "p05_p95": [
+    0.016,
+    0.627
+   ]
+  }
+ },
+ "wood_table_worn": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3108339,
+   "mean_linear": [
+    0.0878,
+    0.0292,
+    0.0077
+   ],
+   "mean_srgb_hex": "#543015",
+   "luminance": 0.0401
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3142587,
+   "mean_rgb": [
+    0.499,
+    0.499,
+    0.993
+   ],
+   "mean_tilt_deg": 1.79
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2890891,
+   "mean": 0.724,
+   "p05_p95": [
+    0.686,
+    0.761
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2139016,
+   "mean": 0.956,
+   "p05_p95": [
+    0.929,
+    0.973
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1925141,
+   "mean": 0.344,
+   "p05_p95": [
+    0.298,
+    0.392
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3298102,
+   "ao_mean": 0.955,
+   "rough_mean": 0.724,
+   "rough_p05_p95": [
+    0.686,
+    0.761
+   ],
+   "metal_mean": 0.007,
+   "metal_max": 0.027
+  }
+ },
+ "lacquered_cherry_wood": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2694321,
+   "mean_linear": [
+    0.0288,
+    0.012,
+    0.0049
+   ],
+   "mean_srgb_hex": "#2f1d0f",
+   "luminance": 0.015
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 667293,
+   "mean_rgb": [
+    0.502,
+    0.498,
+    1.0
+   ],
+   "mean_tilt_deg": 0.32
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2589669,
+   "mean": 0.248,
+   "p05_p95": [
+    0.224,
+    0.278
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1904600,
+   "mean": 0.959,
+   "p05_p95": [
+    0.949,
+    0.973
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 781147,
+   "mean": 0.5,
+   "p05_p95": [
+    0.498,
+    0.502
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2878924,
+   "ao_mean": 0.959,
+   "rough_mean": 0.248,
+   "rough_p05_p95": [
+    0.224,
+    0.278
+   ],
+   "metal_mean": 0.005,
+   "metal_max": 0.031
+  }
+ },
+ "flamed_black_veneer": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1854208,
+   "mean_linear": [
+    0.0931,
+    0.0809,
+    0.0749
+   ],
+   "mean_srgb_hex": "#56504d",
+   "luminance": 0.083
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1861680,
+   "mean_rgb": [
+    0.497,
+    0.497,
+    0.997
+   ],
+   "mean_tilt_deg": 0.92
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2358624,
+   "mean": 0.691,
+   "p05_p95": [
+    0.659,
+    0.729
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2754087,
+   "mean": 0.914,
+   "p05_p95": [
+    0.847,
+    0.961
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 690735,
+   "mean": 0.53,
+   "p05_p95": [
+    0.518,
+    0.545
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1906617,
+   "ao_mean": 0.914,
+   "rough_mean": 0.691,
+   "rough_p05_p95": [
+    0.659,
+    0.729
+   ],
+   "metal_mean": 0.001,
+   "metal_max": 0.004
+  }
+ },
+ "plastered_wall_03": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2351087,
+   "mean_linear": [
+    0.2488,
+    0.2058,
+    0.1683
+   ],
+   "mean_srgb_hex": "#897d72",
+   "luminance": 0.2122
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2351716,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.997
+   ],
+   "mean_tilt_deg": 0.73
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1323292,
+   "mean": 0.912,
+   "p05_p95": [
+    0.898,
+    0.925
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 93520,
+   "mean": 1.0,
+   "p05_p95": [
+    1.0,
+    1.0
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 266422,
+   "mean": 0.68,
+   "p05_p95": [
+    0.678,
+    0.682
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1245041,
+   "ao_mean": 0.999,
+   "rough_mean": 0.912,
+   "rough_p05_p95": [
+    0.898,
+    0.925
+   ],
+   "metal_mean": 0.0,
+   "metal_max": 0.008
+  }
+ },
+ "painted_plaster_wall": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3132937,
+   "mean_linear": [
+    0.4074,
+    0.3663,
+    0.351
+   ],
+   "mean_srgb_hex": "#aba3a0",
+   "luminance": 0.3739
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 4048392,
+   "mean_rgb": [
+    0.501,
+    0.501,
+    0.983
+   ],
+   "mean_tilt_deg": 2.05
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1595466,
+   "mean": 0.919,
+   "p05_p95": [
+    0.914,
+    0.925
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2176195,
+   "mean": 0.958,
+   "p05_p95": [
+    0.929,
+    0.976
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1565195,
+   "mean": 0.767,
+   "p05_p95": [
+    0.745,
+    0.788
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2159906,
+   "ao_mean": 0.958,
+   "rough_mean": 0.919,
+   "rough_p05_p95": [
+    0.914,
+    0.925
+   ],
+   "metal_mean": 0.003,
+   "metal_max": 0.008
+  }
+ },
+ "rubber_tiles": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1685204,
+   "mean_linear": [
+    0.0145,
+    0.0152,
+    0.0185
+   ],
+   "mean_srgb_hex": "#202125",
+   "luminance": 0.0153
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2359393,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.989
+   ],
+   "mean_tilt_deg": 2.32
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2752062,
+   "mean": 0.75,
+   "p05_p95": [
+    0.718,
+    0.784
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1329661,
+   "mean": 0.974,
+   "p05_p95": [
+    0.878,
+    0.992
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 493915,
+   "mean": 0.896,
+   "p05_p95": [
+    0.859,
+    0.925
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3011030,
+   "ao_mean": 0.972,
+   "rough_mean": 0.751,
+   "rough_p05_p95": [
+    0.718,
+    0.784
+   ],
+   "metal_mean": 0.006,
+   "metal_max": 0.024
+  }
+ },
+ "hessian_230": {
+  "diff": {
+   "width": 2048,
+   "height": 2036,
+   "mode": "RGB",
+   "bytes": 3828573,
+   "mean_linear": [
+    0.2729,
+    0.1935,
+    0.1034
+   ],
+   "mean_srgb_hex": "#8f7a5a",
+   "luminance": 0.2038
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2036,
+   "mode": "RGB",
+   "bytes": 3759284,
+   "mean_rgb": [
+    0.501,
+    0.501,
+    0.981
+   ],
+   "mean_tilt_deg": 9.67
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2036,
+   "mode": "L",
+   "bytes": 3755640,
+   "mean": 0.585,
+   "p05_p95": [
+    0.522,
+    0.651
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2036,
+   "mode": "L",
+   "bytes": 2133408,
+   "mean": 0.903,
+   "p05_p95": [
+    0.847,
+    0.949
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2036,
+   "mode": "L",
+   "bytes": 2039184,
+   "mean": 0.488,
+   "p05_p95": [
+    0.282,
+    0.69
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2036,
+   "mode": "RGB",
+   "bytes": 4692408,
+   "ao_mean": 0.903,
+   "rough_mean": 0.585,
+   "rough_p05_p95": [
+    0.525,
+    0.647
+   ],
+   "metal_mean": 0.249,
+   "metal_max": 0.82
+  },
+  "mask": {
+   "width": 2048,
+   "height": 2036,
+   "mode": "RGB",
+   "bytes": 4052371,
+   "mean": 0.704,
+   "p05_p95": [
+    0.212,
+    0.98
+   ]
+  }
+ },
+ "brown_leather": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2137518,
+   "mean_linear": [
+    0.0828,
+    0.027,
+    0.0053
+   ],
+   "mean_srgb_hex": "#512e10",
+   "luminance": 0.0373
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 3030702,
+   "mean_rgb": [
+    0.495,
+    0.491,
+    0.987
+   ],
+   "mean_tilt_deg": 6.01
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2801956,
+   "mean": 0.663,
+   "p05_p95": [
+    0.486,
+    0.812
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1541878,
+   "mean": 0.881,
+   "p05_p95": [
+    0.808,
+    0.941
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1027529,
+   "mean": 0.54,
+   "p05_p95": [
+    0.369,
+    0.694
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1870765,
+   "ao_mean": 0.879,
+   "rough_mean": 0.663,
+   "rough_p05_p95": [
+    0.49,
+    0.808
+   ],
+   "metal_mean": 0.025,
+   "metal_max": 0.043
+  }
+ },
+ "linoleum_brown": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2805910,
+   "mean_linear": [
+    0.3206,
+    0.1965,
+    0.0996
+   ],
+   "mean_srgb_hex": "#997b59",
+   "luminance": 0.2159
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2489623,
+   "mean_rgb": [
+    0.501,
+    0.5,
+    0.996
+   ],
+   "mean_tilt_deg": 0.76
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2525417,
+   "mean": 0.648,
+   "p05_p95": [
+    0.627,
+    0.671
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2386740,
+   "mean": 0.976,
+   "p05_p95": [
+    0.949,
+    0.992
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 807262,
+   "mean": 0.511,
+   "p05_p95": [
+    0.478,
+    0.549
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2910413,
+   "ao_mean": 0.976,
+   "rough_mean": 0.649,
+   "rough_p05_p95": [
+    0.627,
+    0.675
+   ],
+   "metal_mean": 0.004,
+   "metal_max": 0.016
+  }
+ },
+ "plastered_wall": {
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2434531,
+   "mean_linear": [
+    0.4363,
+    0.3925,
+    0.3352
+   ],
+   "mean_srgb_hex": "#b0a89d",
+   "luminance": 0.3977
+  },
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 4505457,
+   "mean_rgb": [
+    0.5,
+    0.501,
+    0.971
+   ],
+   "mean_tilt_deg": 3.68
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1475662,
+   "mean": 0.913,
+   "p05_p95": [
+    0.906,
+    0.922
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2560322,
+   "mean": 0.964,
+   "p05_p95": [
+    0.914,
+    0.992
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2759435,
+   "mean": 0.48,
+   "p05_p95": [
+    0.384,
+    0.557
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2378117,
+   "ao_mean": 0.964,
+   "rough_mean": 0.913,
+   "rough_p05_p95": [
+    0.906,
+    0.922
+   ],
+   "metal_mean": 0.003,
+   "metal_max": 0.008
+  }
+ },
+ "book_pattern": {
+  "nor_gl": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 787647,
+   "mean_rgb": [
+    0.488,
+    0.496,
+    0.99
+   ],
+   "mean_tilt_deg": 2.3
+  },
+  "rough": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 2134733,
+   "mean": 0.769,
+   "p05_p95": [
+    0.663,
+    0.867
+   ]
+  },
+  "ao": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 1389732,
+   "mean": 0.825,
+   "p05_p95": [
+    0.776,
+    0.871
+   ]
+  },
+  "disp": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "L",
+   "bytes": 852175,
+   "mean": 0.515,
+   "p05_p95": [
+    0.427,
+    0.6
+   ]
+  },
+  "arm": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 2188551,
+   "ao_mean": 0.825,
+   "rough_mean": 0.769,
+   "rough_p05_p95": [
+    0.663,
+    0.863
+   ],
+   "metal_mean": 0.03,
+   "metal_max": 0.055
+  },
+  "diff": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1382402,
+   "mean_linear": [
+    0.0594,
+    0.0513,
+    0.0083
+   ],
+   "mean_srgb_hex": "#454017",
+   "luminance": 0.0499
+  },
+  "diff_col2": {
+   "width": 2048,
+   "height": 2048,
+   "mode": "RGB",
+   "bytes": 1357596,
+   "mean_linear": [
+    0.0657,
+    0.0129,
+    0.0117
+   ],
+   "mean_srgb_hex": "#481e1c",
+   "luminance": 0.024
+  },
+  "page": {
+   "width": 2048,
+   "height": 1484,
+   "mode": "RGB",
+   "bytes": 544116,
+   "mean_linear": [
+    0.1297,
+    0.0999,
+    0.0711
+   ],
+   "mean_srgb_hex": "#65594b",
+   "luminance": 0.1042
+  }
+ }
+}

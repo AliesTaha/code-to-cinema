@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>short states</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<body><pre id="o">working</pre><script type="module">
+// (v11 owner26 screens13: the page hung because its work was a TOP-LEVEL await of the module: the document's load waits for the module, and the file's fonts wait for the load.
+//  The work now runs in a function the module only STARTS. The same check with no browser: node tools/states_check.mjs)
+(async () => {
+
+// states.html (screens13): THE CHECK THE DIRECTOR ASKED FOR. For every shot of the cut whose name has "insert" in it: what stands on the protagonist's glass on each of its
+// frames (the window, the dialog, a pressed button, the file's page and step: never the letters being keyed or a figure counting, which are motion), as runs; it prints every
+// run under MIN frames (default 6) and marks the ones that END a shot.  ?root=<tree>  ?min=6  ?all=1 (every run)
+const q = new URLSearchParams(location.search), root = q.get('root') || new URL('..', location.href).pathname.replace(/\/$/, ''), MIN = +(q.get('min') || 6), out = [];
+try {
+  const story = await import(root + '/src/film/story.js'), G = await import(root + '/src/screen/gui.js?v=' + Date.now()), F2M = await import(root + '/src/film/files3.js'), { createFiles } = await import(root + '/src/screen/files3.js?v=' + Date.now()), { CAST } = await import(root + '/src/world/layout.js');
+  if (story.loadStory) { try { await story.loadStory(); } catch (e) {} }
+  document.getElementById('o').textContent = 'modules in';
+  const edl = await (await fetch((q.get('edl') || root + '/edl.json') + '?v=' + Date.now()).then(r => (r.ok ? r : fetch('/edl.json?v=' + Date.now())))).json(), c = CAST.find(x => x.id === 'glm54'), files = createFiles({}); await files.ready;
+  const term = new G.Gui({ name: c.name, code: c.code, seed: 11 + c.j, viewer: 'full', marks: [...c.answers].map((a, i) => a === c.key[i]), score: c.score }); await term.ready; term.setPages([files.viewerLive({})]);
+  { const S = G.sessionScript({ answers: c.answers, code: c.code, pages: 0 }), ev = []; const b11 = S.blocks.s11; S.blocks.s11 = t0 => b11(t0 - (F2M.SCREEN.lead || 0), F2M.SCREEN); for (const k of ['s6', 's7', 's9', 's10', 's11', 's12']) { const x = Object.values(story.X).find(z => z.gui === k); if (x) ev.push(...S.blocks[k](x.a)); } term.setScript(ev); }
+  // two tracks: what STANDS (window, dialog, pressed button; the file's page and step), and what is LIT (a folder or file selected or under the resting pointer: '' = nothing, which is not a state)
+  const keyAt = t => { const tt = story.termTime('glm54', t), V = term._visual(tt), s = V.s, st = term.stateAt(tt); let k = [s.win ? s.win.id : 'desk', V.pressed ? 'pressed' : s.dialog ? s.dialog.id : ''].join('/');
+    const u = term._under(s, V.ptr); let lit = s.sel || (V.rest && u && (u.startsWith('icon.') || u.startsWith('file.')) && !(s.win && u === 'icon.' + s.win.id) ? u : '');
+    if (st.viewer && st.viewT !== null && st.viewT !== undefined && st.viewT >= 0) { const f = files.stateAt(st.viewT); lit = ''; k = ['file', f.kind, f.index, f.ex || 0, f.stmt ? 'stmt' : '', f.stamped ? 'stamped' : '', f.kind === 'last' || f.kind === 'case41' ? 'l' + f.lines : '', f.reveal < 1 ? 'writing' : ''].join('/'); } return [k, lit]; };
+  document.getElementById('o').textContent = 'script set';
+  let n = 0;
+  for (const sh of edl.film_shots) { if (!String(sh[0]).includes('insert')) continue; const a = Math.round(sh[4] * 24), b = Math.round(sh[5] * 24) - 1, cut0 = Math.round(sh[1] * 24), runs = [], lits = [];
+    for (let f = a; f <= b; f++) { const [k, lit] = keyAt((f + 0.5) / 24); if (runs.length && runs[runs.length - 1].k === k) runs[runs.length - 1].b = f; else runs.push({ k, a: f, b: f }); if (lit) { const L = lits[lits.length - 1]; if (L && L.k === 'LIT ' + lit && L.b === f - 1) L.b = f; else lits.push({ k: 'LIT ' + lit, a: f, b: f }); } }
+    document.getElementById('o').textContent = 'at ' + sh[0]; await new Promise(r => setTimeout(r, 0));
+    out.push(`${sh[0]}  page ${a}-${b}  cut ${cut0}-${cut0 + b - a}  ${runs.length} states, ${lits.length} lit`);
+    const say = (r, last, first) => { const len = r.b - r.a + 1; if (q.get('all') || len < MIN) { out.push(`   ${len < MIN ? 'SHORT' : '     '} ${String(len).padStart(3)} fr  page ${r.a}-${r.b}  cut ${cut0 + r.a - a}-${cut0 + r.b - a}  ${r.k}${len < MIN && last ? '   <-- THE SHOT ENDS ON IT' : ''}${len < MIN && first ? '   (the shot begins on it)' : ''}`); if (len < MIN) n++; } };
+    runs.forEach((r, i) => say(r, i === runs.length - 1, i === 0)); lits.forEach(r => say(r, r.b === b, r.a === a)); }
+  out.push(n + ' state(s) under ' + MIN + ' frames');
+} catch (e) { out.push('FATAL ' + e.message + '\n' + (e.stack || '').slice(0, 1200)); }
+document.getElementById('o').textContent = out.join('\n'); window.__out = out.join('\n'); window.__done = true;
+})();
+</script>

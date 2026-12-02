@@ -1,0 +1,17 @@
+/* Halden film fonts (OFL 1.1, google/fonts). Use: <link rel="stylesheet" href="/assets/fonts/fonts.css">
+   then await document.fonts.load('400 16px "VT323"') etc. before drawing canvas text. */
+@font-face { font-family: "VT323"; src: url("VT323-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Mono"; src: url("IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Mono"; src: url("IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "IBM Plex Mono"; src: url("IBMPlexMono-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "IBM Plex Mono"; src: url("IBMPlexMono-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("Inter-Italic-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: block; }
+@font-face { font-family: "Oswald"; src: url("Oswald-Variable.ttf") format("truetype"); font-weight: 200 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("BarlowCondensed-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url("CormorantGaramond-Variable.ttf") format("truetype"); font-weight: 300 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url("CormorantGaramond-Italic-Variable.ttf") format("truetype"); font-weight: 300 700; font-style: italic; font-display: block; }
+@font-face { font-family: "EB Garamond"; src: url("EBGaramond-Variable.ttf") format("truetype"); font-weight: 400 800; font-style: normal; font-display: block; }
+@font-face { font-family: "EB Garamond"; src: url("EBGaramond-Italic-Variable.ttf") format("truetype"); font-weight: 400 800; font-style: italic; font-display: block; }

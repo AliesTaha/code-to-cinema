@@ -1,0 +1,508 @@
+{
+ "model": "/assets/characters/RobotExpressive/RobotExpressive.glb",
+ "sub": null,
+ "facing": [
+  0,
+  0,
+  1
+ ],
+ "bboxRest": {
+  "min": [
+   -1.6211,
+   -0.0203,
+   -1.5995
+  ],
+  "max": [
+   1.5788,
+   4.7711,
+   1.596
+  ],
+  "size": [
+   3.1998,
+   4.7914,
+   3.1955
+  ]
+ },
+ "meshes": [
+  {
+   "name": "FootL_1",
+   "type": "Mesh",
+   "vertices": 64,
+   "triangles": 33,
+   "material": "Grey",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "Torso_2",
+   "type": "Mesh",
+   "vertices": 568,
+   "triangles": 300,
+   "material": "Grey",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "Torso_3",
+   "type": "Mesh",
+   "vertices": 1344,
+   "triangles": 570,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "Head_2",
+   "type": "Mesh",
+   "vertices": 302,
+   "triangles": 154,
+   "material": "Grey",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 3,
+   "bones": 0
+  },
+  {
+   "name": "Head_3",
+   "type": "Mesh",
+   "vertices": 876,
+   "triangles": 460,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 3,
+   "bones": 0
+  },
+  {
+   "name": "Head_4",
+   "type": "Mesh",
+   "vertices": 564,
+   "triangles": 196,
+   "material": "Black",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 3,
+   "bones": 0
+  },
+  {
+   "name": "ShoulderL_1",
+   "type": "Mesh",
+   "vertices": 232,
+   "triangles": 122,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "ArmL",
+   "type": "Mesh",
+   "vertices": 296,
+   "triangles": 108,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "ShoulderR_1",
+   "type": "Mesh",
+   "vertices": 232,
+   "triangles": 122,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "ArmR",
+   "type": "Mesh",
+   "vertices": 284,
+   "triangles": 106,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "LegL",
+   "type": "Mesh",
+   "vertices": 270,
+   "triangles": 98,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "LowerLegL_1",
+   "type": "Mesh",
+   "vertices": 370,
+   "triangles": 146,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "LegR",
+   "type": "Mesh",
+   "vertices": 270,
+   "triangles": 98,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "LowerLegR_1",
+   "type": "Mesh",
+   "vertices": 370,
+   "triangles": 146,
+   "material": "Main",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "FootR_1",
+   "type": "Mesh",
+   "vertices": 64,
+   "triangles": 34,
+   "material": "Grey",
+   "attributes": [
+    "normal",
+    "position"
+   ],
+   "morphTargets": 0,
+   "bones": 0
+  },
+  {
+   "name": "HandR_1",
+   "type": "SkinnedMesh",
+   "vertices": 256,
+   "triangles": 124,
+   "material": "Main",
+   "attributes": [
+    "skinIndex",
+    "normal",
+    "position",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 43
+  },
+  {
+   "name": "HandR_2",
+   "type": "SkinnedMesh",
+   "vertices": 298,
+   "triangles": 148,
+   "material": "Grey",
+   "attributes": [
+    "skinIndex",
+    "normal",
+    "position",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 43
+  },
+  {
+   "name": "HandL_1",
+   "type": "SkinnedMesh",
+   "vertices": 256,
+   "triangles": 124,
+   "material": "Main",
+   "attributes": [
+    "skinIndex",
+    "normal",
+    "position",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 43
+  },
+  {
+   "name": "HandL_2",
+   "type": "SkinnedMesh",
+   "vertices": 298,
+   "triangles": 148,
+   "material": "Grey",
+   "attributes": [
+    "skinIndex",
+    "normal",
+    "position",
+    "skinWeight"
+   ],
+   "morphTargets": 0,
+   "bones": 43
+  }
+ ],
+ "materials": [
+  {
+   "name": "Grey",
+   "type": "MeshStandardMaterial",
+   "color": "#a5a49d",
+   "metalness": 0.1,
+   "roughness": 0.9,
+   "map": false,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Main",
+   "type": "MeshStandardMaterial",
+   "color": "#ca9337",
+   "metalness": 0.1,
+   "roughness": 0.9,
+   "map": false,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  },
+  {
+   "name": "Black",
+   "type": "MeshStandardMaterial",
+   "color": "#3d3d3d",
+   "metalness": 0.1,
+   "roughness": 0.9,
+   "map": false,
+   "normalMap": false,
+   "roughnessMap": false,
+   "metalnessMap": false,
+   "emissiveMap": false,
+   "vertexColors": false,
+   "side": "Front",
+   "transparent": false
+  }
+ ],
+ "skeletons": [
+  {
+   "usedBy": [
+    "HandR_1",
+    "HandR_2"
+   ],
+   "bones": [
+    "Bone",
+    "FootL",
+    "Body",
+    "Hips",
+    "Abdomen",
+    "Torso_1",
+    "Neck",
+    "Head",
+    "ShoulderL",
+    "UpperArmL",
+    "LowerArmL",
+    "Palm2L",
+    "Middle1L",
+    "Middle2L",
+    "ThumbL",
+    "Thumb2L",
+    "Palm1L",
+    "IndexL",
+    "Index2L",
+    "Palm3L",
+    "Ring1L",
+    "Ring2L",
+    "ShoulderR",
+    "UpperArmR",
+    "LowerArmR",
+    "Palm2R",
+    "Middle1R",
+    "Middle2R",
+    "ThumbR",
+    "Thumb2R",
+    "Palm1R",
+    "IndexR",
+    "Index2R",
+    "Palm3R",
+    "Ring1R",
+    "Ring2R",
+    "UpperLegL",
+    "LowerLegL",
+    "UpperLegR",
+    "LowerLegR",
+    "PoleTargetL",
+    "FootR",
+    "PoleTargetR"
+   ]
+  },
+  {
+   "usedBy": [
+    "HandL_1",
+    "HandL_2"
+   ],
+   "bones": [
+    "Bone",
+    "FootL",
+    "Body",
+    "Hips",
+    "Abdomen",
+    "Torso_1",
+    "Neck",
+    "Head",
+    "ShoulderL",
+    "UpperArmL",
+    "LowerArmL",
+    "Palm2L",
+    "Middle1L",
+    "Middle2L",
+    "ThumbL",
+    "Thumb2L",
+    "Palm1L",
+    "IndexL",
+    "Index2L",
+    "Palm3L",
+    "Ring1L",
+    "Ring2L",
+    "ShoulderR",
+    "UpperArmR",
+    "LowerArmR",
+    "Palm2R",
+    "Middle1R",
+    "Middle2R",
+    "ThumbR",
+    "Thumb2R",
+    "Palm1R",
+    "IndexR",
+    "Index2R",
+    "Palm3R",
+    "Ring1R",
+    "Ring2R",
+    "UpperLegL",
+    "LowerLegL",
+    "UpperLegR",
+    "LowerLegR",
+    "PoleTargetL",
+    "FootR",
+    "PoleTargetR"
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "Dance",
+   "duration": 3.3333,
+   "tracks": 14
+  },
+  {
+   "name": "Death",
+   "duration": 0.9583,
+   "tracks": 20
+  },
+  {
+   "name": "Idle",
+   "duration": 3.3333,
+   "tracks": 9
+  },
+  {
+   "name": "Jump",
+   "duration": 0.7083,
+   "tracks": 20
+  },
+  {
+   "name": "No",
+   "duration": 1.6667,
+   "tracks": 9
+  },
+  {
+   "name": "Punch",
+   "duration": 0.8333,
+   "tracks": 17
+  },
+  {
+   "name": "Running",
+   "duration": 0.9583,
+   "tracks": 20
+  },
+  {
+   "name": "Sitting",
+   "duration": 0.4167,
+   "tracks": 12
+  },
+  {
+   "name": "Standing",
+   "duration": 0.4167,
+   "tracks": 12
+  },
+  {
+   "name": "ThumbsUp",
+   "duration": 1.5833,
+   "tracks": 17
+  },
+  {
+   "name": "Walking",
+   "duration": 0.9583,
+   "tracks": 22
+  },
+  {
+   "name": "WalkJump",
+   "duration": 0.8333,
+   "tracks": 20
+  },
+  {
+   "name": "Wave",
+   "duration": 1.8333,
+   "tracks": 20
+  },
+  {
+   "name": "Yes",
+   "duration": 1.6667,
+   "tracks": 9
+  }
+ ],
+ "triangles": 3237,
+ "vertices": 7214
+}

@@ -1,0 +1,32 @@
+{
+ "duration": 0.9667,
+ "left": {
+  "zMin": -0.4007,
+  "zMax": 0.3818,
+  "yMin": 0.087,
+  "yMax": 0.2653
+ },
+ "right": {
+  "zMin": -0.4335,
+  "zMax": 0.4079,
+  "yMin": 0.0875,
+  "yMax": 0.248
+ },
+ "hips": {
+  "yMin": 0.9761,
+  "yMax": 1.02,
+  "xMin": -0.0224,
+  "xMax": 0.0259,
+  "z": 0.0208
+ },
+ "stanceSpeedL": {
+  "samples": 96,
+  "median": 1.557,
+  "stanceFraction": 0.4
+ },
+ "stanceSpeedR": {
+  "samples": 103,
+  "median": 1.5719,
+  "stanceFraction": 0.4292
+ }
+}

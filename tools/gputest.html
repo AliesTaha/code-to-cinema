@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>gpu test</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#000}</style></head><body><canvas id="film"></canvas>
+<script type="module">
+// gputest.html: confirms headless Chrome renders on the Apple GPU and measures how fast a float accumulation of N sub-frames is.
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search); const W = +q.get('w') || 1920, H = +q.get('h') || 1080;
+const canvas = document.getElementById('film');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 200); cam.position.set(0, 2, 9);
+const geo = new THREE.TorusKnotGeometry(0.5, 0.18, 200, 32); const mat = new THREE.MeshStandardMaterial({ color: 0xcc5533, roughness: 0.4, metalness: 0.2 });
+const inst = new THREE.InstancedMesh(geo, mat, 2000); const m = new THREE.Matrix4();
+for (let i = 0; i < 2000; i++) { m.makeTranslation((i % 50 - 25) * 1.5, Math.sin(i) * 0.5, -Math.floor(i / 50) * 1.5); inst.setMatrixAt(i, m); } scene.add(inst);
+scene.add(new THREE.HemisphereLight(0x8899ff, 0x221100, 1.5)); const d = new THREE.DirectionalLight(0xffffff, 3); d.position.set(3, 5, 2); scene.add(d);
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, depthBuffer: true });
+const acc = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, depthBuffer: false });
+const fs = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { t: { value: null }, w: { value: 1 } }, depthTest: false, depthWrite: false, transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation,
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'uniform sampler2D t; uniform float w; varying vec2 v; void main(){ gl_FragColor = vec4(texture2D(t, v).rgb * w, 1.); }' }));
+const out = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { t: { value: acc.texture } }, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'uniform sampler2D t; varying vec2 v; void main(){ vec3 c = texture2D(t, v).rgb; c = c / (1. + c); gl_FragColor = vec4(pow(c, vec3(1. / 2.2)), 1.); }' }));
+const oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); const s1 = new THREE.Scene(); s1.add(fs); const s2 = new THREE.Scene(); s2.add(out);
+window.__film = { ready: Promise.resolve(true), info: { duration: 10, fps: 24, shots: [] },
+  async render({ t = 0, spp = 16 }) {
+    const t0 = performance.now(); renderer.setRenderTarget(acc); renderer.setClearColor(0, 1); renderer.clear(); renderer.autoClear = false;
+    for (let s = 0; s < spp; s++) { cam.position.x = Math.sin(t + s * 0.01) * 2 + (Math.random() - .5) * .1; cam.lookAt(0, 0, -20); renderer.setRenderTarget(rt); renderer.autoClear = true; renderer.render(scene, cam); renderer.autoClear = false;
+      fs.material.uniforms.t.value = rt.texture; fs.material.uniforms.w.value = 1 / spp; renderer.setRenderTarget(acc); renderer.render(s1, oc); }
+    renderer.setRenderTarget(null); renderer.autoClear = true; renderer.render(s2, oc); renderer.getContext().finish();
+    const px = new Uint8Array(4); renderer.getContext().readPixels(W >> 1, H >> 1, 1, 1, renderer.getContext().RGBA, renderer.getContext().UNSIGNED_BYTE, px);
+    console.log('render ms', (performance.now() - t0).toFixed(1), 'spp', spp, 'tris/subframe', renderer.info.render.triangles, 'centre px', Array.from(px).join(','));
+  } };
+</script></body></html>
