@@ -15,8 +15,6 @@ A five-and-a-half-minute film made entirely from code: every set, character, lig
 
 **Watch the film:** [1080p, in the latest release](../../releases/latest) (268 MB) · [720p, in this repository](media/halden_film_720p.mp4) (24 MB)
 
-![A frame from the hologram scene](media/poster.jpg)
-
 ## The Halden film: the code
 
 The code that built and rendered the Halden release-review film: a three.js world drawn frame by frame in headless Chrome, rendered on a farm of RTX cards, then cut together with sound by shell and Python scripts. This is the state of the final cut (1 Dec 2026, cut `r3w`).
