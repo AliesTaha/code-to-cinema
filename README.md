@@ -17,9 +17,7 @@ A five-and-a-half-minute film made entirely from code: every set, character, lig
 
 ## The Halden film: the code
 
-The code that built and rendered the Halden release-review film: a three.js world drawn frame by frame in headless Chrome, rendered on a farm of RTX cards, then cut together with sound by shell and Python scripts. This is the state of the final cut (1 Dec 2026, cut `r3w`).
-
-It is a working project's code, not a library. Paths to the original machine are hard-coded in places (`/Users/.../looping/...`), and the render farm tools talk to one specific deployment. Treat it as a starting point for the next film.
+The code that built and rendered the Halden release-review film: a three.js world drawn frame by frame in headless Chrome, rendered on a farm of RTX cards, then cut together with sound by shell and Python scripts.
 
 ## What is here
 
@@ -43,16 +41,3 @@ It is a working project's code, not a library. Paths to the original machine are
 7. **The cut:** `tools/make_cut4c.sh <name>` does all of it: the 1.25x speed map (`tools/speed_native.py`), the farm render, the three-in-parallel bands (`tools/par_bands4.sh`), sound, voice, music, captions and the final 720p and 1080p encodes.
 
 Useful working tools: `tools/fix_tree.sh` and `tools/merge_piece.sh` (give a builder its own copy of the tree and merge it back three ways), `tools/states_check.mjs`, `lab/v11/fix/fightjoin/sheet.py` (contact sheets).
-
-## What is not here, and how to put it back
-
-- **Textures, models and HDRIs** (about 1.7 GB, CC0 from Poly Haven). `assets/textures.json`, `assets/models.json`, `assets/TEXTURES.md` and `assets/MODELS.md` list every file with its source URL and md5; `assets/textures/_tools/` rebuilds the library.
-- **The presenter's clip** (`assets/intro/`: picture stills and voice) and its sped voice file. Private media; supply your own clip as numbered stills (`assets/intro/f/NNNN.jpg`, 24 fps) and a voice WAV.
-- **Music.** The cut lays two commercial recordings supplied locally; they and everything derived from them stay off the repository. `lab/v11/remix/` has the scripts that built the remix from them; `tools/music/two_pieces.sh` lays the plain recordings.
-- **Sampled strings** for the score code (`lab/v11/score2/`): the CC0 VSCO 2 Community Edition samples, not included.
-- **Rendered output, snapshots, reference pictures and working notes.** The one exception is the finished film itself, in `media/` and in the release.
-- **Credentials.** The farm tools read the Baseten key from `~/.trussrc` at run time; nothing secret is stored in the code.
-
-## Switches worth knowing
-
-Most choices are behind a query switch `?k={...}` read by the page (search for `K.` in `src/`). A few from the final cut: `introB` (the subway and hologram intro; `src/open2/introb/cut.js`, one line marked SNAPSHOT makes it the default), `holo.f2Gal` (a galaxy in the hologram's skull, off), `holo.f2Eye` (an eye in the skull, off), `holo.noBlue` (no blue stage in the transformation, on), `family` (a picture under one character's reasoning, off).
