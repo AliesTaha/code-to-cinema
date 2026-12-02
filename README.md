@@ -4,12 +4,12 @@ A five-and-a-half-minute film made entirely from code: every set, character, lig
 
 <table>
   <tr>
-    <td><a href="media/halden_film_720p.mp4"><img src="media/intro.gif" alt="The opening: the sky over Halden and the review hall" width="100%"></a></td>
-    <td><a href="media/halden_film_720p.mp4"><img src="media/hologram.gif" alt="The hologram rising over the city" width="100%"></a></td>
+    <td><a href="../../releases/latest"><img src="media/intro.gif" alt="The opening: the sky over Halden and the review hall" width="100%"></a></td>
+    <td><a href="../../releases/latest"><img src="media/hologram.gif" alt="The hologram rising over the city" width="100%"></a></td>
   </tr>
   <tr>
-    <td><a href="media/halden_film_720p.mp4"><img src="media/city_dims.gif" alt="The hologram fading and the city going dark" width="100%"></a></td>
-    <td><a href="media/halden_film_720p.mp4"><img src="media/fall.gif" alt="The ending: the hand slips and the fall" width="100%"></a></td>
+    <td><a href="../../releases/latest"><img src="media/city_dims.gif" alt="The hologram fading and the city going dark" width="100%"></a></td>
+    <td><a href="../../releases/latest"><img src="media/fall.gif" alt="The ending: the hand slips and the fall" width="100%"></a></td>
   </tr>
 </table>
 
