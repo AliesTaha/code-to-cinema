@@ -1,6 +1,6 @@
 # Code to Cinema
 
-A five-and-a-half-minute film made entirely from code: every set, character, light and camera move is JavaScript, drawn frame by frame and rendered on a farm of RTX cards. No footage was shot and no image or video generation model was used.
+A five-and-a-half-minute film made entirely from code: every set, character, light and camera move is JavaScript, drawn frame by frame and rendered on a farm of RTX cards. The only camera footage is the presenter's short clip at the start; no image or video generation model was used.
 
 [![The Halden film: click to watch](media/preview.gif)](media/halden_film_720p.mp4)
 
