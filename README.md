@@ -1,4 +1,14 @@
-# Halden film: the code
+# Code to Cinema
+
+A five-and-a-half-minute film made entirely from code: every set, character, light and camera move is JavaScript, drawn frame by frame and rendered on a farm of RTX cards. No footage was shot and no image or video generation model was used.
+
+[![The Halden film: click to watch](media/preview.gif)](media/halden_film_720p.mp4)
+
+**Watch the film:** [720p, in this repository](media/halden_film_720p.mp4) (24 MB) · [1080p, in the latest release](../../releases/latest) (268 MB)
+
+![A frame from the hologram scene](media/poster.jpg)
+
+## The Halden film: the code
 
 The code that built and rendered the Halden release-review film: a three.js world drawn frame by frame in headless Chrome, rendered on a farm of RTX cards, then cut together with sound by shell and Python scripts. This is the state of the final cut (1 Dec 2026, cut `r3w`).
 
@@ -33,7 +43,7 @@ Useful working tools: `tools/fix_tree.sh` and `tools/merge_piece.sh` (give a bui
 - **The presenter's clip** (`assets/intro/`: picture stills and voice) and its sped voice file. Private media; supply your own clip as numbered stills (`assets/intro/f/NNNN.jpg`, 24 fps) and a voice WAV.
 - **Music.** The cut lays two commercial recordings supplied locally; they and everything derived from them stay off the repository. `lab/v11/remix/` has the scripts that built the remix from them; `tools/music/two_pieces.sh` lays the plain recordings.
 - **Sampled strings** for the score code (`lab/v11/score2/`): the CC0 VSCO 2 Community Edition samples, not included.
-- **Rendered output, snapshots, reference pictures and working notes.**
+- **Rendered output, snapshots, reference pictures and working notes.** The one exception is the finished film itself, in `media/` and in the release.
 - **Credentials.** The farm tools read the Baseten key from `~/.trussrc` at run time; nothing secret is stored in the code.
 
 ## Switches worth knowing
